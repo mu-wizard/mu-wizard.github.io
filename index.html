@@ -24,6 +24,9 @@
   button, .botao { display: block; width: 100%; margin-top: 16px; padding: 12px; border: 0; border-radius: 8px; background: var(--ouro); color: #1a1208; font-weight: 700; font-size: 16px; text-align: center; text-decoration: none; cursor: pointer; }
   button:disabled { opacity: .6; cursor: wait; }
   .botao + .botao { margin-top: 10px; }
+  .jogar { max-width: 420px; margin: 0 auto 28px; }
+  .grande { font-size: 20px; padding: 16px; box-shadow: 0 0 24px #d9b45a55; }
+  .botao[aria-disabled="true"] { opacity: .45; pointer-events: none; }
   .botao small { display: block; font-weight: 400; color: #3a2a10; }
   .msg { min-height: 1.5em; margin: 12px 0 0; font-size: 15px; }
   .ok { color: #7fd67f; } .erro { color: #e57373; }
@@ -36,6 +39,7 @@
   <h1>MU Wizard</h1>
   <p class="sub">Season 6 · PC e Android</p>
   <p class="status" aria-live="polite"><span id="status">Verificando servidor…</span></p>
+  <p class="jogar"><a id="jogar" class="botao grande" href="#" aria-disabled="true">▶ Jogar no navegador<small>sem baixar nada · Chrome ou Edge no computador</small></a></p>
 
   <div class="grade">
     <section aria-labelledby="t-cadastro">
@@ -61,6 +65,7 @@
       <h2 style="margin-top:20px">Como jogar</h2>
       <ol>
         <li>Crie sua conta aqui ao lado.</li>
+        <li><b>Navegador:</b> clique em "Jogar no navegador", depois Começar → MU Wizard → Entrar. A primeira vez carrega ~1 GB.</li>
         <li><b>PC:</b> extraia o .zip e abra <code>Main.exe</code>.</li>
         <li><b>Android:</b> instale o APK (permita "fontes desconhecidas"). Na primeira vez ele baixa ~1,9 GB, use Wi-Fi.</li>
         <li>Entre com seu usuário e senha.</li>
@@ -78,11 +83,15 @@
   const st = document.getElementById('status');
   async function status() {
     try {
-      const r = await fetch(SB + '/rest/v1/mu_status?select=online,jogadores,atualizado', { headers: H, cache: 'no-store' });
+      const r = await fetch(SB + '/rest/v1/mu_status?select=online,jogadores,atualizado,jogar_url', { headers: H, cache: 'no-store' });
       const [s] = await r.json();
       const on = s && s.online && Date.now() - new Date(s.atualizado) < 3 * 60 * 1000;
       st.className = on ? 'on' : 'off';
       st.textContent = on ? `● Servidor online · ${s.jogadores} jogando` : '● Servidor offline';
+      const jogar = document.getElementById('jogar');
+      const pode = on && s.jogar_url && /^https:\/\/[a-z0-9-]+\.trycloudflare\.com\/online$/.test(s.jogar_url);
+      jogar.href = pode ? s.jogar_url : '#';
+      jogar.setAttribute('aria-disabled', pode ? 'false' : 'true');
     } catch { st.className = 'off'; st.textContent = '● Servidor offline'; }
   }
   status(); setInterval(status, 60000);
