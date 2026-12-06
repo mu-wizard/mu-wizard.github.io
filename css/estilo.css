@@ -157,6 +157,8 @@ input:focus { outline: none; border-color: var(--linha-forte); box-shadow: 0 0 0
 
 /* ranking */
 .abas { display: flex; justify-content: center; flex-wrap: wrap; gap: 8px; margin-bottom: 22px; }
+.abas.mundos { margin-bottom: 12px; }
+.abas.mundos button { padding: 8px 18px; }
 .abas button { padding: 11px 22px; border-radius: 99px; border: 1px solid var(--linha); background: rgba(5, 8, 15, .6); color: var(--texto-2); font: 700 12px var(--sans); letter-spacing: 1.2px; text-transform: uppercase; cursor: pointer; transition: color .2s, border-color .2s; }
 .abas button:hover { color: var(--ouro-claro); border-color: var(--linha-forte); }
 .abas button[aria-selected="true"] { color: #1c1306; background: var(--gradiente-ouro); border-color: transparent; }

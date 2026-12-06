@@ -41,21 +41,30 @@ window.addEventListener('DOMContentLoaded', () => {
     guild: r => `<td>${r.pos}º</td><td>${esc(r.nome)}</td><td class="num">${fmt(r.membros)}</td><td class="num">${fmt(r.pontos)}</td>`,
   };
   const VAZIO = { nivel: 'Ninguém no ranking ainda. Seja o primeiro!', pk: 'Nenhum PK por enquanto. Paz em Lorencia.', guild: 'Nenhuma guild criada ainda.' };
+  let mundo = 's6', tipoAtual = 'nivel';
   async function ranking(tipo) {
+    tipoAtual = tipo;
     $('rank-cab').innerHTML = CAB[tipo];
     $('rank-corpo').innerHTML = `<tr><td colspan="7" class="vazio">Carregando…</td></tr>`;
     try {
-      const linhas = await sbRpc('mu_ranking', { p_tipo: tipo, p_limite: 10 });
+      const linhas = await sbRpc(mundo === '97d' ? 'mu_ranking97' : 'mu_ranking', { p_tipo: tipo, p_limite: 10 });
       $('rank-corpo').innerHTML = linhas.length
         ? linhas.map(r => `<tr class="top${r.pos}">${LINHA[tipo](r)}</tr>`).join('')
         : `<tr><td colspan="7" class="vazio">${VAZIO[tipo]}</td></tr>`;
       return linhas;
     } catch { $('rank-corpo').innerHTML = `<tr><td colspan="7" class="vazio">Ranking indisponível agora.</td></tr>`; return []; }
   }
-  for (const b of document.querySelectorAll('.abas button')) {
+  for (const b of document.querySelectorAll('.abas.tipos button')) {
     b.addEventListener('click', () => {
-      for (const o of document.querySelectorAll('.abas button')) o.setAttribute('aria-selected', String(o === b));
+      for (const o of document.querySelectorAll('.abas.tipos button')) o.setAttribute('aria-selected', String(o === b));
       ranking(b.dataset.tipo);
+    });
+  }
+  for (const b of document.querySelectorAll('.abas.mundos button')) {
+    b.addEventListener('click', () => {
+      for (const o of document.querySelectorAll('.abas.mundos button')) o.setAttribute('aria-selected', String(o === b));
+      mundo = b.dataset.mundo;
+      ranking(tipoAtual);
     });
   }
 
