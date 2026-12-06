@@ -18,6 +18,7 @@
     <a class="marca" href="../" aria-label="MU Wizard, voltar ao site"><b class="texto-ouro">MU WIZARD</b><small>Administração</small></a>
     <nav class="menu" aria-label="Seções">
       <a href="#painel">Painel</a>
+      <a href="#rapidas">Ações rápidas</a>
       <a href="#guia">Como fazer</a>
       <a href="#comandos">Comandos</a>
       <a href="itens.html">Dar itens</a>
@@ -63,6 +64,38 @@
     </section>
   </div>
 
+  <section class="cartao" id="rapidas" style="margin-top:24px">
+    <h2>Ações rápidas</h2>
+    <p style="color:var(--texto-2);margin-top:0">Sem abrir o painel. Usa a <b>chave de administração</b> do quadro acima. Escolha o mundo, digite o <b>personagem</b> (banir/desbanir/info aceitam também o login da conta) e clique na ação. No 97d a resposta chega em até ~20 segundos. Mudanças no personagem só valem com ele <b>fora do jogo</b>.</p>
+    <div class="rapidas-linha">
+      <label>Mundo
+        <select id="r-mundo"><option value="s6">Season 6</option><option value="097d">97d Clássico</option></select>
+      </label>
+      <label>Personagem ou conta<input id="r-alvo" placeholder="ex.: admin"></label>
+      <label>Valor<input id="r-valor" type="number" placeholder="zen, nível ou pontos"></label>
+    </div>
+    <div class="rapidas-botoes">
+      <button class="botao botao-vazado" data-acao="info">Ver informações</button>
+      <button class="botao botao-vazado" data-acao="destravar">Destravar (ir p/ Lorencia)</button>
+      <button class="botao botao-vazado" data-acao="limpar_pk">Limpar PK</button>
+      <button class="botao botao-vazado" data-acao="zen">Dar zen (valor)</button>
+      <button class="botao botao-vazado" data-acao="nivel">Definir nível (valor)</button>
+      <button class="botao botao-vazado" data-acao="pontos">Dar pontos (valor)</button>
+      <button class="botao botao-ouro" data-acao="gm">Tornar GM</button>
+      <button class="botao botao-vazado" data-acao="tirar_gm">Tirar GM</button>
+      <button class="botao botao-vermelho" data-acao="ban">Banir conta</button>
+      <button class="botao botao-vazado" data-acao="desban">Desbanir conta</button>
+    </div>
+    <p id="r-msg" class="msg" role="status" style="white-space:pre-wrap"></p>
+    <style>
+      .rapidas-linha{display:grid;grid-template-columns:160px 1fr 200px;gap:12px}
+      .rapidas-linha label{display:flex;flex-direction:column;gap:6px}
+      .rapidas-linha select{width:100%;padding:13px 14px;border-radius:8px;border:1px solid rgba(255,255,255,.08);background:rgba(4,8,18,.75);color:var(--texto);font:16px var(--sans)}
+      .rapidas-botoes{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+      .rapidas-botoes .botao{padding:10px 14px;font-size:12px}
+      @media (max-width:700px){.rapidas-linha{grid-template-columns:1fr}}
+    </style>
+  </section>
   <section class="cartao comandos" id="comandos">
     <h2>Comandos do jogo</h2>
     <p style="color:var(--texto-2);margin-top:0">Digite no chat do jogo. <span class="tag tag-gm">GM</span> só funciona em conta de GM; <span class="tag tag-todos">TODOS</span> qualquer jogador usa. <code>&lt;obrigatório&gt;</code> <code>[opcional]</code>. Sem nome de personagem, o comando vale para você mesmo.</p>
@@ -143,6 +176,26 @@ const COMANDOS = [
     ['gm', '/fireworks <x> <y>', 'Fogos de artifício nas coordenadas.'],
     ['gm', '/xmasfireworks <x> <y>', 'Fogos de Natal nas coordenadas.'],
   ]],
+  ['Só no 97d (MU Wizard)', [
+    ['todos', '/f /a /e /v <pontos>', 'Distribui pontos: força, agilidade, energia, vitalidade. Ex.: /f 100'],
+    ['todos', '/reseta', 'Reset no nível 400.'],
+    ['todos', '/zen', 'Mostra o seu zen. GM: /zen <personagem> <quantia> dá zen. Ex.: /zen admin 1000000'],
+    ['todos', '/online · /hora · /site · /evo', 'Jogadores online, hora de Brasília, endereço do site, aviso de evolução.'],
+    ['todos', '/limparpk · /heroclear', 'Limpa o PK (10 milhões de zen por kill).'],
+    ['todos', '/sair', 'Volta para a seleção de personagem.'],
+    ['todos', '/lorencia2 /lorencia3 /igreja /davias2 /davias3 /noria2 /noria3', 'Teleportes rápidos nas cidades.'],
+    ['todos', '/atlans /atlans2 /atlans3 /tarkan /tarkan2 /tarkan3 /tarkan4', 'Teleportes (Atlans nível 70, Tarkan 140).'],
+    ['todos', '/icarus /icarus2 /icarus3 /icarus4', 'Icarus (nível 170 e asa).'],
+    ['todos', '/arena /arena1../arena11 /x1 /matamata /pegapega /pista /bau /npcpk /dungeon2 /dungeon3', 'Salas da Arena, eventos e Dungeon.'],
+    ['gm', '/moveall <mapa> [x y]', 'Leva todos os jogadores. Ex.: /moveall 0 135 128'],
+    ['gm', '/movechar <personagem> <mapa> [x y]', 'Leva um jogador. Ex.: /movechar Fulano 0'],
+    ['gm', '/moveguild <guild> <mapa> [x y]', 'Leva a guild inteira.'],
+    ['gm', '/movemap <mapa origem> <mapa destino> [x y]', 'Leva todos de um mapa para outro. Ex.: /movemap 6 0'],
+    ['gm', '/banchar · /banaccount · /desbanchar · /desbanaccount', 'Banir/desbanir pelo personagem ou pela conta.'],
+    ['gm', '/notice <texto>', 'Aviso dourado no centro da tela.'],
+    ['gm', '! <texto>', 'Aviso no centro, sem o nick (precisa personagem GM).'],
+    ['gm', '$ <texto>', 'Aviso azul para todos com "[SeuNick] texto" (no navegador).'],
+  ]],
   ['Comandos dos jogadores', [
     ['todos', '/add <str|agi|vit|ene|cmd> <pontos>', 'Distribui pontos (atalhos: /addstr, /addagi, /addvit, /addene, /addcmd).'],
     ['todos', '/reset', 'Faz o reset (se o reset estiver ligado no servidor). /resetinfo mostra o custo.'],
@@ -198,6 +251,34 @@ document.getElementById('acesso').addEventListener('submit', async e => {
       msg.textContent = 'Painel aberto em outra aba.';
     } else { janela && janela.close(); msg.className = 'msg erro'; msg.textContent = 'Chave errada, ou o servidor está desligado.'; }
   } catch { janela && janela.close(); msg.className = 'msg erro'; msg.textContent = 'Sem conexão com o Supabase.'; }
+});
+
+// ações rápidas: mu_admin_acao (Season 6 na hora; 97d pela fila do mu-status)
+const rMsg = document.getElementById('r-msg');
+document.querySelector('.rapidas-botoes').addEventListener('click', async e => {
+  const b = e.target.closest('[data-acao]'); if (!b) return;
+  const acao = b.dataset.acao, mundo = document.getElementById('r-mundo').value;
+  const alvo = document.getElementById('r-alvo').value.trim(), valor = Number(document.getElementById('r-valor').value || 0);
+  const chave = campo.value || localStorage.getItem(CH) || sessionStorage.getItem(CH) || '';
+  if (!chave) { rMsg.className = 'msg erro'; rMsg.textContent = 'Digite a chave de administração no quadro "Painel de administração".'; return; }
+  if (!alvo) { rMsg.className = 'msg erro'; rMsg.textContent = 'Digite o personagem ou a conta.'; return; }
+  if ((acao === 'ban' || acao === 'gm') && !confirm((acao === 'ban' ? 'Banir a conta de ' : 'Tornar GM: ') + alvo + ' no ' + (mundo === 's6' ? 'Season 6' : '97d') + '?')) return;
+  rMsg.className = 'msg ok'; rMsg.textContent = 'Enviando…';
+  try {
+    let r = await sbRpc('mu_admin_acao', { p_chave: chave, p_mundo: mundo, p_acao: acao, p_alvo: alvo, p_valor: valor });
+    if (r === 'chave_invalida') throw new Error('Chave de administração errada.');
+    if (typeof r === 'string' && r.startsWith('fila:')) {
+      const id = Number(r.slice(5));
+      for (let i = 0; i < 30; i++) {
+        rMsg.textContent = 'Executando no 97d… (' + (i * 2) + ' s)';
+        await new Promise(ok => setTimeout(ok, 2000));
+        r = await sbRpc('mu_admin_pedido', { p_chave: chave, p_id: id });
+        if (r !== 'pendente' && r !== 'processando') break;
+      }
+      if (r === 'pendente' || r === 'processando') r = 'O 97d ainda não respondeu (o servidor está ligado?). O pedido fica na fila.';
+    }
+    rMsg.className = 'msg ok'; rMsg.textContent = r;
+  } catch (err) { rMsg.className = 'msg erro'; rMsg.textContent = err.message || 'Sem conexão com o Supabase.'; }
 });
 </script>
 </body>
