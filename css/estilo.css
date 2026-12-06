@@ -1,7 +1,7 @@
 /* MU Wizard - noite azul, ouro e o vermelho do logo */
 :root {
   color-scheme: dark;
-  /* paleta tirada da arte do logo (img/hero.webp) */
+  /* paleta tirada da arte do logo oficial */
   --noite: #070d1a;          /* céu noturno, parte escura */
   --noite-2: #0b1c33;        /* céu noturno */
   --noite-3: #1a2844;
@@ -54,10 +54,10 @@ svg.i { width: 1.1em; height: 1.1em; flex: none; fill: currentColor; }
   .menu { display: none; } .topo .botao { margin-left: auto; }
   .topo { background: rgba(5, 8, 15, 0.92); border-bottom-color: var(--linha); }
   .topo .envolve { height: 60px; }
-  .hero .envolve { padding-top: calc(60px + 63vw); }
-  .hero::before { top: 60px; }
+  .hero .envolve { min-height: auto; padding: 92px 0 48px; }
   .numeros > div:last-child { grid-column: 1 / -1; border-right: 0; }
 }
+
 
 /* botões */
 .botao { display: inline-flex; align-items: center; justify-content: center; gap: 10px; padding: 14px 26px; border-radius: 8px; font: 700 13px var(--sans); letter-spacing: 1.6px; text-transform: uppercase; text-decoration: none; cursor: pointer; border: 1px solid transparent; transition: transform .15s, box-shadow .2s, background .2s, filter .2s; }
@@ -70,16 +70,17 @@ svg.i { width: 1.1em; height: 1.1em; flex: none; fill: currentColor; }
 .botao-grande { padding: 17px 34px; font-size: 14px; }
 .botao[aria-disabled="true"] { opacity: .45; pointer-events: none; }
 
-/* destaque: arte inteira, emblema no centro exato, conteúdo centralizado abaixo */
+/* destaque: logo oficial centralizado sobre o cenário */
 .hero { position: relative; isolation: isolate; text-align: center; }
-/* A arte (3:2) ocupa a largura até 1500px; acima disso fica com 1000px de altura, centrada, e as
-   laterais somem no fundo. O conteúdo começa a 76,5% da altura da arte (logo abaixo do "SEASON 6"). */
-.hero::before { content: ""; position: absolute; left: 0; right: 0; top: 0; z-index: -2; height: min(66.667vw, 1000px); background: url(../img/hero.webp) 50% top / auto 100% no-repeat; }
+/* Fundo: montanhas e castelo ao entardecer (sem logo desenhado); na frente, o logo oficial em tamanho contido. */
+.hero::before { content: ""; position: absolute; inset: 0; z-index: -2; background: url(../img/fundo.webp) 55% 35% / cover no-repeat; }
 .hero::after { content: ""; position: absolute; inset: 0; z-index: -1; background:
-  linear-gradient(180deg, rgba(5, 8, 15, .55) 0, transparent 90px),
-  linear-gradient(90deg, var(--fundo) calc(50% - 760px), transparent calc(50% - 560px), transparent calc(50% + 560px), var(--fundo) calc(50% + 760px)),
-  linear-gradient(180deg, transparent min(46vw, 690px), rgba(5, 8, 15, .88) min(56vw, 840px), var(--fundo) min(63vw, 945px)); }
-.hero .envolve { padding: min(53vw, 800px) 0 56px; display: flex; flex-direction: column; align-items: center; }
+  radial-gradient(ellipse 36% 42% at 50% 36%, rgba(237, 179, 82, .14), transparent 70%),
+  linear-gradient(90deg, rgba(41, 104, 229, .16), transparent 30%, transparent 70%, rgba(200, 52, 7, .12)),
+  linear-gradient(180deg, rgba(7, 13, 26, .6) 0, rgba(7, 13, 26, .25) 120px, rgba(7, 13, 26, .35) 55%, rgba(7, 13, 26, .9) 86%, var(--fundo) 100%); }
+.hero .envolve { min-height: min(100vh, 900px); padding: 96px 0 56px; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+.logo-hero { width: clamp(240px, 32vw, 440px); height: auto; margin: 0 auto 18px; filter: drop-shadow(0 12px 40px rgba(0, 0, 0, .7)) drop-shadow(0 0 30px rgba(237, 179, 82, .18)); animation: surgir .9s ease-out both; }
+@keyframes surgir { from { opacity: 0; transform: translateY(10px) scale(.97); } }
 .selo { display: inline-flex; align-items: center; gap: 10px; color: var(--ouro); font: 600 12px var(--serif); letter-spacing: 5px; text-transform: uppercase; }
 .selo::before, .selo::after { content: ""; width: 40px; height: 1px; background: linear-gradient(90deg, transparent, var(--ouro)); }
 .selo::after { transform: scaleX(-1); }

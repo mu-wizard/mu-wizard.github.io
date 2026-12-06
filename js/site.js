@@ -5,7 +5,8 @@ window.addEventListener('DOMContentLoaded', () => {
   const $ = id => document.getElementById(id);
   const fmt = n => Number(n).toLocaleString('pt-BR');
 
-  // status + botões "Jogar no navegador" (o endereço do túnel muda; vem do Supabase)
+  // status + botões "Jogar no navegador": levam a /jogar/, que abre o jogo dentro do site
+  // (o endereço do túnel muda e fica escondido; a página /jogar/ busca o atual no Supabase)
   async function status() {
     try {
       const s = await sbStatus();
@@ -13,9 +14,8 @@ window.addEventListener('DOMContentLoaded', () => {
       $('n-status').className = s.online ? 'on' : 'off';
       $('n-online').textContent = s.online ? fmt(s.jogadores) : '0';
       for (const a of document.querySelectorAll('.jogar-web')) {
-        a.href = s.jogarUrl || '#jogar';
+        a.href = s.jogarUrl ? 'jogar/' : '#jogar';
         a.setAttribute('aria-disabled', s.jogarUrl ? 'false' : 'true');
-        if (s.jogarUrl) { a.target = '_blank'; a.rel = 'noopener'; }
       }
     } catch { $('n-status').textContent = 'Offline'; $('n-status').className = 'off'; }
   }
