@@ -125,3 +125,14 @@ window.addEventListener('DOMContentLoaded', () => {
   const rolou = () => topo.classList.toggle('rolou', scrollY > 40);
   addEventListener('scroll', rolou, { passive: true }); rolou();
 });
+
+// celular: marca na barra inferior a seção que está na tela
+window.addEventListener('DOMContentLoaded', () => {
+  const links = [...document.querySelectorAll('.app-barra a[data-sec]')];
+  if (!links.length || !('IntersectionObserver' in window)) return;
+  const marcar = id => links.forEach(a => a.classList.toggle('ativo', a.dataset.sec === id));
+  const obs = new IntersectionObserver(es => {
+    for (const e of es) if (e.isIntersecting) marcar(e.target.id);
+  }, { rootMargin: '-45% 0px -50% 0px' });
+  for (const a of links) { const sec = document.getElementById(a.dataset.sec); if (sec) obs.observe(sec); }
+});

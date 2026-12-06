@@ -330,3 +330,49 @@ tr.top3 td:first-child { color: #d0773a; }
 .mundo .botao { margin-top: auto; align-self: flex-start; }
 @media (max-width: 860px) { .grade-mundos { grid-template-columns: 1fr; } }
 .numeros { grid-template-columns: repeat(5, 1fr); }
+
+
+/* ===== Celular: jeito de app (nada aqui vale acima de 860px) ===== */
+.app-barra { display: none; }
+@media (max-width: 860px) {
+  html { scroll-padding-top: 68px; -webkit-tap-highlight-color: transparent; }
+  body { padding-bottom: calc(76px + env(safe-area-inset-bottom)); }
+  .topo .envolve { height: 58px; padding-top: env(safe-area-inset-top); }
+  .topo .jogar-web { display: none; }  /* o Jogar fica no centro da barra de baixo */
+  .envolve { width: min(1180px, 100% - 32px); }
+
+  /* barra inferior */
+  .app-barra { position: fixed; z-index: 40; left: 0; right: 0; bottom: 0; display: grid; grid-template-columns: repeat(5, 1fr); align-items: end;
+    padding: 6px 6px calc(6px + env(safe-area-inset-bottom)); background: rgba(5, 8, 15, .94); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+    border-top: 1px solid transparent; border-image: linear-gradient(90deg, transparent, rgba(237, 179, 82, .55), transparent) 1; box-shadow: 0 -10px 30px rgba(0, 0, 0, .45); }
+  .app-barra a { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; min-height: 56px; border-radius: 12px;
+    color: var(--texto-2); text-decoration: none; font: 600 10.5px var(--sans); letter-spacing: .4px; transition: color .15s, background .15s, transform .1s; }
+  .app-barra a .i { width: 23px; height: 23px; }
+  .app-barra a.ativo { color: var(--ouro-claro); background: rgba(237, 179, 82, .08); }
+  .app-barra a:active { transform: scale(.94); }
+  .app-jogar { color: var(--ouro-claro) !important; background: none !important; }
+  .app-jogar b { display: grid; place-items: center; width: 58px; height: 58px; margin-top: -26px; border-radius: 50%; color: #1c1306; background: var(--gradiente-ouro);
+    border: 3px solid var(--noite); box-shadow: 0 0 0 1px rgba(255, 230, 168, .5), 0 8px 24px rgba(237, 179, 82, .35), 0 0 22px rgba(200, 52, 7, .3); }
+  .app-jogar b .i { width: 26px; height: 26px; margin-left: 3px; }
+
+  /* toques maiores e com resposta */
+  .botao { min-height: 50px; }
+  .botao:active, .abas button:active, .plat:active { transform: scale(.97); }
+  .abas { flex-wrap: nowrap; justify-content: safe center; overflow-x: auto; scrollbar-width: none; margin-inline: -16px; padding: 2px 16px; scroll-snap-type: x proximity; }
+  .abas::-webkit-scrollbar { display: none; }
+  .abas button, .abas.mundos button { flex: none; min-height: 44px; padding: 10px 18px; scroll-snap-align: start; }
+  .ranking { -webkit-overflow-scrolling: touch; border-radius: 12px; }
+  .ranking table { min-width: 560px; }
+  .plat { padding: 22px !important; }
+  .bloco { padding-top: 64px; }
+  .chamada { margin-top: 64px; }
+  .rodape { margin-top: 70px; }
+  .rodape nav a { padding: 8px 0; }
+}
+@media (max-width: 520px) {
+  .hero .acoes, .chamada .acoes { flex-direction: column; align-items: stretch; width: 100%; }
+  .chamada { padding: 36px 20px; }
+  .hero .acoes .botao, .chamada .acoes .botao { width: 100%; }
+  .hero h1 { font-size: 27px; }
+  .numeros strong { font-size: 22px; }
+}
