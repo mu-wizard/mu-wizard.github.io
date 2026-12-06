@@ -18,6 +18,7 @@
   @media (max-width: 760px) { .barra-itens { grid-template-columns: 1fr; } }
   .categorias { display: flex; flex-wrap: wrap; gap: 8px; margin: 18px 0; }
   .categorias button { padding: 10px 16px; border-radius: 99px; border: 1px solid var(--linha); background: rgba(5,8,15,.6); color: var(--texto-2); font: 700 14px var(--sans); cursor: pointer; }
+  .categorias button[data-cat="novos"] { border-color: rgba(237,179,82,.6); color: var(--ouro); }
   .categorias button[aria-pressed="true"] { color: #2a1503; background: var(--gradiente-ouro); border-color: transparent; }
   .grade-itens { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 16px; }
   .item { display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 12px 8px; border-radius: 12px; border: 1px solid rgba(237,179,82,.14);
@@ -69,7 +70,7 @@
 
 <main class="envolve">
   <h1>Dar itens</h1>
-  <p class="sub">Escolha o personagem, clique no item e ajuste as opções. O item vai para o primeiro espaço livre da mochila. A conta precisa estar <b>fora do jogo</b> (com ela online o jogo apagaria o item ao salvar).</p>
+  <p class="sub">Escolha para quem (um personagem, os da sua conta ou todos os players), clique no item e ajuste as opções. O item vai para o primeiro espaço livre da mochila. A conta precisa estar <b>fora do jogo</b> (com ela online o jogo apagaria o item ao salvar).</p>
 
   <form class="cartao barra-itens" id="acesso" style="display:none">
     <div><label for="chave">Chave de administração</label><input id="chave" type="password" autocomplete="current-password" required></div>
@@ -85,6 +86,8 @@
     <div class="cartao barra-itens">
       <div><label for="personagem">Personagem</label><select id="personagem"></select></div>
       <div><label for="busca">Procurar item</label><input id="busca" type="search" placeholder="ex.: bless, dragon, wings"></div>
+      <div><label for="para">Dar para</label><select id="para"><option value="um">Só o personagem escolhido</option><option value="meus">Todos os personagens da minha conta</option><option value="todos">Todos os personagens do servidor (todos os players)</option></select></div>
+      <div id="c-conta" hidden><label for="minha-conta">Minha conta (login)</label><input id="minha-conta" list="contas" placeholder="login da sua conta" autocomplete="off"><datalist id="contas"></datalist></div>
     </div>
     <div class="filtro-classe" id="classes" role="group" aria-label="Classe do personagem">Classe:</div>
     <label class="marcar" style="margin-top:12px"><input type="checkbox" id="so-exc"> Só itens <b class="cl cl-EXC">EXCLUSIVO</b> (não caem de monstros: evento, loja, prêmio, GM)</label>
@@ -123,10 +126,13 @@ const CAT = ['Espadas', 'Machados', 'Maças e cetros', 'Lanças', 'Arcos e besta
 const CH = 'mu_admin_chave';
 const $ = id => document.getElementById(id);
 let chave = localStorage.getItem(CH) || sessionStorage.getItem(CH) || '';
-let itens = [], personagens = [], categoria = 12, atual = null, classe = '', mundo = 's6';
+let itens = [], personagens = [], categoria = 'novos', atual = null, classe = '', mundo = 's6';
+// Lançamentos: itens novos inseridos no MU Wizard (supabase-itens-novos.sql). Novo lançamento = acrescente aqui.
+const NOVOS = { s6: ['2_22', '5_32', '7_53', '8_53', '9_53', '10_53', '11_53'], '097d': [] };
+const novo = it => NOVOS[mundo].includes(it.grupo + '_' + it.numero);
 const CLASSES_S6 = [['', 'Todas'], ['SM', 'SM'], ['BK', 'BK'], ['ELF', 'ELF'], ['MG', 'MG'], ['DL', 'DL'], ['SUM', 'SUM'], ['RF', 'RF']];
 const CLASSES_97 = [['', 'Todas'], ['SM', 'SM'], ['BK', 'BK'], ['ELF', 'ELF'], ['MG', 'MG']];
-const etiquetas = it => (it.classes.length ? it.classes : ['TODOS']).map(c => `<span class="cl cl-${c}">${c}</span>`).join('') + (it.exclusivo ? '<span class="cl cl-EXC">EXCLUSIVO</span>' : '');
+const etiquetas = it => (it.classes.length ? it.classes : ['TODOS']).map(c => `<span class="cl cl-${c}">${c}</span>`).join('') + (it.exclusivo ? '<span class="cl cl-EXC">EXCLUSIVO</span>' : '') + (novo(it) ? '<span class="cl cl-DL">★ NOVO</span>' : '');
 const serve = it => !classe || !it.classes.length || it.classes.includes(classe);
 const foto = it => `itens/${it.grupo}_${it.numero}.webp`;
 const fotoHtml = (it, t) => `<img src="${foto(it)}" alt="" loading="lazy" width="${t}" height="${t}" style="width:auto;height:auto" onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'sem-foto',textContent:'${esc(it.nome).replace(/'/g, '')[0] || '?'}'}))">`;
@@ -140,16 +146,19 @@ async function entrar() {
   $('personagem').innerHTML = personagens.map(p => `<option value="${esc(p.nome)}">${esc(p.nome)} · ${esc(p.classe)} · conta ${esc(p.conta)}${p.online ? ' · ONLINE' : ''}</option>`).join('') || '<option value="">Nenhum personagem</option>';
   itens = await sbRpc('mu_itens', { p_mundo: mundo });
   if (classe && !(mundo === '097d' ? CLASSES_97 : CLASSES_S6).some(c => c[0] === classe)) classe = '';
-  $('mundo-info').textContent = mundo === '097d' ? 'MU 0.97d · 210 itens · classes SM, BK, ELF e MG' : 'Season 6 Episode 3 · 694 itens · 7 classes';
+  $('mundo-info').textContent = (mundo === '097d' ? 'MU 0.97d · ' : 'Season 6 Episode 3 · ') + itens.length + ' itens · ' + (mundo === '097d' ? 'classes SM, BK, ELF e MG' : '7 classes');
+  $('contas').innerHTML = [...new Set(personagens.map(p => p.conta))].map(c => `<option value="${esc(c)}">`).join('');
+  if (categoria === 'novos' && !NOVOS[mundo].length) categoria = 12;
   $('classes').innerHTML = 'Classe:' + (mundo === '097d' ? CLASSES_97 : CLASSES_S6).map(([c, n]) => `<button type="button" class="cl-${c || 'TODOS'}" data-classe="${c}" aria-pressed="${c === classe}">${n}</button>`).join('');
-  $('categorias').innerHTML = CAT.map((c, i) => `<button type="button" data-cat="${i}" aria-pressed="${i === categoria}">${c}</button>`).join('');
+  $('categorias').innerHTML = (NOVOS[mundo].length ? `<button type="button" data-cat="novos" aria-pressed="${categoria === 'novos'}">★ Lançamentos</button>` : '')
+    + CAT.map((c, i) => `<button type="button" data-cat="${i}" aria-pressed="${i === categoria}">${c}</button>`).join('');
   desenhar();
 }
 function desenhar() {
   const q = $('busca').value.trim().toLowerCase();
   const soExc = $('so-exc').checked;
-  const lista = itens.filter(it => serve(it) && (!soExc || it.exclusivo) && (q ? it.nome.toLowerCase().includes(q) : (soExc && !q ? true : it.grupo === categoria)));
-  $('contagem').textContent = `${lista.length} itens${q ? ' encontrados' : ' em ' + CAT[categoria]}${classe ? ' para ' + classe : ''}`;
+  const lista = itens.filter(it => serve(it) && (!soExc || it.exclusivo) && (q ? it.nome.toLowerCase().includes(q) : (soExc && !q ? true : categoria === 'novos' ? novo(it) : it.grupo === categoria)));
+  $('contagem').textContent = `${lista.length} itens${q ? ' encontrados' : ' em ' + (CAT[categoria] || 'Lançamentos')}${classe ? ' para ' + classe : ''}`;
   $('grade').innerHTML = lista.map(it => `<button type="button" class="item" data-g="${it.grupo}" data-n="${it.numero}"><span class="foto">${fotoHtml(it, 72)}</span>${esc(it.nome)}<span class="classes">${etiquetas(it)}</span><small>${it.grupo} ${it.numero}</small></button>`).join('');
 }
 function abrir(it) {
@@ -174,28 +183,54 @@ function valores() {
 }
 const RESP = { chave_invalida: 'Chave inválida.', personagem_nao_existe: 'Personagem não encontrado.', conta_online: 'A conta está ONLINE. Peça para sair do jogo e tente de novo em 30 segundos.',
   item_nao_existe: 'Item não encontrado.', nivel_invalido: 'Nível inválido para este item.', opcao_invalida: 'Opção inválida.', sem_espaco: 'A mochila está cheia: não coube o item.', sem_resposta: 'O mundo 97d não respondeu (o servidor está ligado?). O pedido continua na fila.', erro: 'Erro ao colocar o item.' };
-$('dar').addEventListener('click', async () => {
-  const v = valores(), nome = $('personagem').value, m = $('msg');
-  if (!nome) return;
-  m.className = 'msg ok'; m.textContent = 'Colocando…';
-  try {
-    const args = { p_chave: chave, p_personagem: nome, p_grupo: atual.grupo, p_numero: atual.numero, p_nivel: v.nivel,
-      p_skill: v.skill, p_luck: v.luck, p_opcao: v.opcao, p_excelente: v.exc, p_quantidade: v.qtd };
-    let r = await sbRpc(mundo === '097d' ? 'mu_admin_dar_item_097d' : 'mu_admin_dar_item', args);
-    if (r.startsWith('fila:')) {
-      // o mundo 97d fica no PC do servidor: o pedido é executado lá em até ~20 s
-      const id = +r.slice(5);
-      for (let i = 0; i < 30 && (r.startsWith('fila:') || r === 'pendente' || r === 'processando'); i++) {
-        m.textContent = 'Enviado ao mundo 97d, aguardando… (' + (i * 2) + ' s)';
-        await new Promise(ok => setTimeout(ok, 2000));
-        r = (await sbRpc('mu_admin_pedido', { p_chave: chave, p_id: id })) || 'pendente';
-      }
-      if (r === 'pendente' || r === 'processando') r = 'sem_resposta';
+function destinos() {
+  const para = $('para').value;
+  if (para === 'um') return [$('personagem').value].filter(Boolean);
+  if (para === 'todos') return personagens.map(p => p.nome);
+  const conta = $('minha-conta').value.trim().toLowerCase();
+  return personagens.filter(p => p.conta.toLowerCase() === conta).map(p => p.nome);
+}
+async function darUm(nome, v, esperar, m) {
+  const args = { p_chave: chave, p_personagem: nome, p_grupo: atual.grupo, p_numero: atual.numero, p_nivel: v.nivel,
+    p_skill: v.skill, p_luck: v.luck, p_opcao: v.opcao, p_excelente: v.exc, p_quantidade: v.qtd };
+  let r = await sbRpc(mundo === '097d' ? 'mu_admin_dar_item_097d' : 'mu_admin_dar_item', args);
+  if (r.startsWith('fila:') && esperar) {
+    // o mundo 97d fica no PC do servidor: o pedido é executado lá em até ~20 s
+    const id = +r.slice(5);
+    for (let i = 0; i < 30 && (r.startsWith('fila:') || r === 'pendente' || r === 'processando'); i++) {
+      m.textContent = 'Enviado ao mundo 97d, aguardando… (' + (i * 2) + ' s)';
+      await new Promise(ok => setTimeout(ok, 2000));
+      r = (await sbRpc('mu_admin_pedido', { p_chave: chave, p_id: id })) || 'pendente';
     }
-    if (r.startsWith('ok:')) { m.textContent = `Pronto: ${r.slice(3)}× ${atual.nome} na mochila de ${nome}.`; }
-    else if (r.startsWith('ok_parcial:')) { m.className = 'msg erro'; m.textContent = `Só couberam ${r.split(':')[1]}: a mochila encheu.`; }
-    else { m.className = 'msg erro'; m.textContent = RESP[r] || r; }
+    if (r === 'pendente' || r === 'processando') r = 'sem_resposta';
+  }
+  return r;
+}
+$('dar').addEventListener('click', async () => {
+  const v = valores(), nomes = destinos(), m = $('msg');
+  m.className = 'msg ok';
+  if (!nomes.length) { m.className = 'msg erro'; m.textContent = $('para').value === 'meus' ? 'Nenhum personagem nessa conta: confira o login em "Minha conta".' : 'Escolha um personagem.'; return; }
+  if (nomes.length > 1 && !confirm(`Dar ${v.qtd}× ${atual.nome} para ${nomes.length} personagens?`)) return;
+  $('dar').disabled = true;
+  try {
+    if (nomes.length === 1) {
+      const nome = nomes[0], r = await (m.textContent = 'Colocando…', darUm(nome, v, true, m));
+      if (r.startsWith('ok:')) { m.textContent = `Pronto: ${r.slice(3)}× ${atual.nome} na mochila de ${nome}.`; }
+      else if (r.startsWith('ok_parcial:')) { m.className = 'msg erro'; m.textContent = `Só couberam ${r.split(':')[1]}: a mochila encheu.`; }
+      else { m.className = 'msg erro'; m.textContent = RESP[r] || r; }
+      return;
+    }
+    const falhas = {}; let ok = 0, fila = 0;
+    for (const [i, nome] of nomes.entries()) {
+      m.textContent = `Colocando… ${i + 1} de ${nomes.length}`;
+      const r = await darUm(nome, v, false, m);
+      if (r.startsWith('ok')) ok++; else if (r.startsWith('fila:')) fila++; else (falhas[RESP[r] || r] ??= []).push(nome);
+    }
+    m.className = Object.keys(falhas).length ? 'msg erro' : 'msg ok';
+    m.textContent = [ok && `Pronto em ${ok} personagens.`, fila && `${fila} pedidos enviados ao mundo 97d (saem em até ~20 s).`,
+      ...Object.entries(falhas).map(([e, n]) => `${e} (${n.length}: ${n.slice(0, 8).join(', ')}${n.length > 8 ? '…' : ''})`)].filter(Boolean).join(' ');
   } catch { m.className = 'msg erro'; m.textContent = 'Sem conexão com o Supabase.'; }
+  finally { $('dar').disabled = false; }
 });
 $('copiar').addEventListener('click', async () => {
   const v = valores();
@@ -203,9 +238,12 @@ $('copiar').addEventListener('click', async () => {
   try { await navigator.clipboard.writeText(cmd); $('msg').className = 'msg ok'; $('msg').textContent = `Copiado: ${cmd} (cola no chat do jogo, com GM)`; } catch { $('msg').textContent = cmd; }
 });
 $('grade').addEventListener('click', e => { const b = e.target.closest('.item'); if (b) abrir(itens.find(it => it.grupo === +b.dataset.g && it.numero === +b.dataset.n)); });
-$('categorias').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; categoria = +b.dataset.cat; $('busca').value = '';
+$('categorias').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; categoria = b.dataset.cat === 'novos' ? 'novos' : +b.dataset.cat; $('busca').value = '';
   for (const x of $('categorias').children) x.setAttribute('aria-pressed', String(x === b)); desenhar(); });
 $('busca').addEventListener('input', desenhar);
+$('minha-conta').value = localStorage.getItem('mu_admin_conta') || '';
+$('minha-conta').addEventListener('change', () => localStorage.setItem('mu_admin_conta', $('minha-conta').value.trim()));
+$('para').addEventListener('change', () => { $('c-conta').hidden = $('para').value !== 'meus'; $('dar').textContent = $('para').value === 'um' ? 'Colocar no personagem' : 'Colocar em todos'; });
 $('so-exc').addEventListener('change', desenhar);
 $('classes').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; classe = b.dataset.classe;
   for (const x of $('classes').querySelectorAll('button')) x.setAttribute('aria-pressed', String(x === b)); desenhar(); });
