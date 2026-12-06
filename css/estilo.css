@@ -1,20 +1,29 @@
 /* MU Wizard - noite azul, ouro e o vermelho do logo */
 :root {
   color-scheme: dark;
-  --fundo: #05080f;
-  --fundo-2: #0a1020;
-  --cartao: linear-gradient(180deg, rgba(18, 26, 46, 0.86), rgba(10, 15, 28, 0.9));
-  --linha: rgba(230, 184, 92, 0.16);
-  --linha-forte: rgba(230, 184, 92, 0.5);
-  --ouro: #e6b85c;
-  --ouro-claro: #ffe6a8;
-  --ouro-escuro: #a8741f;
-  --gradiente-ouro: linear-gradient(180deg, #fff0c4 0%, #f2c66a 45%, #c48a2c 100%);
-  --azul: #5bb2ff;
-  --vermelho: #e0472f;
-  --verde: #3ddc84;
-  --texto: #edf1f8;
-  --texto-2: #9eabc2;
+  /* paleta tirada da arte do logo (img/hero.webp) */
+  --noite: #070d1a;          /* céu noturno, parte escura */
+  --noite-2: #0b1c33;        /* céu noturno */
+  --noite-3: #1a2844;
+  --fundo: var(--noite);
+  --fundo-2: var(--noite-2);
+  --cartao: linear-gradient(180deg, rgba(20, 34, 62, 0.82), rgba(9, 16, 32, 0.92));
+  --linha: rgba(237, 179, 82, 0.16);
+  --linha-forte: rgba(237, 179, 82, 0.5);
+  --ouro: #edb352;           /* dourado das letras WIZARD */
+  --ouro-claro: #fcd48c;     /* brilho do dourado */
+  --ouro-escuro: #96470b;    /* bronze das sombras das letras */
+  --gradiente-ouro: linear-gradient(180deg, #fff1cc 0%, #fcd48c 22%, #edb352 55%, #96470b 100%);
+  --prata: #e0dfe0;          /* letras "MU" e "SEASON" */
+  --gradiente-prata: linear-gradient(180deg, #ffffff 0%, #e0dfe0 50%, #9b8f8d 100%);
+  --vermelho: #c83407;       /* brasa do "6" e do cristal do emblema */
+  --carmim: #730501;         /* vermelho fundo do emblema */
+  --gradiente-brasa: linear-gradient(180deg, #ff7a3d 0%, #c83407 55%, #730501 100%);
+  --azul: #91ccfc;           /* raio azul / luar */
+  --azul-forte: #2968e5;
+  --verde: #4fe39a;
+  --texto: #eef2f8;
+  --texto-2: #a3b1c8;
   --raio: 14px;
   --serif: 'Cinzel', 'Trajan Pro', Georgia, serif;
   --sans: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
@@ -212,3 +221,90 @@ code { font: 600 14px ui-monospace, 'Cascadia Code', Consolas, monospace; color:
   .comandos td { padding: 3px 0; border: 0; }
   .painel-acesso, .guia, .comandos { padding: 18px; }
 }
+
+
+/* ===== Paleta do logo em todo o site (ouro, prata, brasa, azul do raio, noite) ===== */
+body {
+  background:
+    radial-gradient(ellipse 60% 40% at 50% -5%, rgba(179, 216, 248, 0.10), transparent 70%),   /* luar */
+    radial-gradient(ellipse 45% 60% at -10% 55%, rgba(41, 104, 229, 0.10), transparent 70%),   /* raio azul */
+    radial-gradient(ellipse 45% 60% at 110% 45%, rgba(145, 204, 252, 0.06), transparent 70%),
+    radial-gradient(ellipse 70% 40% at 50% 105%, rgba(115, 5, 1, 0.22), transparent 70%),      /* brasa */
+    linear-gradient(180deg, var(--noite) 0%, #0a1426 50%, var(--noite) 100%);
+  background-attachment: fixed;
+}
+::selection { background: var(--vermelho); color: #fff; }
+html { scrollbar-color: var(--ouro-escuro) var(--noite); }
+::-webkit-scrollbar { width: 11px; } ::-webkit-scrollbar-track { background: var(--noite); }
+::-webkit-scrollbar-thumb { background: linear-gradient(180deg, var(--ouro), var(--ouro-escuro)); border-radius: 8px; border: 2px solid var(--noite); }
+.texto-prata { background: var(--gradiente-prata); -webkit-background-clip: text; background-clip: text; color: transparent; }
+
+/* topo */
+.topo.rolou, .pagina-admin .topo { background: rgba(7, 13, 26, 0.88); }
+.marca small { color: var(--prata); opacity: .7; }
+.menu a::after { background: linear-gradient(90deg, var(--vermelho), var(--ouro), var(--vermelho)); }
+.botao-vermelho { background: var(--gradiente-brasa); box-shadow: 0 0 0 1px rgba(252, 212, 140, .35) inset, 0 8px 26px rgba(200, 52, 7, 0.45); }
+.botao-vermelho:hover { filter: brightness(1.08); }
+.botao-ouro { color: #2a1503; }
+.botao-vazado { color: var(--prata); border-color: rgba(224, 223, 224, .35); }
+.botao-vazado:hover { color: #fff; border-color: var(--ouro); background: rgba(237, 179, 82, .08); }
+
+/* títulos: prata como o "MU"; sobretítulos em ouro; ornamento = cristal vermelho do emblema */
+.hero h1, .cabeca h2, .pagina-admin h1 { background: var(--gradiente-prata); -webkit-background-clip: text; background-clip: text; color: transparent; text-shadow: none; filter: drop-shadow(0 2px 14px rgba(0, 0, 0, .8)); }
+.cabeca small, .noticia .data, .plat small { color: var(--ouro); }
+.cabeca h2::after { content: "◆"; display: block; margin-top: 10px; font-size: 13px; line-height: 1; letter-spacing: 0;
+  color: var(--vermelho); -webkit-text-fill-color: var(--vermelho); text-shadow: 0 0 10px rgba(255, 106, 45, .9);
+  background: linear-gradient(90deg, transparent, var(--ouro) 30%, transparent 46%, transparent 54%, var(--ouro) 70%, transparent) center / 240px 1px no-repeat;
+  -webkit-background-clip: border-box; background-clip: border-box; }
+
+/* cartões: noite azul com fio dourado; brilho de brasa ao passar o mouse */
+.cartao { border-color: rgba(237, 179, 82, 0.14); box-shadow: 0 20px 60px rgba(0, 0, 0, .5), inset 0 1px 0 rgba(145, 204, 252, .05); }
+.cartao::before { background: linear-gradient(90deg, transparent, var(--ouro-claro), transparent); }
+.plat:hover, .vantagem:hover, .noticia:hover { border-color: rgba(237, 179, 82, .45); box-shadow: 0 20px 60px rgba(0, 0, 0, .5), 0 0 30px rgba(200, 52, 7, .18); }
+.vantagem, .noticia { transition: border-color .2s, box-shadow .2s; }
+.vantagem svg, .plataformas svg, .trilho li svg { color: var(--ouro); }
+.vantagem b, .plat strong, .noticia h3 { color: var(--prata); }
+
+/* números em ouro */
+.numeros strong { background: var(--gradiente-ouro); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.numeros .on, .numeros .off { -webkit-text-fill-color: currentColor; background: none; }
+.numeros small { color: var(--azul); opacity: .85; }
+
+/* ao vivo: etiqueta de brasa */
+.ao-vivo .etiqueta { background: linear-gradient(180deg, rgba(200, 52, 7, .3), rgba(115, 5, 1, .35)); border-color: rgba(200, 52, 7, .65); color: var(--ouro-claro); }
+.ao-vivo .etiqueta::before { background: #ff6a2d; box-shadow: 0 0 8px #ff6a2d; }
+.trilho li b { color: var(--prata); }
+
+/* cadastro */
+.cartao-conta { background: radial-gradient(ellipse at 50% 0, rgba(41, 104, 229, .14), transparent 60%), var(--cartao); }
+input { background: rgba(4, 8, 18, 0.75); }
+input:focus { border-color: var(--ouro); box-shadow: 0 0 0 3px rgba(237, 179, 82, .15); }
+label { color: var(--azul); opacity: .85; }
+
+/* ranking: ouro, prata e bronze do logo */
+.abas button:hover { color: var(--ouro-claro); border-color: rgba(200, 52, 7, .6); }
+th { color: var(--azul); opacity: .85; }
+tbody tr:hover td { background: rgba(200, 52, 7, .06); }
+tr.top1 td:first-child { color: var(--ouro-claro); text-shadow: 0 0 12px rgba(237, 179, 82, .6); }
+tr.top2 td:first-child { color: var(--prata); }
+tr.top3 td:first-child { color: #d0773a; }
+
+/* chamada: brasa do emblema embaixo, luar em cima */
+.chamada { background: radial-gradient(ellipse at 50% -10%, rgba(179, 216, 248, .16), transparent 55%), radial-gradient(ellipse at 50% 115%, rgba(200, 52, 7, .32), transparent 60%), var(--cartao); }
+
+/* plataformas */
+.plat .ico { background: linear-gradient(180deg, rgba(200, 52, 7, .25), rgba(115, 5, 1, .2)); border-color: rgba(237, 179, 82, .35); color: var(--ouro-claro); }
+
+/* rodapé */
+.rodape { border-top: 1px solid transparent; border-image: linear-gradient(90deg, transparent, var(--ouro), var(--vermelho), var(--ouro), transparent) 1; background: linear-gradient(180deg, transparent, rgba(11, 28, 51, .55)); }
+.rodape a:hover { color: var(--ouro-claro); }
+
+/* administração */
+.painel-acesso h2, .guia h2, .comandos h2 { background: var(--gradiente-ouro); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.comandos h3 { color: var(--prata); }
+.uso code { color: var(--azul); }
+.tag-gm { background: rgba(200, 52, 7, .22); color: #ffb08f; }
+.tag-todos { background: rgba(41, 104, 229, .2); color: var(--azul); }
+.copiar:hover { border-color: var(--ouro); }
+
+.plat .ico { flex: none; }
