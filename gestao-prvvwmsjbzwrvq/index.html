@@ -20,7 +20,7 @@
       <a href="#painel">Painel</a>
       <a href="#guia">Como fazer</a>
       <a href="#comandos">Comandos</a>
-      <a href="#itens">Itens</a>
+      <a href="itens.html">Dar itens</a>
     </nav>
     <a class="botao botao-vazado" href="../">← Site</a>
   </div>
@@ -39,6 +39,7 @@
         <input id="chave" type="password" autocomplete="current-password" required>
         <label style="display:flex;gap:8px;align-items:center;text-transform:none;letter-spacing:0;font-size:14px"><input id="lembrar" type="checkbox" style="width:auto"> Lembrar neste aparelho</label>
         <button class="botao botao-ouro" type="submit" style="width:100%;margin-top:14px">Abrir painel</button>
+        <a class="botao botao-vazado" href="itens.html" style="width:100%;margin-top:10px">Dar itens com foto (catálogo)</a>
         <p id="msg" class="msg" role="status"></p>
       </form>
     </section>
@@ -188,7 +189,7 @@ document.getElementById('acesso').addEventListener('submit', async e => {
   try {
     const url = await sbRpc('mu_painel', { p_chave: campo.value });
     if (typeof url === 'string' && /^https:\/\/[a-z0-9-]+\.trycloudflare\.com$/.test(url)) {
-      if (lembrar.checked) localStorage.setItem(CH, campo.value); else localStorage.removeItem(CH);
+      if (lembrar.checked) localStorage.setItem(CH, campo.value); else localStorage.removeItem(CH); sessionStorage.setItem(CH, campo.value);
       janela ? (janela.location = url) : (location.href = url);
       msg.textContent = 'Painel aberto em outra aba.';
     } else { janela && janela.close(); msg.className = 'msg erro'; msg.textContent = 'Chave errada, ou o servidor está desligado.'; }

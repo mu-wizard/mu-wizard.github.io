@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Itens · Administração · MU Wizard</title>
+<meta name="theme-color" content="#070d1a">
+<link rel="icon" href="../img/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/estilo.css">
+<style>
+  .barra-itens { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; align-items: end; padding: 20px 22px; }
+  .barra-itens select, .barra-itens input { width: 100%; padding: 12px 14px; border-radius: 8px; border: 1px solid rgba(255,255,255,.08); background: rgba(4,8,18,.75); color: var(--texto); font: 15px var(--sans); }
+  @media (max-width: 760px) { .barra-itens { grid-template-columns: 1fr; } }
+  .categorias { display: flex; flex-wrap: wrap; gap: 8px; margin: 18px 0; }
+  .categorias button { padding: 8px 14px; border-radius: 99px; border: 1px solid var(--linha); background: rgba(5,8,15,.6); color: var(--texto-2); font: 700 12px var(--sans); cursor: pointer; }
+  .categorias button[aria-pressed="true"] { color: #2a1503; background: var(--gradiente-ouro); border-color: transparent; }
+  .grade-itens { display: grid; grid-template-columns: repeat(auto-fill, minmax(118px, 1fr)); gap: 12px; }
+  .item { display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 12px 8px; border-radius: 12px; border: 1px solid rgba(237,179,82,.14);
+    background: radial-gradient(ellipse at 50% 35%, rgba(41,104,229,.12), transparent 70%), rgba(9,16,32,.85); color: var(--texto); cursor: pointer; font: 600 12px/1.25 var(--sans); text-align: center; }
+  .item:hover, .item:focus-visible { border-color: var(--ouro); box-shadow: 0 0 24px rgba(200,52,7,.2); }
+  .item .foto { width: 72px; height: 72px; display: grid; place-items: center; }
+  .item img { width: 72px !important; height: 72px !important; object-fit: contain; filter: drop-shadow(0 4px 8px rgba(0,0,0,.6)); }
+  .item .sem-foto { width: 56px; height: 56px; border-radius: 10px; display: grid; place-items: center; background: rgba(237,179,82,.1); color: var(--ouro); font: 700 20px var(--serif); }
+  .item small { color: var(--texto-2); font-weight: 500; }
+  dialog { width: min(520px, 94vw); padding: 0; border: 1px solid rgba(237,179,82,.4); border-radius: 16px; background: #0c1628; color: var(--texto); box-shadow: 0 30px 80px rgba(0,0,0,.7); }
+  dialog::backdrop { background: rgba(3,6,12,.75); backdrop-filter: blur(3px); }
+  .dlg { padding: 24px; }
+  .dlg-topo { display: flex; gap: 16px; align-items: center; }
+  .dlg-topo .foto { width: 96px; height: 96px; display: grid; place-items: center; border-radius: 12px; background: radial-gradient(ellipse, rgba(41,104,229,.2), transparent 70%); }
+  .dlg-topo img { width: 96px !important; height: 96px !important; object-fit: contain; }
+  .dlg h2 { margin: 0; font: 700 20px var(--serif); color: var(--prata); }
+  .dlg .cod { color: var(--azul); font: 600 13px ui-monospace, Consolas, monospace; }
+  .opcoes { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 16px; margin-top: 18px; }
+  .opcoes label { margin: 10px 0 4px; }
+  .opcoes select, .opcoes input[type=number] { width: 100%; padding: 10px 12px; border-radius: 8px; border: 1px solid rgba(255,255,255,.08); background: rgba(4,8,18,.75); color: var(--texto); font: 15px var(--sans); }
+  .marcar { display: flex; align-items: center; gap: 10px; margin-top: 12px; color: var(--texto); font: 600 14px var(--sans); text-transform: none; letter-spacing: 0; }
+  .marcar input { width: 18px; height: 18px; accent-color: var(--ouro); }
+  .dlg-acoes { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 22px; }
+  .dlg-acoes .botao { flex: 1; }
+  .aviso-online { color: #ffb08f; font-size: 13px; }
+</style>
+</head>
+<body class="pagina-admin">
+<header class="topo">
+  <div class="envolve">
+    <a class="marca" href="./" aria-label="Voltar à administração"><b class="texto-ouro">MU WIZARD</b><small>Itens</small></a>
+    <nav class="menu" aria-label="Administração"><a href="./">Administração</a><a href="./#comandos">Comandos</a></nav>
+    <a class="botao botao-vazado" href="./">← Voltar</a>
+  </div>
+</header>
+
+<main class="envolve">
+  <h1>Dar itens</h1>
+  <p class="sub">Escolha o personagem, clique no item e ajuste as opções. O item vai para o primeiro espaço livre da mochila. A conta precisa estar <b>fora do jogo</b> (com ela online o jogo apagaria o item ao salvar).</p>
+
+  <form class="cartao barra-itens" id="acesso" style="display:none">
+    <div><label for="chave">Chave de administração</label><input id="chave" type="password" autocomplete="current-password" required></div>
+    <div><button class="botao botao-ouro" type="submit" style="width:100%">Entrar</button></div>
+  </form>
+
+  <div id="area" hidden>
+    <div class="cartao barra-itens">
+      <div><label for="personagem">Personagem</label><select id="personagem"></select></div>
+      <div><label for="busca">Procurar item</label><input id="busca" type="search" placeholder="ex.: bless, dragon, wings"></div>
+    </div>
+    <div class="categorias" id="categorias" role="group" aria-label="Categorias"></div>
+    <p id="contagem" class="sub" style="margin:0 0 10px"></p>
+    <div class="grade-itens" id="grade"></div>
+  </div>
+  <p id="msg-geral" class="msg" role="status"></p>
+</main>
+
+<dialog id="dlg" aria-labelledby="dlg-nome">
+  <form class="dlg" method="dialog" id="form-item">
+    <div class="dlg-topo"><div class="foto" id="dlg-foto"></div><div><h2 id="dlg-nome"></h2><div class="cod" id="dlg-cod"></div><div class="aviso-online" id="dlg-online"></div></div></div>
+    <div class="opcoes">
+      <div><label for="o-qtd">Quantidade</label><input id="o-qtd" type="number" min="1" max="20" value="1"></div>
+      <div id="c-nivel"><label for="o-nivel">Nível</label><select id="o-nivel"></select></div>
+      <div id="c-opcao"><label for="o-opcao">Opção adicional</label><select id="o-opcao"><option value="0">Nenhuma</option><option value="1">+4</option><option value="2">+8</option><option value="3">+12</option><option value="4">+16</option><option value="5">+20</option><option value="6">+24</option><option value="7">+28</option></select></div>
+      <div></div>
+      <label class="marcar" id="c-skill"><input type="checkbox" id="o-skill"> Skill</label>
+      <label class="marcar" id="c-luck"><input type="checkbox" id="o-luck"> Luck</label>
+      <label class="marcar" id="c-exc"><input type="checkbox" id="o-exc"> Excelente (todas as opções)</label>
+    </div>
+    <div class="dlg-acoes">
+      <button class="botao botao-ouro" type="button" id="dar">Colocar no personagem</button>
+      <button class="botao botao-vazado" type="button" id="copiar">Copiar comando /item</button>
+    </div>
+    <p id="msg" class="msg" role="status"></p>
+    <div class="dlg-acoes" style="margin-top:8px"><button class="botao botao-vazado" value="fechar" style="flex:none">Fechar</button></div>
+  </form>
+</dialog>
+
+<script src="../js/supabase.js"></script>
+<script>
+const CAT = ['Espadas', 'Machados', 'Maças e cetros', 'Lanças', 'Arcos e bestas', 'Cajados', 'Escudos', 'Elmos', 'Armaduras', 'Calças', 'Luvas', 'Botas',
+             'Asas, orbes e joias', 'Pets, anéis e pingentes', 'Poções e diversos', 'Pergaminhos'];
+const CH = 'mu_admin_chave';
+const $ = id => document.getElementById(id);
+let chave = localStorage.getItem(CH) || sessionStorage.getItem(CH) || '';
+let itens = [], personagens = [], categoria = 12, atual = null;
+const foto = it => `itens/${it.grupo}_${it.numero}.webp`;
+const fotoHtml = (it, t) => `<img src="${foto(it)}" alt="" loading="lazy" width="${t}" height="${t}" style="width:auto;height:auto" onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'sem-foto',textContent:'${esc(it.nome).replace(/'/g, '')[0] || '?'}'}))">`;
+
+async function entrar() {
+  try {
+    personagens = await sbRpc('mu_admin_personagens', { p_chave: chave });
+  } catch { $('acesso').style.display = ''; $('area').hidden = true; if (chave) $('msg-geral').textContent = 'Chave inválida.'; $('msg-geral').className = 'msg erro'; return; }
+  sessionStorage.setItem(CH, chave);
+  $('acesso').style.display = 'none'; $('area').hidden = false; $('msg-geral').textContent = '';
+  $('personagem').innerHTML = personagens.map(p => `<option value="${esc(p.nome)}">${esc(p.nome)} · ${esc(p.classe)} · conta ${esc(p.conta)}${p.online ? ' · ONLINE' : ''}</option>`).join('') || '<option value="">Nenhum personagem</option>';
+  itens = await sbRpc('mu_itens');
+  $('categorias').innerHTML = CAT.map((c, i) => `<button type="button" data-cat="${i}" aria-pressed="${i === categoria}">${c}</button>`).join('');
+  desenhar();
+}
+function desenhar() {
+  const q = $('busca').value.trim().toLowerCase();
+  const lista = itens.filter(it => q ? it.nome.toLowerCase().includes(q) : it.grupo === categoria);
+  $('contagem').textContent = `${lista.length} itens${q ? ' encontrados' : ' em ' + CAT[categoria]}`;
+  $('grade').innerHTML = lista.map(it => `<button type="button" class="item" data-g="${it.grupo}" data-n="${it.numero}"><span class="foto">${fotoHtml(it, 72)}</span>${esc(it.nome)}<small>${it.grupo} ${it.numero}</small></button>`).join('');
+}
+function abrir(it) {
+  atual = it;
+  const p = personagens.find(x => x.nome === $('personagem').value);
+  $('dlg-foto').innerHTML = fotoHtml(it, 96);
+  $('dlg-nome').textContent = it.nome;
+  $('dlg-cod').textContent = `Grupo ${it.grupo} · número ${it.numero} · ${it.largura}×${it.altura} casas`;
+  $('dlg-online').textContent = p && p.online ? 'Atenção: esta conta está ONLINE. Peça para sair do jogo antes.' : '';
+  $('o-nivel').innerHTML = Array.from({ length: it.nivel_max + 1 }, (_, i) => `<option value="${i}">+${i}</option>`).join('');
+  $('c-nivel').hidden = it.nivel_max === 0;
+  $('c-skill').hidden = !it.tem_skill; $('c-luck').hidden = !it.tem_luck; $('c-opcao').hidden = !it.tem_opcao; $('c-exc').hidden = !it.tem_exc;
+  for (const id of ['o-skill', 'o-luck', 'o-exc']) $(id).checked = false;
+  $('o-opcao').value = '0'; $('o-qtd').value = '1'; $('msg').textContent = '';
+  $('dlg').showModal();
+}
+function valores() {
+  const it = atual;
+  return { nivel: it.nivel_max ? +$('o-nivel').value : 0, skill: it.tem_skill && $('o-skill').checked, luck: it.tem_luck && $('o-luck').checked,
+           opcao: it.tem_opcao ? +$('o-opcao').value : 0, exc: it.tem_exc && $('o-exc').checked, qtd: Math.min(20, Math.max(1, +$('o-qtd').value || 1)) };
+}
+const RESP = { chave_invalida: 'Chave inválida.', personagem_nao_existe: 'Personagem não encontrado.', conta_online: 'A conta está ONLINE. Peça para sair do jogo e tente de novo em 30 segundos.',
+  item_nao_existe: 'Item não encontrado.', nivel_invalido: 'Nível inválido para este item.', opcao_invalida: 'Opção inválida.', sem_espaco: 'A mochila está cheia: não coube o item.' };
+$('dar').addEventListener('click', async () => {
+  const v = valores(), nome = $('personagem').value, m = $('msg');
+  if (!nome) return;
+  m.className = 'msg ok'; m.textContent = 'Colocando…';
+  try {
+    const r = await sbRpc('mu_admin_dar_item', { p_chave: chave, p_personagem: nome, p_grupo: atual.grupo, p_numero: atual.numero, p_nivel: v.nivel,
+      p_skill: v.skill, p_luck: v.luck, p_opcao: v.opcao, p_excelente: v.exc, p_quantidade: v.qtd });
+    if (r.startsWith('ok:')) { m.textContent = `Pronto: ${r.slice(3)}× ${atual.nome} na mochila de ${nome}.`; }
+    else if (r.startsWith('ok_parcial:')) { m.className = 'msg erro'; m.textContent = `Só couberam ${r.split(':')[1]}: a mochila encheu.`; }
+    else { m.className = 'msg erro'; m.textContent = RESP[r] || r; }
+  } catch { m.className = 'msg erro'; m.textContent = 'Sem conexão com o Supabase.'; }
+});
+$('copiar').addEventListener('click', async () => {
+  const v = valores();
+  const cmd = `/item ${atual.grupo} ${atual.numero} ${v.nivel} ${v.exc ? 63 : 0} ${v.skill || v.exc ? 1 : 0} ${v.luck ? 1 : 0} ${v.opcao}`;
+  try { await navigator.clipboard.writeText(cmd); $('msg').className = 'msg ok'; $('msg').textContent = `Copiado: ${cmd} (cola no chat do jogo, com GM)`; } catch { $('msg').textContent = cmd; }
+});
+$('grade').addEventListener('click', e => { const b = e.target.closest('.item'); if (b) abrir(itens.find(it => it.grupo === +b.dataset.g && it.numero === +b.dataset.n)); });
+$('categorias').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; categoria = +b.dataset.cat; $('busca').value = '';
+  for (const x of $('categorias').children) x.setAttribute('aria-pressed', String(x === b)); desenhar(); });
+$('busca').addEventListener('input', desenhar);
+$('acesso').addEventListener('submit', e => { e.preventDefault(); chave = $('chave').value; entrar(); });
+if (chave) entrar(); else $('acesso').style.display = '';
+setInterval(async () => { if (!chave || $('area').hidden) return; try { personagens = await sbRpc('mu_admin_personagens', { p_chave: chave }); } catch {} }, 20000);
+</script>
+</body>
+</html>
