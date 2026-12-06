@@ -51,6 +51,10 @@
   .filtro-classe button { padding: 9px 16px; border-radius: 10px; border: 1px solid currentColor; background: rgba(5,8,15,.6); font: 800 14px var(--sans); cursor: pointer; opacity: .55; }
   .filtro-classe button[aria-pressed="true"] { opacity: 1; background: rgba(255,255,255,.08); box-shadow: 0 0 14px currentColor; }
   .dlg-classes { margin-top: 8px; color: var(--texto-2); font-size: 13px; }
+  .mundos { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-bottom: 16px; }
+  .mundos button { padding: 14px 28px; border-radius: 12px; border: 1px solid var(--linha-forte); background: rgba(5,8,15,.6); color: var(--texto-2); font: 700 18px var(--serif); letter-spacing: 1px; cursor: pointer; }
+  .mundos button[aria-pressed="true"] { color: #2a1503; background: var(--gradiente-ouro); border-color: transparent; box-shadow: 0 0 24px rgba(237,179,82,.3); }
+  #mundo-info { color: var(--texto-2); font-size: 14px; }
 </style>
 </head>
 <body class="pagina-admin">
@@ -72,6 +76,11 @@
   </form>
 
   <div id="area" hidden>
+    <div class="mundos" id="mundos" role="group" aria-label="Mundo">
+      <button type="button" data-mundo="s6" aria-pressed="true">Season 6</button>
+      <button type="button" data-mundo="097d" aria-pressed="false">97d</button>
+      <span id="mundo-info"></span>
+    </div>
     <div class="cartao barra-itens">
       <div><label for="personagem">Personagem</label><select id="personagem"></select></div>
       <div><label for="busca">Procurar item</label><input id="busca" type="search" placeholder="ex.: bless, dragon, wings"></div>
@@ -112,8 +121,9 @@ const CAT = ['Espadas', 'Machados', 'Maças e cetros', 'Lanças', 'Arcos e besta
 const CH = 'mu_admin_chave';
 const $ = id => document.getElementById(id);
 let chave = localStorage.getItem(CH) || sessionStorage.getItem(CH) || '';
-let itens = [], personagens = [], categoria = 12, atual = null, classe = '';
-const CLASSES = [['', 'Todas'], ['SM', 'SM'], ['BK', 'BK'], ['ELF', 'ELF'], ['MG', 'MG'], ['DL', 'DL'], ['SUM', 'SUM'], ['RF', 'RF']];
+let itens = [], personagens = [], categoria = 12, atual = null, classe = '', mundo = 's6';
+const CLASSES_S6 = [['', 'Todas'], ['SM', 'SM'], ['BK', 'BK'], ['ELF', 'ELF'], ['MG', 'MG'], ['DL', 'DL'], ['SUM', 'SUM'], ['RF', 'RF']];
+const CLASSES_97 = [['', 'Todas'], ['SM', 'SM'], ['BK', 'BK'], ['ELF', 'ELF'], ['MG', 'MG']];
 const etiquetas = it => (it.classes.length ? it.classes : ['TODOS']).map(c => `<span class="cl cl-${c}">${c}</span>`).join('');
 const serve = it => !classe || !it.classes.length || it.classes.includes(classe);
 const foto = it => `itens/${it.grupo}_${it.numero}.webp`;
@@ -121,13 +131,15 @@ const fotoHtml = (it, t) => `<img src="${foto(it)}" alt="" loading="lazy" width=
 
 async function entrar() {
   try {
-    personagens = await sbRpc('mu_admin_personagens', { p_chave: chave });
+    personagens = await sbRpc('mu_admin_personagens', { p_chave: chave, p_mundo: mundo });
   } catch { $('acesso').style.display = ''; $('area').hidden = true; if (chave) $('msg-geral').textContent = 'Chave inválida.'; $('msg-geral').className = 'msg erro'; return; }
   sessionStorage.setItem(CH, chave);
   $('acesso').style.display = 'none'; $('area').hidden = false; $('msg-geral').textContent = '';
   $('personagem').innerHTML = personagens.map(p => `<option value="${esc(p.nome)}">${esc(p.nome)} · ${esc(p.classe)} · conta ${esc(p.conta)}${p.online ? ' · ONLINE' : ''}</option>`).join('') || '<option value="">Nenhum personagem</option>';
-  itens = await sbRpc('mu_itens');
-  $('classes').innerHTML = 'Classe:' + CLASSES.map(([c, n]) => `<button type="button" class="cl-${c || 'TODOS'}" data-classe="${c}" aria-pressed="${c === classe}">${n}</button>`).join('');
+  itens = await sbRpc('mu_itens', { p_mundo: mundo });
+  if (classe && !(mundo === '097d' ? CLASSES_97 : CLASSES_S6).some(c => c[0] === classe)) classe = '';
+  $('mundo-info').textContent = mundo === '097d' ? 'MU 0.97d · 210 itens · classes SM, BK, ELF e MG' : 'Season 6 Episode 3 · 694 itens · 7 classes';
+  $('classes').innerHTML = 'Classe:' + (mundo === '097d' ? CLASSES_97 : CLASSES_S6).map(([c, n]) => `<button type="button" class="cl-${c || 'TODOS'}" data-classe="${c}" aria-pressed="${c === classe}">${n}</button>`).join('');
   $('categorias').innerHTML = CAT.map((c, i) => `<button type="button" data-cat="${i}" aria-pressed="${i === categoria}">${c}</button>`).join('');
   desenhar();
 }
@@ -158,14 +170,25 @@ function valores() {
            opcao: it.tem_opcao ? +$('o-opcao').value : 0, exc: it.tem_exc && $('o-exc').checked, qtd: Math.min(20, Math.max(1, +$('o-qtd').value || 1)) };
 }
 const RESP = { chave_invalida: 'Chave inválida.', personagem_nao_existe: 'Personagem não encontrado.', conta_online: 'A conta está ONLINE. Peça para sair do jogo e tente de novo em 30 segundos.',
-  item_nao_existe: 'Item não encontrado.', nivel_invalido: 'Nível inválido para este item.', opcao_invalida: 'Opção inválida.', sem_espaco: 'A mochila está cheia: não coube o item.' };
+  item_nao_existe: 'Item não encontrado.', nivel_invalido: 'Nível inválido para este item.', opcao_invalida: 'Opção inválida.', sem_espaco: 'A mochila está cheia: não coube o item.', sem_resposta: 'O mundo 97d não respondeu (o servidor está ligado?). O pedido continua na fila.', erro: 'Erro ao colocar o item.' };
 $('dar').addEventListener('click', async () => {
   const v = valores(), nome = $('personagem').value, m = $('msg');
   if (!nome) return;
   m.className = 'msg ok'; m.textContent = 'Colocando…';
   try {
-    const r = await sbRpc('mu_admin_dar_item', { p_chave: chave, p_personagem: nome, p_grupo: atual.grupo, p_numero: atual.numero, p_nivel: v.nivel,
-      p_skill: v.skill, p_luck: v.luck, p_opcao: v.opcao, p_excelente: v.exc, p_quantidade: v.qtd });
+    const args = { p_chave: chave, p_personagem: nome, p_grupo: atual.grupo, p_numero: atual.numero, p_nivel: v.nivel,
+      p_skill: v.skill, p_luck: v.luck, p_opcao: v.opcao, p_excelente: v.exc, p_quantidade: v.qtd };
+    let r = await sbRpc(mundo === '097d' ? 'mu_admin_dar_item_097d' : 'mu_admin_dar_item', args);
+    if (r.startsWith('fila:')) {
+      // o mundo 97d fica no PC do servidor: o pedido é executado lá em até ~20 s
+      const id = +r.slice(5);
+      for (let i = 0; i < 30 && (r.startsWith('fila:') || r === 'pendente' || r === 'processando'); i++) {
+        m.textContent = 'Enviado ao mundo 97d, aguardando… (' + (i * 2) + ' s)';
+        await new Promise(ok => setTimeout(ok, 2000));
+        r = (await sbRpc('mu_admin_pedido', { p_chave: chave, p_id: id })) || 'pendente';
+      }
+      if (r === 'pendente' || r === 'processando') r = 'sem_resposta';
+    }
     if (r.startsWith('ok:')) { m.textContent = `Pronto: ${r.slice(3)}× ${atual.nome} na mochila de ${nome}.`; }
     else if (r.startsWith('ok_parcial:')) { m.className = 'msg erro'; m.textContent = `Só couberam ${r.split(':')[1]}: a mochila encheu.`; }
     else { m.className = 'msg erro'; m.textContent = RESP[r] || r; }
@@ -184,7 +207,9 @@ $('classes').addEventListener('click', e => { const b = e.target.closest('button
   for (const x of $('classes').querySelectorAll('button')) x.setAttribute('aria-pressed', String(x === b)); desenhar(); });
 $('acesso').addEventListener('submit', e => { e.preventDefault(); chave = $('chave').value; entrar(); });
 if (chave) entrar(); else $('acesso').style.display = '';
-setInterval(async () => { if (!chave || $('area').hidden) return; try { personagens = await sbRpc('mu_admin_personagens', { p_chave: chave }); } catch {} }, 20000);
+setInterval(async () => { if (!chave || $('area').hidden) return; try { personagens = await sbRpc('mu_admin_personagens', { p_chave: chave, p_mundo: mundo }); } catch {} }, 20000);
+$('mundos').addEventListener('click', e => { const b = e.target.closest('button'); if (!b || b.dataset.mundo === mundo) return; mundo = b.dataset.mundo;
+  for (const x of $('mundos').querySelectorAll('button')) x.setAttribute('aria-pressed', String(x === b)); entrar(); });
 </script>
 </body>
 </html>

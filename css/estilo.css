@@ -309,3 +309,14 @@ tr.top3 td:first-child { color: #d0773a; }
 .copiar:hover { border-color: var(--ouro); }
 
 .plat .ico { flex: none; }
+
+/* mundos */
+.grade-mundos { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; }
+.mundo { padding: 30px; display: flex; flex-direction: column; gap: 10px; background: radial-gradient(ellipse at 50% 0, rgba(237,179,82,.14), transparent 60%), var(--cartao); }
+.mundo-97 { background: radial-gradient(ellipse at 50% 0, rgba(200,52,7,.22), transparent 60%), var(--cartao); }
+.mundo-tag { align-self: flex-start; padding: 4px 12px; border-radius: 99px; border: 1px solid var(--linha-forte); color: var(--ouro); font: 700 11px var(--sans); letter-spacing: 2px; text-transform: uppercase; }
+.mundo h3 { margin: 4px 0 0; font: 700 26px var(--serif); background: var(--gradiente-prata); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.mundo ul { margin: 6px 0 14px; padding-left: 18px; color: var(--texto-2); } .mundo li { margin: 6px 0; } .mundo li b { color: var(--texto); }
+.mundo .botao { margin-top: auto; align-self: flex-start; }
+@media (max-width: 860px) { .grade-mundos { grid-template-columns: 1fr; } }
+.numeros { grid-template-columns: repeat(5, 1fr); }

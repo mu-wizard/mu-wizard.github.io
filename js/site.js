@@ -12,7 +12,9 @@ window.addEventListener('DOMContentLoaded', () => {
       const s = await sbStatus();
       $('n-status').textContent = s.online ? 'Online' : 'Offline';
       $('n-status').className = s.online ? 'on' : 'off';
-      $('n-online').textContent = s.online ? fmt(s.jogadores) : '0';
+      $('n-status97').textContent = s.online97 ? 'Online' : 'Offline';
+      $('n-status97').className = s.online97 ? 'on' : 'off';
+      $('n-online').textContent = fmt((s.online ? s.jogadores : 0) + (s.online97 ? s.jogadores97 : 0));
       for (const a of document.querySelectorAll('.jogar-web')) {
         a.href = s.jogarUrl ? 'jogar/' : '#jogar';
         a.setAttribute('aria-disabled', s.jogarUrl ? 'false' : 'true');
@@ -25,7 +27,6 @@ window.addEventListener('DOMContentLoaded', () => {
     if (!i) return;
     $('n-exp').textContent = `${fmt(i.experiencia)}x`;
     $('n-nivel').textContent = fmt(i.nivel_max);
-    $('n-mestre').textContent = fmt(i.mestre_max);
   }).catch(() => {});
 
   // ranking

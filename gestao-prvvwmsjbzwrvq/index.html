@@ -38,8 +38,11 @@
         <label for="chave">Chave de administração</label>
         <input id="chave" type="password" autocomplete="current-password" required>
         <label style="display:flex;gap:8px;align-items:center;text-transform:none;letter-spacing:0;font-size:14px"><input id="lembrar" type="checkbox" style="width:auto"> Lembrar neste aparelho</label>
-        <button class="botao botao-ouro" type="submit" style="width:100%;margin-top:14px">Abrir painel</button>
-        <a class="botao botao-vazado" href="itens.html" style="width:100%;margin-top:10px">Dar itens com foto (catálogo)</a>
+        <div style="display:flex;gap:10px;margin-top:14px">
+          <button class="botao botao-ouro" type="submit" name="mundo" value="s6" style="flex:1">Painel Season 6</button>
+          <button class="botao botao-vermelho" type="submit" name="mundo" value="097d" style="flex:1">Painel 97d</button>
+        </div>
+        <a class="botao botao-vazado" href="itens.html" style="width:100%;margin-top:10px">Dar itens com foto (Season 6 e 97d)</a>
         <p id="msg" class="msg" role="status"></p>
       </form>
     </section>
@@ -183,11 +186,12 @@ const CH = 'mu_admin_chave';
 const campo = document.getElementById('chave'), lembrar = document.getElementById('lembrar'), msg = document.getElementById('msg');
 if (localStorage.getItem(CH)) { campo.value = localStorage.getItem(CH); lembrar.checked = true; }
 document.getElementById('acesso').addEventListener('submit', async e => {
+  const mundo = (e.submitter && e.submitter.value) || 's6';
   e.preventDefault();
   const janela = window.open('', '_blank'); // abre já no clique (bloqueador de pop-up)
   msg.className = 'msg ok'; msg.textContent = 'Buscando o endereço…';
   try {
-    const url = await sbRpc('mu_painel', { p_chave: campo.value });
+    const url = await sbRpc('mu_painel', { p_chave: campo.value, p_mundo: mundo });
     if (typeof url === 'string' && /^https:\/\/[a-z0-9-]+\.trycloudflare\.com$/.test(url)) {
       if (lembrar.checked) localStorage.setItem(CH, campo.value); else localStorage.removeItem(CH); sessionStorage.setItem(CH, campo.value);
       janela ? (janela.location = url) : (location.href = url);

@@ -3,14 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>MU Wizard · Season 6 no navegador, PC e Android</title>
-<meta name="description" content="MU Wizard Season 6: crie sua conta grátis e jogue direto no navegador, no PC ou no Android. Ranking ao vivo e status do servidor.">
+<title>MU Wizard · Season 6 e 97d no navegador, PC e Android</title>
+<meta name="description" content="MU Wizard: dois mundos, Season 6 e 97d clássica. Crie sua conta grátis e jogue no navegador (PC e celular), no Windows ou no Android.">
 <meta property="og:title" content="MU Wizard · Season 6">
 <meta property="og:description" content="Jogue no navegador, no PC ou no Android. Conta grátis.">
 <meta property="og:image" content="https://mu-wizard.github.io/img/og.jpg">
 <meta name="theme-color" content="#05080f">
 <link rel="icon" href="img/favicon.png">
 <link rel="apple-touch-icon" href="img/icone.png">
+<link rel="manifest" href="manifest.webmanifest">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
@@ -35,9 +36,10 @@
 
 <header class="topo" id="topo">
   <div class="envolve">
-    <a class="marca" href="#inicio" aria-label="MU Wizard, início"><b class="texto-ouro">MU WIZARD</b><small>Season 6</small></a>
+    <a class="marca" href="#inicio" aria-label="MU Wizard, início"><b class="texto-ouro">MU WIZARD</b><small>Season 6 · 97d</small></a>
     <nav class="menu" aria-label="Seções">
       <a href="#noticias">Notícias</a>
+      <a href="#mundos">Mundos</a>
       <a href="#ranking">Ranking</a>
       <a href="#jogar">Jogar</a>
       <a href="#conta">Criar conta</a>
@@ -50,11 +52,11 @@
   <section class="hero">
     <div class="envolve">
       <img class="logo-hero" src="img/logo.webp" alt="MU Wizard Season 6" width="1040" height="718" fetchpriority="high">
-      <h1>O MU clássico, onde você estiver</h1>
-      <p>Jogue direto no navegador, sem baixar nada, ou pelo PC e pelo Android. Uma conta só, os mesmos personagens em todos.</p>
+      <h1>Dois mundos MU, uma só conta</h1>
+      <p><b>Season 6</b> com as 7 classes ou a clássica <b>97d</b>. Jogue direto no navegador, no PC ou no celular, sem baixar nada. A mesma conta entra nos dois mundos.</p>
       <div class="acoes">
-        <a class="botao botao-ouro botao-grande jogar-web" href="#jogar"><svg class="i"><use href="#i-play"/></svg>Jogar no navegador</a>
-        <a class="botao botao-vazado botao-grande" href="#conta">Criar conta grátis</a>
+        <a class="botao botao-ouro botao-grande jogar-web" href="#jogar"><svg class="i"><use href="#i-play"/></svg>Jogar agora</a>
+        <a class="botao botao-vazado botao-grande" href="#mundos">Conhecer os mundos</a>
       </div>
       <div class="plataformas">
         <span><svg class="i"><use href="#i-globo"/></svg>Navegador</span>
@@ -66,11 +68,12 @@
 
   <div class="envolve">
     <div class="cartao numeros" aria-live="polite">
-      <div><small>Servidor</small><strong id="n-status">…</strong></div>
+      <div><small>Season 6</small><strong id="n-status">…</strong></div>
+      <div><small>97d clássica</small><strong id="n-status97">…</strong></div>
       <div><small>Jogando agora</small><strong id="n-online">…</strong></div>
       <div><small>Experiência</small><strong id="n-exp">…</strong></div>
       <div><small>Nível máximo</small><strong id="n-nivel">…</strong></div>
-      <div><small>Nível mestre</small><strong id="n-mestre">…</strong></div>
+
     </div>
     <div class="cartao ao-vivo">
       <span class="etiqueta">Ao vivo</span>
@@ -78,12 +81,42 @@
     </div>
   </div>
 
+  <section class="bloco" id="mundos">
+    <div class="envolve">
+      <div class="cabeca"><small>Escolha seu mundo</small><h2>Season 6 ou 97d</h2><p>Os dois estão sempre no ar. Na tela do jogo, depois de "Começar", você escolhe em qual entrar. Cada mundo tem os seus personagens; a conta é a mesma.</p></div>
+      <div class="grade-mundos">
+        <article class="cartao mundo">
+          <span class="mundo-tag">Season 6 · Episode 3</span>
+          <h3>MU Wizard Season 6</h3>
+          <ul>
+            <li><b>7 classes:</b> SM, BK, ELF, MG, DL, Summoner e Rage Fighter, com as 3ª evoluções</li>
+            <li><b>Nível 400</b> e <b>nível mestre até 200</b></li>
+            <li>Asas, sockets, Castle Siege, Kanturu, Crywolf, Blood Castle, Devil Square, Chaos Castle</li>
+            <li><b>Joga em:</b> navegador (PC e celular), Windows e Android</li>
+          </ul>
+          <a class="botao botao-ouro jogar-web" href="#jogar"><svg class="i"><use href="#i-play"/></svg>Jogar Season 6</a>
+        </article>
+        <article class="cartao mundo mundo-97">
+          <span class="mundo-tag">Clássica · 0.97d</span>
+          <h3>MU Wizard 97d</h3>
+          <ul>
+            <li><b>4 classes clássicas:</b> Dark Wizard, Dark Knight, Fairy Elf e Magic Gladiator</li>
+            <li><b>Nível 400</b>, ritmo e itens da época (210 itens)</li>
+            <li><b>14 mapas:</b> Lorencia, Dungeon, Devias, Noria, Lost Tower, Atlans, Tarkan, Icarus, Devil Square e mais</li>
+            <li><b>Joga em:</b> navegador, no PC e no celular</li>
+          </ul>
+          <a class="botao botao-vermelho jogar-web" href="#jogar"><svg class="i"><use href="#i-play"/></svg>Jogar 97d</a>
+        </article>
+      </div>
+    </div>
+  </section>
+
   <section class="bloco" id="conta">
     <div class="envolve">
       <div class="cabeca"><small>Grátis e na hora</small><h2>Crie sua conta</h2></div>
       <div class="conta">
         <div class="vantagens">
-          <div class="cartao vantagem"><svg class="i"><use href="#i-globo"/></svg><div><b>Uma conta, três plataformas</b><span>Os mesmos personagens no navegador, no PC e no Android.</span></div></div>
+          <div class="cartao vantagem"><svg class="i"><use href="#i-globo"/></svg><div><b>Uma conta, três plataformas</b><span>A mesma conta nos dois mundos (Season 6 e 97d), no navegador, no PC e no Android.</span></div></div>
           <div class="cartao vantagem"><svg class="i"><use href="#i-raio"/></svg><div><b>Acesso imediato</b><span>Criou, já pode entrar. Sem e-mail de confirmação e sem cartão.</span></div></div>
           <div class="cartao vantagem"><svg class="i"><use href="#i-coroa"/></svg><div><b>Seu nome no Hall da Fama</b><span>Ranking ao vivo de personagens, PKs e guildas, direto do jogo.</span></div></div>
           <div class="cartao vantagem"><svg class="i"><use href="#i-escudo"/></svg><div><b>Sua senha protegida</b><span>Guardada com criptografia (bcrypt); ninguém vê a sua senha.</span></div></div>
@@ -117,7 +150,7 @@
 
   <section class="bloco" id="ranking">
     <div class="envolve">
-      <div class="cabeca"><small>Os melhores do servidor</small><h2>Hall da Fama</h2></div>
+      <div class="cabeca"><small>Os melhores do Season 6</small><h2>Hall da Fama</h2></div>
       <div class="abas" role="tablist" aria-label="Tipo de ranking">
         <button role="tab" aria-selected="true" data-tipo="nivel">Top Players</button>
         <button role="tab" aria-selected="false" data-tipo="pk">Top PK</button>
@@ -149,19 +182,19 @@
       <div class="grade-plat">
         <a class="cartao plat jogar-web" href="#jogar">
           <span class="ico"><svg class="i"><use href="#i-globo"/></svg></span>
-          <small>NAVEGADOR</small><strong>Sem download</strong>
-          <span>Chrome ou Edge no computador. Na primeira vez o jogo prepara tudo sozinho (cerca de 390 MB) e depois abre na hora.</span>
+          <small>NAVEGADOR · SEASON 6 E 97D</small><strong>PC e celular, sem download</strong>
+          <span>Chrome ou Edge. No celular, jogue deitado: o jogo mostra os controles de toque. Toque em "Adicionar à tela inicial" para ter o ícone do MU Wizard. Na 1ª vez prepara tudo sozinho (cerca de 390 MB).</span>
           <em><svg class="i"><use href="#i-play"/></svg>Jogar agora</em>
         </a>
         <a class="cartao plat" href="https://github.com/mu-wizard/mu-wizard.github.io/releases/latest/download/MuWizard-PC.zip">
           <span class="ico"><svg class="i"><use href="#i-windows"/></svg></span>
-          <small>WINDOWS</small><strong>Cliente para PC</strong>
+          <small>WINDOWS · SEASON 6</small><strong>Cliente para PC</strong>
           <span>875 MB. Extraia o .zip e abra o <code>Main.exe</code>.</span>
           <em><svg class="i"><use href="#i-baixar"/></svg>Baixar</em>
         </a>
         <a class="cartao plat" href="https://github.com/mu-wizard/mu-wizard.github.io/releases/latest/download/MuWizard-Android.apk">
           <span class="ico"><svg class="i"><use href="#i-android"/></svg></span>
-          <small>ANDROID</small><strong>App (APK)</strong>
+          <small>ANDROID · SEASON 6</small><strong>App (APK)</strong>
           <span>43 MB. Permita "fontes desconhecidas" ao instalar. Na primeira vez baixa ~1,9 GB: use Wi-Fi.</span>
           <em><svg class="i"><use href="#i-baixar"/></svg>Baixar APK</em>
         </a>
@@ -172,7 +205,7 @@
 
 <footer class="rodape">
   <div class="envolve">
-    <a class="marca" href="#inicio"><b class="texto-ouro">MU WIZARD</b><small>Season 6 · navegador, PC e Android</small></a>
+    <a class="marca" href="#inicio"><b class="texto-ouro">MU WIZARD</b><small>Season 6 e 97d · navegador, PC e Android</small></a>
     <nav aria-label="Rodapé"><a href="#noticias">Notícias</a><a href="#ranking">Ranking</a><a href="#conta">Criar conta</a><a href="#jogar">Jogar</a></nav>
   </div>
 </footer>
