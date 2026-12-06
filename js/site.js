@@ -15,10 +15,8 @@ window.addEventListener('DOMContentLoaded', () => {
       for (const a of document.querySelectorAll('.jogar-web')) {
         a.href = s.jogarUrl || '#jogar';
         a.setAttribute('aria-disabled', s.jogarUrl ? 'false' : 'true');
-        if (s.jogarUrl) a.target = '_blank';
+        if (s.jogarUrl) { a.target = '_blank'; a.rel = 'noopener'; }
       }
-      $('jogar-topo').href = s.jogarUrl || '#jogar';
-      if (s.jogarUrl) $('jogar-topo').target = '_blank';
     } catch { $('n-status').textContent = 'Offline'; $('n-status').className = 'off'; }
   }
 
@@ -63,12 +61,13 @@ window.addEventListener('DOMContentLoaded', () => {
   // faixa "ao vivo": líderes reais do ranking
   Promise.all([ranking('nivel'), sbRpc('mu_ranking', { p_tipo: 'pk', p_limite: 3 }).catch(() => []), sbRpc('mu_ranking', { p_tipo: 'guild', p_limite: 3 }).catch(() => [])])
     .then(([top, pk, guild]) => {
+      const ico = n => `<svg class="i"><use href="#i-${n}"/></svg>`;
       const itens = [
-        ...top.slice(0, 5).map(r => `⚡ <b>${esc(r.nome)}</b> está em ${r.pos}º · ${fmt(r.resets)} resets · nível ${fmt(r.nivel)}`),
-        ...guild.map(g => `🛡 Guild <b>${esc(g.nome)}</b> com ${fmt(g.membros)} membros`),
-        ...pk.map(p => `⚔ <b>${esc(p.nome)}</b> tem ${fmt(p.pk)} kills`),
+        ...top.slice(0, 5).map(r => `${ico('coroa')}<b>${esc(r.nome)}</b> está em ${r.pos}º · ${fmt(r.resets)} resets · nível ${fmt(r.nivel)}`),
+        ...guild.map(g => `${ico('escudo')}Guild <b>${esc(g.nome)}</b> com ${fmt(g.membros)} membros`),
+        ...pk.map(p => `${ico('espada')}<b>${esc(p.nome)}</b> tem ${fmt(p.pk)} kills`),
       ];
-      if (!itens.length) itens.push('⚡ O servidor acabou de abrir: <b>crie sua conta</b> e seja o primeiro do ranking!', '🌐 Jogue <b>direto no navegador</b>, sem baixar nada');
+      if (!itens.length) itens.push(`${ico('raio')}O servidor acabou de abrir: <b>crie sua conta</b> e seja o primeiro do ranking!`, `${ico('globo')}Jogue <b>direto no navegador</b>, sem baixar nada`, `${ico('usuarios')}Uma conta vale no <b>navegador, PC e Android</b>`);
       const html = itens.map(t => `<li>${t}</li>`).join('');
       $('trilho').innerHTML = html + html; // duas voltas para rolar sem emenda
     });
@@ -110,4 +109,9 @@ window.addEventListener('DOMContentLoaded', () => {
   });
 
   status(); setInterval(status, 60000);
+
+  // topo transparente sobre a arte; escurece ao rolar
+  const topo = $('topo');
+  const rolou = () => topo.classList.toggle('rolou', scrollY > 40);
+  addEventListener('scroll', rolou, { passive: true }); rolou();
 });
