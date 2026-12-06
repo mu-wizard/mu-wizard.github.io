@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Administração · MU Wizard</title>
+<meta name="theme-color" content="#060a14">
+<link rel="icon" href="img/icone.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/estilo.css">
+</head>
+<body class="pagina-admin">
+<header class="topo">
+  <div class="envolve">
+    <a class="marca" href="index.html"><img src="img/icone.png" alt="">MU Wizard</a>
+    <nav class="menu" aria-label="Seções">
+      <a href="#painel">Painel</a>
+      <a href="#guia">Como fazer</a>
+      <a href="#comandos">Comandos</a>
+      <a href="#itens">Itens</a>
+    </nav>
+    <a class="botao botao-vazado" href="index.html">← Site</a>
+  </div>
+</header>
+
+<main class="envolve">
+  <h1>Administração</h1>
+  <p class="sub">Gerencie contas, personagens, itens e o jogo inteiro pelo painel. Os comandos abaixo funcionam dentro do jogo, no chat, com uma conta de GM.</p>
+
+  <div class="duas">
+    <section class="cartao painel-acesso" id="painel">
+      <h2>Painel de administração</h2>
+      <p style="color:var(--texto-2);margin-top:0">O endereço do painel muda quando o servidor reinicia. Com a sua chave, este botão sempre abre o endereço certo. Lá dentro o painel pede <b>usuário, senha e o código de 6 dígitos</b> do app autenticador.</p>
+      <form id="acesso">
+        <label for="chave">Chave de administração</label>
+        <input id="chave" type="password" autocomplete="current-password" required>
+        <label style="display:flex;gap:8px;align-items:center;text-transform:none;letter-spacing:0;font-size:14px"><input id="lembrar" type="checkbox" style="width:auto"> Lembrar neste aparelho</label>
+        <button class="botao botao-ouro" type="submit" style="width:100%;margin-top:14px">Abrir painel</button>
+        <p id="msg" class="msg" role="status"></p>
+      </form>
+    </section>
+
+    <section class="cartao guia" id="guia">
+      <h2>Como fazer no painel</h2>
+      <ol>
+        <li><b>Dar ou tirar itens:</b> Accounts → busque a conta → edite o personagem → inventário. Adicione, edite (nível, excelente, opções) ou remova o item.</li>
+        <li><b>Tornar alguém GM:</b> Accounts → a conta → <i>State</i> = GameMaster (ou GameMasterInvisible).</li>
+        <li><b>Banir / desbanir:</b> Accounts → a conta → <i>State</i> = Banned ou TemporarilyBanned (com motivo).</li>
+        <li><b>Moedas da loja e VIP:</b> Accounts → a conta → <i>Cash shop</i> (WCoin) e <i>Attribute grants</i> (VIP por tempo).</li>
+        <li><b>Nível, pontos, zen, skills:</b> Accounts → a conta → o personagem → atributos e skills.</li>
+        <li><b>Quem está online:</b> Online Accounts (dá para desconectar).</li>
+        <li><b>Aviso para todos:</b> Home → <i>Global Message</i>, ou no jogo <code>/goldnotice</code>.</li>
+        <li><b>Experiência, drop, eventos:</b> Game configuration (o site mostra a experiência sozinho).</li>
+        <li><b>Ligar/desligar comandos:</b> Game configuration → Chat commands.</li>
+      </ol>
+    </section>
+  </div>
+
+  <section class="cartao comandos" id="comandos">
+    <h2>Comandos do jogo</h2>
+    <p style="color:var(--texto-2);margin-top:0">Digite no chat do jogo. <span class="tag tag-gm">GM</span> só funciona em conta de GM; <span class="tag tag-todos">TODOS</span> qualquer jogador usa. <code>&lt;obrigatório&gt;</code> <code>[opcional]</code>. Sem nome de personagem, o comando vale para você mesmo.</p>
+    <label for="filtro">Procurar comando</label>
+    <input id="filtro" class="filtro" type="search" placeholder="ex.: aviso, item, ban, level">
+    <div id="lista-comandos"></div>
+  </section>
+
+  <section class="cartao comandos" id="itens">
+    <h2>Códigos de itens mais usados</h2>
+    <p style="color:var(--texto-2);margin-top:0">Para <code>/item &lt;grupo&gt; &lt;número&gt; [nível] [exc] [skill] [luck] [opção] [ancient] [bônus]</code>. A lista completa de itens fica no painel em <i>Game configuration → Items</i>.</p>
+    <table>
+      <thead><tr><th>Item</th><th>Comando</th><th></th></tr></thead>
+      <tbody id="lista-itens"></tbody>
+    </table>
+  </section>
+</main>
+
+<footer class="rodape"><div class="envolve"><span><b style="color:var(--ouro)">MU Wizard</b> · Administração</span><nav><a href="index.html">Voltar ao site</a></nav></div></footer>
+
+<script src="js/supabase.js"></script>
+<script>
+// Comandos do OpenMU v0.10.1 (descrições oficiais traduzidas).
+const COMANDOS = [
+  ['Avisos para todos', [
+    ['gm', '/goldnotice <mensagem>', 'Aviso dourado no centro da tela para todos os jogadores ("falar no all").'],
+    ['gm', '/slidenotice <mensagem>', 'Aviso rolando na faixa do topo para todos os jogadores.'],
+    ['todos', '/post <mensagem>', 'Mensagem azul de sistema para todos os jogadores.'],
+    ['todos', '/world <mensagem>', 'Chat mundial: todos os jogadores de todos os servidores leem.'],
+  ]],
+  ['Mover e encontrar', [
+    ['gm', '/trace <personagem>', 'Leva você até o personagem.'],
+    ['gm', '/track <personagem>', 'Traz o personagem até você.'],
+    ['gm', '/teleport <x> <y>', 'Teleporta você para as coordenadas no mapa atual.'],
+    ['todos', '/move <mapa> [x] [y]', 'Vai para um mapa (GM pode mover outro: /move <personagem> <mapa> [x] [y]).'],
+    ['gm', '/guildmove <guild> <mapa> [x] [y]', 'Move todos os membros de uma guild.'],
+    ['gm', '/charinfo <personagem>', 'Mostra as informações do personagem.'],
+    ['gm', '/online', 'Quantos jogadores e GMs estão online.'],
+  ]],
+  ['Punições', [
+    ['gm', '/disconnect <personagem>', 'Desconecta o jogador.'],
+    ['gm', '/guilddisconnect <guild>', 'Desconecta todos os membros da guild.'],
+    ['gm', '/banacc <conta>', 'Bane a conta.'],
+    ['gm', '/unbanacc <conta>', 'Desbane a conta.'],
+    ['gm', '/banchar <personagem>', 'Bane a conta dona do personagem.'],
+    ['gm', '/unbanchar <personagem>', 'Desbane a conta dona do personagem.'],
+    ['gm', '/chatban <personagem> <minutos>', 'Proíbe de falar no chat por um tempo.'],
+    ['gm', '/chatunban <personagem>', 'Libera o chat.'],
+    ['gm', '/pk <personagem> <nível_pk> <kills>', 'Define o nível de PK e o número de kills.'],
+    ['todos', '/pkclear [personagem]', 'Limpa o PK (GM pode limpar de outro).'],
+  ]],
+  ['Personagem', [
+    ['gm', '/setlevel <nível> [personagem]', 'Define o nível.'],
+    ['gm', '/setmasterlevel <nível> [personagem]', 'Define o nível mestre.'],
+    ['gm', '/setresets <resets> [personagem]', 'Define os resets.'],
+    ['gm', '/setmoney <zen> [personagem]', 'Define o zen.'],
+    ['gm', '/setleveluppoints <pontos> [personagem]', 'Define os pontos para distribuir.'],
+    ['gm', '/setmasterleveluppoints <pontos> [personagem]', 'Define os pontos de mestre.'],
+    ['gm', '/set <str|agi|vit|ene|cmd> <valor> [personagem]', 'Define um atributo.'],
+    ['gm', '/getlevel [personagem]', 'Mostra o nível (também /getmasterlevel, /getresets, /getmoney, /getleveluppoints, /get <atributo>).'],
+    ['gm', '/skin <número>', 'Transforma o seu personagem num monstro.'],
+    ['gm', '/hide', 'Fica invisível para os outros.'],
+    ['gm', '/unhide', 'Volta a ficar visível.'],
+  ]],
+  ['Itens e monstros', [
+    ['gm', '/item <grupo> <número> [nível] [exc] [skill] [luck] [opção] [ancient] [bônus]', 'Cria o item no chão perto de você. Veja os códigos abaixo.'],
+    ['todos', '/clearinv', 'Limpa o próprio inventário (cuidado: apaga os itens).'],
+    ['gm', '/killall', 'Mata todos os monstros do mapa atual.'],
+    ['gm', '/createmonster <número> <inteligente>', 'Cria um monstro controlável (/movemonster, /walkmonster, /removenpc).'],
+  ]],
+  ['Eventos', [
+    ['gm', '/startbc', 'Inicia o Blood Castle no próximo horário possível.'],
+    ['gm', '/startds', 'Inicia o Devil Square.'],
+    ['gm', '/startcc', 'Inicia o Chaos Castle.'],
+    ['gm', '/startkanturu', 'Inicia o evento de Kanturu.'],
+    ['gm', '/crywolf', 'Avança o Crywolf (inicia; na batalha faz o Balgass aparecer).'],
+    ['gm', '/skipwait', 'Pula a espera do mini-game atual (entrada, contagem).'],
+    ['gm', '/fireworks <x> <y>', 'Fogos de artifício nas coordenadas.'],
+    ['gm', '/xmasfireworks <x> <y>', 'Fogos de Natal nas coordenadas.'],
+  ]],
+  ['Comandos dos jogadores', [
+    ['todos', '/add <str|agi|vit|ene|cmd> <pontos>', 'Distribui pontos (atalhos: /addstr, /addagi, /addvit, /addene, /addcmd).'],
+    ['todos', '/reset', 'Faz o reset (se o reset estiver ligado no servidor). /resetinfo mostra o custo.'],
+    ['todos', '/resetstats', 'Redistribui os pontos de atributo.'],
+    ['todos', '/offlevel', 'Continua upando com o jogo fechado (offline leveling).'],
+    ['todos', '/openware', 'Abre o baú de qualquer lugar.'],
+    ['todos', '/npc', 'Abre a loja de poções de qualquer lugar.'],
+    ['todos', '/war <guild>', 'Desafia uma guild para guerra.'],
+    ['todos', '/battlesoccer <guild>', 'Desafia uma guild para o Battle Soccer.'],
+    ['todos', '/shopprice <slot> <valor> [moeda]', 'Define o preço de um item da loja pessoal.'],
+    ['todos', '/language <código>', 'Troca o idioma da conta (ex.: pt, en).'],
+  ]],
+];
+const ITENS = [
+  ['Jewel of Bless', '/item 14 13'], ['Jewel of Soul', '/item 14 14'], ['Jewel of Life', '/item 14 16'],
+  ['Jewel of Chaos', '/item 12 15'], ['Jewel of Creation', '/item 14 22'], ['Jewel of Guardian', '/item 14 31'],
+  ['Gemstone', '/item 14 41'], ['Jewel of Harmony', '/item 14 42'], ['Box of Luck', '/item 14 11'],
+];
+
+const tag = q => q === 'gm' ? '<span class="tag tag-gm">GM</span>' : '<span class="tag tag-todos">TODOS</span>';
+const botaoCopiar = t => `<button class="copiar" type="button" data-copiar="${esc(t)}">Copiar</button>`;
+function desenhar(filtro = '') {
+  const f = filtro.trim().toLowerCase();
+  document.getElementById('lista-comandos').innerHTML = COMANDOS.map(([grupo, cmds]) => {
+    const vis = cmds.filter(c => !f || (c[1] + ' ' + c[2] + ' ' + grupo).toLowerCase().includes(f));
+    if (!vis.length) return '';
+    return `<h3>${esc(grupo)}</h3><table><tbody>${vis.map(([q, uso, d]) =>
+      `<tr><td class="uso" style="width:42%;font:inherit"><code>${esc(uso)}</code></td><td>${tag(q)}</td><td style="color:var(--texto-2)">${esc(d)}</td><td>${botaoCopiar(uso.split(' ')[0])}</td></tr>`).join('')}</tbody></table>`;
+  }).join('') || '<p class="vazio">Nenhum comando encontrado.</p>';
+}
+document.getElementById('lista-itens').innerHTML = ITENS.map(([n, c]) => `<tr><td>${esc(n)}</td><td><code>${esc(c)}</code></td><td>${botaoCopiar(c)}</td></tr>`).join('');
+desenhar();
+document.getElementById('filtro').addEventListener('input', e => desenhar(e.target.value));
+document.addEventListener('click', async e => {
+  const t = e.target.closest('[data-copiar]'); if (!t) return;
+  try { await navigator.clipboard.writeText(t.dataset.copiar); t.textContent = 'Copiado!'; setTimeout(() => (t.textContent = 'Copiar'), 1500); } catch {}
+});
+
+// painel: o endereço vem do Supabase só com a chave certa
+const CH = 'mu_admin_chave';
+const campo = document.getElementById('chave'), lembrar = document.getElementById('lembrar'), msg = document.getElementById('msg');
+if (localStorage.getItem(CH)) { campo.value = localStorage.getItem(CH); lembrar.checked = true; }
+document.getElementById('acesso').addEventListener('submit', async e => {
+  e.preventDefault();
+  const janela = window.open('', '_blank'); // abre já no clique (bloqueador de pop-up)
+  msg.className = 'msg ok'; msg.textContent = 'Buscando o endereço…';
+  try {
+    const url = await sbRpc('mu_painel', { p_chave: campo.value });
+    if (typeof url === 'string' && /^https:\/\/[a-z0-9-]+\.trycloudflare\.com$/.test(url)) {
+      if (lembrar.checked) localStorage.setItem(CH, campo.value); else localStorage.removeItem(CH);
+      janela ? (janela.location = url) : (location.href = url);
+      msg.textContent = 'Painel aberto em outra aba.';
+    } else { janela && janela.close(); msg.className = 'msg erro'; msg.textContent = 'Chave errada, ou o servidor está desligado.'; }
+  } catch { janela && janela.close(); msg.className = 'msg erro'; msg.textContent = 'Sem conexão com o Supabase.'; }
+});
+</script>
+</body>
+</html>

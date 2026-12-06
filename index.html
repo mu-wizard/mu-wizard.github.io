@@ -3,124 +3,142 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>MU Wizard</title>
-<meta name="description" content="MU Wizard Season 6 - crie sua conta e jogue no PC ou no Android.">
-<style>
-  :root { color-scheme: dark; --ouro: #d9b45a; --fundo: #0e0c0a; --cartao: #1a1612; --linha: #3a3026; }
-  * { box-sizing: border-box; }
-  body { margin: 0; font: 16px/1.5 system-ui, sans-serif; background: radial-gradient(circle at 50% 0, #2a1d10, var(--fundo) 60%); color: #eee; min-height: 100vh; }
-  main { max-width: 920px; margin: auto; padding: 32px 16px 48px; }
-  h1 { font: 700 clamp(40px, 8vw, 64px)/1 Georgia, serif; color: var(--ouro); text-align: center; margin: 8px 0 4px; letter-spacing: 2px; text-shadow: 0 2px 18px #b8862b66; }
-  .sub { text-align: center; color: #bba; margin: 0 0 20px; }
-  .status { text-align: center; margin-bottom: 28px; }
-  .status span { display: inline-block; padding: 4px 14px; border-radius: 99px; background: var(--cartao); border: 1px solid var(--linha); }
-  .on { color: #7fd67f; } .off { color: #e57373; }
-  .grade { display: grid; gap: 20px; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); }
-  section { background: var(--cartao); border: 1px solid var(--linha); border-radius: 12px; padding: 20px; }
-  h2 { margin: 0 0 12px; font-size: 20px; color: var(--ouro); }
-  label { display: block; font-size: 14px; color: #ccb; margin-top: 10px; }
-  input { width: 100%; padding: 10px; margin-top: 4px; border-radius: 8px; border: 1px solid var(--linha); background: #0f0d0b; color: #fff; font-size: 16px; }
-  input:focus-visible, button:focus-visible, a:focus-visible { outline: 2px solid var(--ouro); outline-offset: 2px; }
-  button, .botao { display: block; width: 100%; margin-top: 16px; padding: 12px; border: 0; border-radius: 8px; background: var(--ouro); color: #1a1208; font-weight: 700; font-size: 16px; text-align: center; text-decoration: none; cursor: pointer; }
-  button:disabled { opacity: .6; cursor: wait; }
-  .botao + .botao { margin-top: 10px; }
-  .jogar { max-width: 420px; margin: 0 auto 28px; }
-  .grande { font-size: 20px; padding: 16px; box-shadow: 0 0 24px #d9b45a55; }
-  .botao[aria-disabled="true"] { opacity: .45; pointer-events: none; }
-  .botao small { display: block; font-weight: 400; color: #3a2a10; }
-  .msg { min-height: 1.5em; margin: 12px 0 0; font-size: 15px; }
-  .ok { color: #7fd67f; } .erro { color: #e57373; }
-  small, .dica { color: #998; font-size: 13px; }
-  ol { padding-left: 20px; margin: 8px 0 0; } li { margin: 4px 0; }
-</style>
+<title>MU Wizard · Season 6 no navegador, PC e Android</title>
+<meta name="description" content="MU Wizard Season 6: crie sua conta grátis e jogue direto no navegador, no PC ou no Android. Ranking ao vivo e status do servidor.">
+<meta property="og:title" content="MU Wizard · Season 6">
+<meta property="og:description" content="Jogue no navegador, no PC ou no Android. Conta grátis.">
+<meta property="og:image" content="https://mu-wizard.github.io/img/og.jpg">
+<meta name="theme-color" content="#060a14">
+<link rel="icon" href="img/icone.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="img/hero.webp">
+<link rel="stylesheet" href="css/estilo.css">
 </head>
 <body>
-<main>
-  <h1>MU Wizard</h1>
-  <p class="sub">Season 6 · PC e Android</p>
-  <p class="status" aria-live="polite"><span id="status">Verificando servidor…</span></p>
-  <p class="jogar"><a id="jogar" class="botao grande" href="#" aria-disabled="true">▶ Jogar no navegador<small>sem baixar nada · Chrome ou Edge no computador</small></a></p>
-
-  <div class="grade">
-    <section aria-labelledby="t-cadastro">
-      <h2 id="t-cadastro">Criar conta</h2>
-      <form id="cadastro" novalidate>
-        <label for="login">Usuário <small>(3 a 10 letras/números, sem espaço)</small></label>
-        <input id="login" name="login" required minlength="3" maxlength="10" pattern="[A-Za-z0-9_]{3,10}" autocomplete="username">
-        <label for="senha">Senha <small>(3 a 20 caracteres)</small></label>
-        <input id="senha" name="senha" type="password" required minlength="3" maxlength="20" autocomplete="new-password">
-        <label for="senha2">Repita a senha</label>
-        <input id="senha2" name="senha2" type="password" required minlength="3" maxlength="20" autocomplete="new-password">
-        <label for="email">E-mail <small>(opcional)</small></label>
-        <input id="email" name="email" type="email" maxlength="60" autocomplete="email">
-        <button id="enviar" type="submit">Criar conta</button>
-        <p id="msg" class="msg" role="status"></p>
-      </form>
-    </section>
-
-    <section aria-labelledby="t-baixar">
-      <h2 id="t-baixar">Baixar o jogo</h2>
-      <a class="botao" href="https://github.com/mu-wizard/mu-wizard.github.io/releases/latest/download/MuWizard-PC.zip">Windows (PC)<small>875 MB</small></a>
-      <a class="botao" href="https://github.com/mu-wizard/mu-wizard.github.io/releases/latest/download/MuWizard-Android.apk">Android (APK)<small>43 MB + 1,9 GB na 1ª vez</small></a>
-      <h2 style="margin-top:20px">Como jogar</h2>
-      <ol>
-        <li>Crie sua conta aqui ao lado.</li>
-        <li><b>Navegador:</b> clique em "Jogar no navegador", depois Começar → MU Wizard → Entrar. A primeira vez carrega ~1 GB.</li>
-        <li><b>PC:</b> extraia o .zip e abra <code>Main.exe</code>.</li>
-        <li><b>Android:</b> instale o APK (permita "fontes desconhecidas"). Na primeira vez ele baixa ~1,9 GB, use Wi-Fi.</li>
-        <li>Entre com seu usuário e senha.</li>
-      </ol>
-      <p class="dica">A mesma conta vale no PC e no celular.</p>
-    </section>
+<header class="topo">
+  <div class="envolve">
+    <a class="marca" href="#inicio"><img src="img/icone.png" alt="">MU Wizard</a>
+    <nav class="menu" aria-label="Seções">
+      <a href="#noticias">Notícias</a>
+      <a href="#ranking">Ranking</a>
+      <a href="#jogar">Jogar</a>
+      <a href="#conta">Criar conta</a>
+    </nav>
+    <a class="botao botao-vermelho" id="jogar-topo" href="#jogar">▶ Jogar</a>
   </div>
+</header>
+
+<main id="inicio">
+  <section class="hero">
+    <div class="envolve">
+      <div class="hero-texto">
+        <span class="selo">Season 6 · Episode 3</span>
+        <h1>O MU clássico, onde você estiver</h1>
+        <p>Jogue direto no navegador, sem baixar nada, ou pelo PC e pelo Android. Uma conta só, os mesmos personagens em todos.</p>
+        <div class="acoes">
+          <a class="botao botao-ouro jogar-web" href="#jogar" aria-disabled="true">▶ Jogar no navegador</a>
+          <a class="botao botao-vazado" href="#jogar">⬇ Baixar o jogo</a>
+        </div>
+        <div class="plataformas">Disponível em <span>Navegador</span><span>Windows</span><span>Android</span></div>
+      </div>
+
+      <div class="cartao cartao-conta" id="conta">
+        <h2>Criar conta</h2>
+        <p>Grátis, na hora. Vale no navegador, PC e celular.</p>
+        <form id="cadastro" novalidate>
+          <label for="login">Usuário <small>(3 a 10 letras/números)</small></label>
+          <input id="login" name="login" required minlength="3" maxlength="10" pattern="[A-Za-z0-9_]{3,10}" autocomplete="username">
+          <label for="senha">Senha <small>(3 a 20 caracteres)</small></label>
+          <input id="senha" name="senha" type="password" required minlength="3" maxlength="20" autocomplete="new-password">
+          <label for="senha2">Repita a senha</label>
+          <input id="senha2" name="senha2" type="password" required minlength="3" maxlength="20" autocomplete="new-password">
+          <label for="email">E-mail <small>(opcional)</small></label>
+          <input id="email" name="email" type="email" maxlength="60" autocomplete="email">
+          <button class="botao botao-ouro" id="enviar" type="submit">Criar conta grátis</button>
+          <p id="msg" class="msg" role="status"></p>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <div class="envolve">
+    <div class="cartao numeros" aria-live="polite">
+      <div><small>Servidor</small><strong id="n-status">…</strong></div>
+      <div><small>Jogando agora</small><strong id="n-online">…</strong></div>
+      <div><small>Experiência</small><strong id="n-exp">…</strong></div>
+      <div><small>Nível máximo</small><strong id="n-nivel">…</strong></div>
+      <div><small>Nível mestre</small><strong id="n-mestre">…</strong></div>
+    </div>
+    <div class="cartao ao-vivo">
+      <span class="etiqueta">Ao vivo</span>
+      <div class="trilho"><ul id="trilho"><li>Carregando o ranking do servidor…</li></ul></div>
+    </div>
+  </div>
+
+  <section class="bloco" id="noticias">
+    <div class="envolve">
+      <div class="cabeca"><small>Fique por dentro</small><h2>Últimas notícias</h2></div>
+      <div class="noticias" id="lista-noticias"></div>
+    </div>
+  </section>
+
+  <section class="bloco" id="ranking">
+    <div class="envolve">
+      <div class="cabeca"><small>Os melhores do servidor</small><h2>Hall da Fama</h2></div>
+      <div class="abas" role="tablist" aria-label="Tipo de ranking">
+        <button role="tab" aria-selected="true" data-tipo="nivel">Top Players</button>
+        <button role="tab" aria-selected="false" data-tipo="pk">Top PK</button>
+        <button role="tab" aria-selected="false" data-tipo="guild">Top Guilds</button>
+      </div>
+      <div class="cartao ranking" role="tabpanel"><table><thead id="rank-cab"></thead><tbody id="rank-corpo"></tbody></table></div>
+    </div>
+  </section>
+
+  <div class="envolve">
+    <div class="cartao chamada">
+      <h2>Comece sua lenda hoje</h2>
+      <p>Crie sua conta em 30 segundos e entre no MU Wizard pelo navegador, sem instalar nada.</p>
+      <div class="acoes" style="justify-content:center">
+        <a class="botao botao-ouro" href="#conta">Criar conta grátis</a>
+        <a class="botao botao-vazado jogar-web" href="#jogar" aria-disabled="true">▶ Jogar no navegador</a>
+      </div>
+      <div class="marcas"><span>100% grátis</span><span>Sem cartão</span><span>Acesso imediato</span></div>
+    </div>
+  </div>
+
+  <section class="bloco" id="jogar">
+    <div class="envolve">
+      <div class="cabeca"><small>Uma conta, todas as plataformas</small><h2>Jogue onde quiser</h2></div>
+      <div class="grade-plat">
+        <a class="cartao plat jogar-web" href="#" aria-disabled="true">
+          <small>NAVEGADOR</small><strong>Sem download</strong>
+          <span>Chrome ou Edge no computador. Na primeira vez o jogo prepara tudo sozinho (cerca de 390 MB) e depois abre na hora.</span>
+          <em>▶ Jogar agora</em>
+        </a>
+        <a class="cartao plat" href="https://github.com/mu-wizard/mu-wizard.github.io/releases/latest/download/MuWizard-PC.zip">
+          <small>WINDOWS</small><strong>Cliente para PC</strong>
+          <span>875 MB. Extraia o .zip e abra o <code>Main.exe</code>.</span>
+          <em>⬇ Baixar</em>
+        </a>
+        <a class="cartao plat" href="https://github.com/mu-wizard/mu-wizard.github.io/releases/latest/download/MuWizard-Android.apk">
+          <small>ANDROID</small><strong>App (APK)</strong>
+          <span>43 MB. Permita "fontes desconhecidas" ao instalar. Na primeira vez baixa ~1,9 GB: use Wi-Fi.</span>
+          <em>⬇ Baixar APK</em>
+        </a>
+      </div>
+    </div>
+  </section>
 </main>
-<script>
-  // Chave pública (publishable) do Supabase: feita para ficar no navegador.
-  // Ela só consegue chamar mu_cadastrar() e ler mu_status; as tabelas do jogo não ficam expostas.
-  const SB = 'https://igadptpwsatrcanwwmok.supabase.co', CHAVE = 'sb_publishable_2hTwbMZ8ZEy76LRELFzB3A_GBwGW5CZ';
-  const H = { apikey: CHAVE, 'Content-Type': 'application/json' };
 
-  const st = document.getElementById('status');
-  async function status() {
-    try {
-      const r = await fetch(SB + '/rest/v1/mu_status?select=online,jogadores,atualizado,jogar_url', { headers: H, cache: 'no-store' });
-      const [s] = await r.json();
-      const on = s && s.online && Date.now() - new Date(s.atualizado) < 3 * 60 * 1000;
-      st.className = on ? 'on' : 'off';
-      st.textContent = on ? `● Servidor online · ${s.jogadores} jogando` : '● Servidor offline';
-      const jogar = document.getElementById('jogar');
-      const pode = on && s.jogar_url && /^https:\/\/[a-z0-9-]+\.trycloudflare\.com\/online$/.test(s.jogar_url);
-      jogar.href = pode ? s.jogar_url : '#';
-      jogar.setAttribute('aria-disabled', pode ? 'false' : 'true');
-    } catch { st.className = 'off'; st.textContent = '● Servidor offline'; }
-  }
-  status(); setInterval(status, 60000);
-
-  const f = document.getElementById('cadastro'), msg = document.getElementById('msg'), btn = document.getElementById('enviar');
-  const diz = (t, ok) => { msg.textContent = t; msg.className = 'msg ' + (ok ? 'ok' : 'erro'); };
-  const RESPOSTAS = {
-    existe: 'Esse usuário já existe. Escolha outro.',
-    login_invalido: 'Usuário: 3 a 10 letras ou números, sem espaço.',
-    senha_invalida: 'Senha: 3 a 20 caracteres, sem acento nem espaço.',
-    email_invalido: 'E-mail inválido.',
-    limite: 'Muitos cadastros agora. Tente em alguns minutos.'
-  };
-  f.addEventListener('submit', async e => {
-    e.preventDefault();
-    const login = f.login.value.trim(), senha = f.senha.value, email = f.email.value.trim();
-    if (!/^[A-Za-z0-9_]{3,10}$/.test(login)) return diz(RESPOSTAS.login_invalido);
-    if (senha.length < 3 || senha.length > 20 || /[^\x21-\x7e]/.test(senha)) return diz(RESPOSTAS.senha_invalida);
-    if (senha !== f.senha2.value) return diz('As senhas não são iguais.');
-    btn.disabled = true; diz('Criando…', true);
-    try {
-      const r = await fetch(SB + '/rest/v1/rpc/mu_cadastrar', { method: 'POST', headers: H,
-        body: JSON.stringify({ p_login: login, p_senha: senha, p_email: email || null }) });
-      const res = r.ok ? await r.json() : 'erro';
-      if (res === 'ok') { diz(`Conta "${login}" criada! Já pode entrar no jogo.`, true); f.reset(); }
-      else diz(RESPOSTAS[res] || 'Serviço indisponível. Tente mais tarde.');
-    } catch { diz('Sem conexão. Tente de novo.'); }
-    btn.disabled = false;
-  });
-</script>
+<footer class="rodape">
+  <div class="envolve">
+    <span><b style="color:var(--ouro)">MU Wizard</b> · Season 6 no navegador, PC e Android</span>
+    <nav aria-label="Rodapé"><a href="#noticias">Notícias</a><a href="#ranking">Ranking</a><a href="#conta">Criar conta</a><a href="admin.html">Administração</a></nav>
+  </div>
+</footer>
+<script src="js/supabase.js"></script>
+<script src="js/site.js"></script>
 </body>
 </html>

@@ -1,0 +1,113 @@
+// Página inicial: status, números do servidor, ranking, notícias e cadastro (tudo pelo Supabase).
+// Precisa de js/supabase.js carregado antes.
+
+window.addEventListener('DOMContentLoaded', () => {
+  const $ = id => document.getElementById(id);
+  const fmt = n => Number(n).toLocaleString('pt-BR');
+
+  // status + botões "Jogar no navegador" (o endereço do túnel muda; vem do Supabase)
+  async function status() {
+    try {
+      const s = await sbStatus();
+      $('n-status').textContent = s.online ? 'Online' : 'Offline';
+      $('n-status').className = s.online ? 'on' : 'off';
+      $('n-online').textContent = s.online ? fmt(s.jogadores) : '0';
+      for (const a of document.querySelectorAll('.jogar-web')) {
+        a.href = s.jogarUrl || '#jogar';
+        a.setAttribute('aria-disabled', s.jogarUrl ? 'false' : 'true');
+        if (s.jogarUrl) a.target = '_blank';
+      }
+      $('jogar-topo').href = s.jogarUrl || '#jogar';
+      if (s.jogarUrl) $('jogar-topo').target = '_blank';
+    } catch { $('n-status').textContent = 'Offline'; $('n-status').className = 'off'; }
+  }
+
+  // números reais da configuração do jogo
+  sbRpc('mu_info').then(([i]) => {
+    if (!i) return;
+    $('n-exp').textContent = `${fmt(i.experiencia)}x`;
+    $('n-nivel').textContent = fmt(i.nivel_max);
+    $('n-mestre').textContent = fmt(i.mestre_max);
+  }).catch(() => {});
+
+  // ranking
+  const CAB = {
+    nivel: '<tr><th>#</th><th>Personagem</th><th>Classe</th><th>Guild</th><th class="num">Resets</th><th class="num">Nível</th><th class="num">Mestre</th></tr>',
+    pk: '<tr><th>#</th><th>Personagem</th><th>Classe</th><th>Guild</th><th class="num">Kills</th><th class="num">Nível</th></tr>',
+    guild: '<tr><th>#</th><th>Guild</th><th class="num">Membros</th><th class="num">Pontos</th></tr>',
+  };
+  const LINHA = {
+    nivel: r => `<td>${r.pos}º</td><td>${esc(r.nome)}</td><td>${esc(r.classe)}</td><td>${esc(r.guild || '—')}</td><td class="num">${fmt(r.resets)}</td><td class="num">${fmt(r.nivel)}</td><td class="num">${fmt(r.mestre)}</td>`,
+    pk: r => `<td>${r.pos}º</td><td>${esc(r.nome)}</td><td>${esc(r.classe)}</td><td>${esc(r.guild || '—')}</td><td class="num">${fmt(r.pk)}</td><td class="num">${fmt(r.nivel)}</td>`,
+    guild: r => `<td>${r.pos}º</td><td>${esc(r.nome)}</td><td class="num">${fmt(r.membros)}</td><td class="num">${fmt(r.pontos)}</td>`,
+  };
+  const VAZIO = { nivel: 'Ninguém no ranking ainda. Seja o primeiro!', pk: 'Nenhum PK por enquanto. Paz em Lorencia.', guild: 'Nenhuma guild criada ainda.' };
+  async function ranking(tipo) {
+    $('rank-cab').innerHTML = CAB[tipo];
+    $('rank-corpo').innerHTML = `<tr><td colspan="7" class="vazio">Carregando…</td></tr>`;
+    try {
+      const linhas = await sbRpc('mu_ranking', { p_tipo: tipo, p_limite: 10 });
+      $('rank-corpo').innerHTML = linhas.length
+        ? linhas.map(r => `<tr class="top${r.pos}">${LINHA[tipo](r)}</tr>`).join('')
+        : `<tr><td colspan="7" class="vazio">${VAZIO[tipo]}</td></tr>`;
+      return linhas;
+    } catch { $('rank-corpo').innerHTML = `<tr><td colspan="7" class="vazio">Ranking indisponível agora.</td></tr>`; return []; }
+  }
+  for (const b of document.querySelectorAll('.abas button')) {
+    b.addEventListener('click', () => {
+      for (const o of document.querySelectorAll('.abas button')) o.setAttribute('aria-selected', String(o === b));
+      ranking(b.dataset.tipo);
+    });
+  }
+
+  // faixa "ao vivo": líderes reais do ranking
+  Promise.all([ranking('nivel'), sbRpc('mu_ranking', { p_tipo: 'pk', p_limite: 3 }).catch(() => []), sbRpc('mu_ranking', { p_tipo: 'guild', p_limite: 3 }).catch(() => [])])
+    .then(([top, pk, guild]) => {
+      const itens = [
+        ...top.slice(0, 5).map(r => `⚡ <b>${esc(r.nome)}</b> está em ${r.pos}º · ${fmt(r.resets)} resets · nível ${fmt(r.nivel)}`),
+        ...guild.map(g => `🛡 Guild <b>${esc(g.nome)}</b> com ${fmt(g.membros)} membros`),
+        ...pk.map(p => `⚔ <b>${esc(p.nome)}</b> tem ${fmt(p.pk)} kills`),
+      ];
+      if (!itens.length) itens.push('⚡ O servidor acabou de abrir: <b>crie sua conta</b> e seja o primeiro do ranking!', '🌐 Jogue <b>direto no navegador</b>, sem baixar nada');
+      const html = itens.map(t => `<li>${t}</li>`).join('');
+      $('trilho').innerHTML = html + html; // duas voltas para rolar sem emenda
+    });
+
+  // notícias (noticias.json)
+  fetch('noticias.json', { cache: 'no-cache' }).then(r => r.json()).then(lista => {
+    const data = d => new Date(d + 'T12:00:00').toLocaleDateString('pt-BR', { day: '2-digit', month: 'long', year: 'numeric' });
+    $('lista-noticias').innerHTML = lista.slice(0, 4).map((n, i) => `
+      <article class="cartao noticia${i === 0 ? ' principal' : ''}">
+        <span class="data">${esc(n.categoria)} · ${data(n.data)}</span>
+        <h3>${esc(n.titulo)}</h3>
+        <p>${esc(n.texto)}</p>
+      </article>`).join('');
+  }).catch(() => {});
+
+  // cadastro
+  const f = $('cadastro'), msg = $('msg'), btn = $('enviar');
+  const diz = (t, ok) => { msg.textContent = t; msg.className = 'msg ' + (ok ? 'ok' : 'erro'); };
+  const RESP = {
+    existe: 'Esse usuário já existe. Escolha outro.',
+    login_invalido: 'Usuário: 3 a 10 letras ou números, sem espaço.',
+    senha_invalida: 'Senha: 3 a 20 caracteres, sem acento nem espaço.',
+    email_invalido: 'E-mail inválido.',
+    limite: 'Muitos cadastros agora. Tente em alguns minutos.',
+  };
+  f.addEventListener('submit', async e => {
+    e.preventDefault();
+    const login = f.login.value.trim(), senha = f.senha.value, email = f.email.value.trim();
+    if (!/^[A-Za-z0-9_]{3,10}$/.test(login)) return diz(RESP.login_invalido);
+    if (senha.length < 3 || senha.length > 20 || /[^\x21-\x7e]/.test(senha)) return diz(RESP.senha_invalida);
+    if (senha !== f.senha2.value) return diz('As senhas não são iguais.');
+    btn.disabled = true; diz('Criando…', true);
+    try {
+      const res = await sbRpc('mu_cadastrar', { p_login: login, p_senha: senha, p_email: email || null });
+      if (res === 'ok') { diz(`Conta "${login}" criada! Clique em Jogar e entre com ela.`, true); f.reset(); }
+      else diz(RESP[res] || 'Serviço indisponível. Tente mais tarde.');
+    } catch { diz('Sem conexão. Tente de novo.'); }
+    btn.disabled = false;
+  });
+
+  status(); setInterval(status, 60000);
+});
