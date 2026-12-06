@@ -2,68 +2,169 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>MU Wizard · Jogar</title>
-<meta name="description" content="Jogue MU Wizard Season 6 direto no navegador, sem baixar nada.">
+<meta name="description" content="Jogue MU Wizard direto no navegador: Season 6 ou 97d Clássico, sem baixar nada.">
 <meta name="theme-color" content="#070d1a">
 <link rel="icon" href="../img/favicon.png">
 <link rel="manifest" href="../manifest.webmanifest">
 <link rel="apple-touch-icon" href="../img/icone.png">
 <meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
-  html, body { margin: 0; height: 100%; background: #070d1a; color: #eef2f8; font: 15px/1.5 Inter, system-ui, sans-serif; overflow: hidden; }
-  #jogo { position: fixed; inset: 0; width: 100%; height: 100%; border: 0; display: block; background: #070d1a; color-scheme: dark; }
-  #capa { position: fixed; inset: 0; display: grid; place-items: center; text-align: center; padding: 24px;
-    background: radial-gradient(ellipse 40% 45% at 50% 42%, rgba(237, 179, 82, .14), transparent 70%), radial-gradient(ellipse 70% 40% at 50% 105%, rgba(115, 5, 1, .3), transparent 70%), #070d1a;
-    transition: opacity .6s; z-index: 2; }
+  :root { --ouro: #edb352; --ouro-claro: #fcd48c; --noite: #070d1a; --texto-2: #a3b1c8; --verde: #4fe39a;
+    --gradiente-ouro: linear-gradient(180deg, #fff1cc 0%, #fcd48c 22%, #edb352 55%, #96470b 100%); }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; background: var(--noite); color: #eef2f8; font: 15px/1.5 Inter, system-ui, sans-serif; overflow: hidden; -webkit-tap-highlight-color: transparent; }
+  #jogo { position: fixed; inset: 0; width: 100%; height: 100%; border: 0; display: block; background: var(--noite); color-scheme: dark; }
+
+  /* capa: escolha do mundo e carregamento */
+  #capa { position: fixed; inset: 0; z-index: 2; display: grid; place-items: center; overflow-y: auto; text-align: center;
+    padding: max(24px, env(safe-area-inset-top)) 20px max(24px, env(safe-area-inset-bottom)); transition: opacity .6s; }
+  #capa::before { content: ""; position: fixed; inset: -60px; z-index: -2; background: url(../img/banner.webp) center 30% / cover no-repeat; filter: blur(30px) brightness(.38) saturate(1.15); }
+  #capa::after { content: ""; position: fixed; inset: 0; z-index: -1; background: radial-gradient(ellipse 45% 40% at 50% 30%, rgba(237, 179, 82, .12), transparent 70%), linear-gradient(180deg, rgba(7, 13, 26, .35), rgba(7, 13, 26, .85)); }
   #capa.some { opacity: 0; pointer-events: none; }
-  #capa img { width: clamp(220px, 30vw, 380px); height: auto; margin: 0 auto 18px; filter: drop-shadow(0 0 30px rgba(237, 179, 82, .25)); }
-  #capa p { margin: 0 0 18px; color: #a3b1c8; }
+  .centro { width: min(720px, 100%); }
+  .logo { width: clamp(200px, 30vw, 330px); height: auto; margin: 0 auto 6px; filter: drop-shadow(0 12px 36px rgba(0, 0, 0, .7)) drop-shadow(0 0 26px rgba(237, 179, 82, .2)); }
+  h1 { margin: 0 0 22px; font: 700 13px Inter, sans-serif; letter-spacing: 5px; text-transform: uppercase; color: var(--ouro); }
+
+  .mundos { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .mundo { position: relative; display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 22px 18px 20px; border-radius: 16px; cursor: pointer;
+    color: inherit; font: inherit; text-align: center; border: 1px solid rgba(237, 179, 82, .25);
+    background: linear-gradient(180deg, rgba(20, 34, 62, .85), rgba(9, 16, 32, .94)); box-shadow: 0 20px 50px rgba(0, 0, 0, .5);
+    transition: transform .15s, border-color .2s, box-shadow .2s; }
+  .mundo::before { content: ""; position: absolute; left: 22px; right: 22px; top: -1px; height: 1px; background: linear-gradient(90deg, transparent, var(--ouro-claro), transparent); }
+  .mundo:hover, .mundo:focus-visible { border-color: rgba(237, 179, 82, .6); box-shadow: 0 20px 50px rgba(0, 0, 0, .5), 0 0 34px rgba(200, 52, 7, .22); transform: translateY(-2px); outline: none; }
+  .mundo:active { transform: scale(.98); }
+  .mundo[disabled] { opacity: .5; cursor: not-allowed; transform: none; }
+  .mundo small { color: var(--ouro); font: 700 11px Inter, sans-serif; letter-spacing: 2.5px; text-transform: uppercase; }
+  .mundo strong { font: 700 26px/1.15 Cinzel, Georgia, serif; background: linear-gradient(180deg, #fff, #e0dfe0 50%, #9b8f8d); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .mundo span.desc { color: var(--texto-2); font-size: 13.5px; }
+  .estado { display: inline-flex; align-items: center; gap: 7px; margin-top: 4px; font: 600 12px Inter, sans-serif; color: var(--texto-2); }
+  .estado::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: #6b778c; }
+  .estado.on { color: var(--verde); } .estado.on::before { background: var(--verde); box-shadow: 0 0 10px var(--verde); }
+  .estado.off { color: #ff8a7a; } .estado.off::before { background: #ff8a7a; }
+  .entrar { display: inline-flex; align-items: center; justify-content: center; gap: 8px; margin-top: 12px; width: 100%; min-height: 48px; border-radius: 10px;
+    color: #1c1306; background: var(--gradiente-ouro); font: 700 13px Inter, sans-serif; letter-spacing: 1.6px; text-transform: uppercase;
+    box-shadow: 0 0 0 1px rgba(255, 230, 168, .35) inset, 0 10px 26px rgba(230, 184, 92, .25); }
+  .entrar svg { width: 16px; height: 16px; fill: currentColor; }
+  .dica { margin: 18px 0 0; color: var(--texto-2); font-size: 13px; }
+
+  .carregando p { margin: 0 0 16px; color: var(--texto-2); }
   .barra { width: 220px; height: 3px; margin: 0 auto; border-radius: 3px; background: rgba(237, 179, 82, .15); overflow: hidden; }
-  .barra::after { content: ""; display: block; width: 40%; height: 100%; background: linear-gradient(90deg, transparent, #fcd48c, transparent); animation: corre 1.2s infinite; }
+  .barra::after { content: ""; display: block; width: 40%; height: 100%; background: linear-gradient(90deg, transparent, var(--ouro-claro), transparent); animation: corre 1.2s infinite; }
   @keyframes corre { from { transform: translateX(-100%); } to { transform: translateX(250%); } }
-  a.botao { display: inline-block; margin-top: 8px; padding: 12px 24px; border-radius: 8px; text-decoration: none; font: 700 13px Inter, sans-serif; letter-spacing: 1.5px; text-transform: uppercase;
-    color: #2a1503; background: linear-gradient(180deg, #fff1cc, #fcd48c 22%, #edb352 55%, #96470b); }
-  #voltar { position: fixed; top: 10px; left: 10px; z-index: 3; padding: 6px 12px; border-radius: 8px; background: rgba(7, 13, 26, .7); border: 1px solid rgba(237, 179, 82, .35);
-    color: #fcd48c; font: 600 12px Inter, sans-serif; text-decoration: none; opacity: .35; transition: opacity .2s; }
-  #voltar:hover, #voltar:focus-visible { opacity: 1; }
+  a.botao { display: inline-block; margin-top: 14px; padding: 12px 24px; border-radius: 8px; text-decoration: none; font: 700 13px Inter, sans-serif; letter-spacing: 1.5px; text-transform: uppercase; color: #2a1503; background: var(--gradiente-ouro); }
+
+  .canto { position: fixed; top: max(10px, env(safe-area-inset-top)); left: 10px; z-index: 3; padding: 7px 13px; border-radius: 9px; background: rgba(7, 13, 26, .72);
+    border: 1px solid rgba(237, 179, 82, .35); color: var(--ouro-claro); font: 600 12px Inter, sans-serif; text-decoration: none; cursor: pointer; backdrop-filter: blur(6px); }
+  body.jogando .canto { opacity: .3; transition: opacity .2s; } body.jogando .canto:hover, body.jogando .canto:focus-visible { opacity: 1; }
+  [hidden] { display: none !important; }
+
+  @media (max-width: 600px) {
+    .mundos { grid-template-columns: 1fr; gap: 12px; }
+    .mundo { padding: 18px 16px 16px; }
+    .mundo strong { font-size: 23px; }
+  }
+  /* celular deitado: lado a lado, compacto */
+  @media (max-height: 520px) and (orientation: landscape) {
+    .logo { width: 170px; margin-bottom: 0; } h1 { margin-bottom: 12px; }
+    .mundos { grid-template-columns: 1fr 1fr; } .mundo { padding: 14px; gap: 3px; } .mundo span.desc { display: none; }
+    .entrar { min-height: 42px; margin-top: 8px; } .dica { display: none; }
+  }
   @media (prefers-reduced-motion: reduce) { .barra::after { animation: none; } }
 </style>
 </head>
 <body>
-<div id="capa" role="status" aria-live="polite">
-  <div>
-    <img src="../img/logo.webp" alt="MU Wizard" width="1040" height="685">
-    <p id="texto">Conectando ao servidor…</p>
-    <div class="barra" id="barra"></div>
+<div id="capa">
+  <div class="centro">
+    <img class="logo" src="../img/logo.webp" alt="MU Wizard" width="1040" height="685">
+
+    <div id="escolha" hidden>
+      <h1>Escolha seu mundo</h1>
+      <div class="mundos">
+        <button class="mundo" data-mundo="s6" type="button">
+          <small>Season 6</small><strong>MU Wizard</strong>
+          <span class="desc">7 classes, asas e mapas novos</span>
+          <span class="estado" id="e-s6">verificando…</span>
+          <span class="entrar"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7L8 5Z"/></svg>Jogar</span>
+        </button>
+        <button class="mundo" data-mundo="97d" type="button">
+          <small>97d Clássico</small><strong>MU Wizard</strong>
+          <span class="desc">A versão clássica de sempre</span>
+          <span class="estado" id="e-97d">verificando…</span>
+          <span class="entrar"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7L8 5Z"/></svg>Jogar</span>
+        </button>
+      </div>
+      <p class="dica">A mesma conta entra nos dois mundos. Cada mundo tem seus próprios personagens.</p>
+    </div>
+
+    <div id="carregando" class="carregando" role="status" aria-live="polite">
+      <p id="texto">Conectando ao servidor…</p>
+      <div class="barra" id="barra"></div>
+    </div>
   </div>
 </div>
-<a id="voltar" href="../" title="Voltar ao site">← Site</a>
+<a class="canto" id="canto" href="../" title="Voltar ao site">← Site</a>
 <script src="../js/supabase.js"></script>
 <script>
-  // O jogo roda no servidor do MU Wizard (túnel da Cloudflare, cujo endereço muda quando reinicia).
-  // Esta página busca o endereço atual no Supabase e abre o jogo dentro do site.
-  const capa = document.getElementById('capa'), texto = document.getElementById('texto'), barra = document.getElementById('barra');
+  // Launcher do MU Wizard: escolhe o mundo e abre o jogo direto no login dele (?mundo=s6|97d no cliente).
+  // O jogo roda no túnel da Cloudflare (endereço muda): o atual vem do Supabase e nunca aparece na barra.
+  const $ = id => document.getElementById(id);
+  const capa = $('capa'), escolha = $('escolha'), carregando = $('carregando'), texto = $('texto'), canto = $('canto');
+  const fmt = n => Number(n || 0).toLocaleString('pt-BR');
+  let status = null;
+
   function offline() {
+    escolha.hidden = true; carregando.hidden = false;
     texto.innerHTML = 'O servidor está desligado agora.<br>Tente de novo em alguns minutos.';
-    barra.remove();
-    capa.firstElementChild.insertAdjacentHTML('beforeend', '<a class="botao" href="./">Tentar de novo</a>');
+    $('barra')?.remove();
+    carregando.insertAdjacentHTML('beforeend', '<a class="botao" href="./">Tentar de novo</a>');
   }
-  sbStatus().then(s => {
-    if (!s.jogarUrl) return offline();
+
+  function estado(el, on, n) {
+    el.className = 'estado ' + (on ? 'on' : 'off');
+    el.textContent = on ? `Online · ${fmt(n)} jogando` : 'Offline';
+  }
+
+  function jogar(mundo) {
+    if (!status || !status.jogarUrl) return offline();
+    escolha.hidden = true; carregando.hidden = false;
+    texto.textContent = `Carregando ${mundo === '97d' ? '97d Clássico' : 'Season 6'}…`;
+    try { localStorage.setItem('mu.mundo', mundo); } catch {}
     const f = document.createElement('iframe');
     f.id = 'jogo';
     f.title = 'MU Wizard';
     f.allow = 'fullscreen; pointer-lock; autoplay; gamepad; clipboard-read; clipboard-write; screen-wake-lock';
     f.allowFullscreen = true;
-    f.src = s.jogarUrl;
-    // o "load" chega antes de o jogo se desenhar: a capa fica mais um pouco para não piscar branco
-    f.addEventListener('load', () => setTimeout(() => { capa.classList.add('some'); f.focus(); }, 3500));
+    f.src = `${status.jogarUrl}?mundo=${mundo}`;
+    // o "load" chega antes de o jogo se desenhar: a capa fica mais um pouco para não piscar
+    f.addEventListener('load', () => setTimeout(() => { capa.classList.add('some'); document.body.classList.add('jogando'); f.focus(); }, 3500));
     document.body.prepend(f);
-    texto.textContent = 'Carregando o MU Wizard…';
+    canto.textContent = '← Mundos';
+    canto.href = './';
+    canto.title = 'Trocar de mundo';
+  }
+
+  for (const b of document.querySelectorAll('.mundo')) b.addEventListener('click', () => jogar(b.dataset.mundo));
+
+  sbStatus().then(s => {
+    status = s;
+    if (!s.jogarUrl) return offline();
+    estado($('e-s6'), s.online, s.jogadores);
+    estado($('e-97d'), s.online97, s.jogadores97);
+    document.querySelector('[data-mundo="s6"]').disabled = !s.online;
+    document.querySelector('[data-mundo="97d"]').disabled = !s.online97;
+    // link direto (/jogar/?mundo=97d) pula a escolha
+    const pedido = new URLSearchParams(location.search).get('mundo');
+    if (pedido === 's6' || pedido === '97d') return jogar(pedido);
+    carregando.hidden = true; escolha.hidden = false;
+    let ultimo = null;
+    try { ultimo = localStorage.getItem('mu.mundo'); } catch {}
+    document.querySelector(`[data-mundo="${ultimo === '97d' ? '97d' : 's6'}"]`).focus({ preventScroll: true });
   }).catch(offline);
 </script>
 </body>

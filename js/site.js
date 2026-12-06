@@ -99,7 +99,7 @@ window.addEventListener('DOMContentLoaded', () => {
   const RESP = {
     existe: 'Esse usuário já existe. Escolha outro.',
     login_invalido: 'Usuário: 3 a 10 letras ou números, sem espaço.',
-    senha_invalida: 'Senha: 3 a 20 caracteres, sem acento nem espaço.',
+    senha_invalida: 'Senha: 3 a 9 caracteres, sem acento nem espaço.',
     email_invalido: 'E-mail inválido.',
     limite: 'Muitos cadastros agora. Tente em alguns minutos.',
   };
@@ -107,7 +107,7 @@ window.addEventListener('DOMContentLoaded', () => {
     e.preventDefault();
     const login = f.login.value.trim(), senha = f.senha.value, email = f.email.value.trim();
     if (!/^[A-Za-z0-9_]{3,10}$/.test(login)) return diz(RESP.login_invalido);
-    if (senha.length < 3 || senha.length > 20 || /[^\x21-\x7e]/.test(senha)) return diz(RESP.senha_invalida);
+    if (senha.length < 3 || senha.length > 9 || /[^\x21-\x7e]/.test(senha)) return diz(RESP.senha_invalida);
     if (senha !== f.senha2.value) return diz('As senhas não são iguais.');
     btn.disabled = true; diz('Criando…', true);
     try {
