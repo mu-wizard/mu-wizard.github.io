@@ -134,6 +134,12 @@ const CLASSES_S6 = [['', 'Todas'], ['SM', 'SM'], ['BK', 'BK'], ['ELF', 'ELF'], [
 const CLASSES_97 = [['', 'Todas'], ['SM', 'SM'], ['BK', 'BK'], ['ELF', 'ELF'], ['MG', 'MG']];
 const etiquetas = it => (it.classes.length ? it.classes : ['TODOS']).map(c => `<span class="cl cl-${c}">${c}</span>`).join('') + (it.exclusivo ? '<span class="cl cl-EXC">EXCLUSIVO</span>' : '') + (novo(it) ? '<span class="cl cl-DL">★ NOVO</span>' : '');
 const serve = it => !classe || !it.classes.length || it.classes.includes(classe);
+const OPCOES_NIVEL = [[0, 'Nenhuma'], [1, '+4'], [2, '+8'], [3, '+12'], [4, '+16'], [5, '+20'], [6, '+24'], [7, '+28']];
+const ESPECIAIS = {
+  '13_3': ['Opções do Dinorant', [[0, 'Sem opção'], [1, 'Absorve 5% do dano'], [2, '+50 de AG máximo'], [4, '+5 de velocidade de ataque'],
+    [3, 'Absorve dano + AG máximo'], [5, 'Absorve dano + velocidade'], [6, 'AG máximo + velocidade'], [7, 'Todas as 3 opções']]],
+  '13_37': ['Cor do Fenrir', [[0, 'Fenrir comum (vermelho)'], [1, 'Fenrir Preto (Destruição: + dano)'], [2, 'Fenrir Azul (Proteção: absorve dano)'], [4, 'Fenrir Dourado (Ilusão: + vida, mana e dano)']]],
+};
 const foto = it => `itens/${it.grupo}_${it.numero}.webp`;
 const fotoHtml = (it, t) => `<img src="${foto(it)}" alt="" loading="lazy" width="${t}" height="${t}" style="width:auto;height:auto" onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'sem-foto',textContent:'${esc(it.nome).replace(/'/g, '')[0] || '?'}'}))">`;
 
@@ -171,7 +177,11 @@ function abrir(it) {
   $('dlg-online').textContent = p && p.online ? 'Atenção: esta conta está ONLINE. Peça para sair do jogo antes.' : '';
   $('o-nivel').innerHTML = Array.from({ length: it.nivel_max + 1 }, (_, i) => `<option value="${i}">+${i}</option>`).join('');
   $('c-nivel').hidden = it.nivel_max === 0;
-  $('c-skill').hidden = !it.tem_skill; $('c-luck').hidden = !it.tem_luck; $('c-opcao').hidden = !it.tem_opcao; $('c-exc').hidden = !it.tem_exc;
+  // Dinorant e Fenrir: a "opção" é a variação do item (a função do banco entende o número)
+  const esp = ESPECIAIS[it.grupo + '_' + it.numero];
+  $('o-opcao').innerHTML = (esp ? esp[1] : OPCOES_NIVEL).map(([v, n]) => `<option value="${v}">${n}</option>`).join('');
+  document.querySelector('label[for=o-opcao]').textContent = esp ? esp[0] : 'Opção adicional';
+  $('c-skill').hidden = !it.tem_skill; $('c-luck').hidden = !it.tem_luck; $('c-opcao').hidden = !esp && !it.tem_opcao; $('c-exc').hidden = !it.tem_exc;
   for (const id of ['o-skill', 'o-luck', 'o-exc']) $(id).checked = false;
   $('o-opcao').value = '0'; $('o-qtd').value = '1'; $('msg').textContent = '';
   $('dlg').showModal();
@@ -179,7 +189,7 @@ function abrir(it) {
 function valores() {
   const it = atual;
   return { nivel: it.nivel_max ? +$('o-nivel').value : 0, skill: it.tem_skill && $('o-skill').checked, luck: it.tem_luck && $('o-luck').checked,
-           opcao: it.tem_opcao ? +$('o-opcao').value : 0, exc: it.tem_exc && $('o-exc').checked, qtd: Math.min(20, Math.max(1, +$('o-qtd').value || 1)) };
+           opcao: it.tem_opcao || ESPECIAIS[it.grupo + '_' + it.numero] ? +$('o-opcao').value : 0, exc: it.tem_exc && $('o-exc').checked, qtd: Math.min(20, Math.max(1, +$('o-qtd').value || 1)) };
 }
 const RESP = { chave_invalida: 'Chave inválida.', personagem_nao_existe: 'Personagem não encontrado.', conta_online: 'A conta está ONLINE. Peça para sair do jogo e tente de novo em 30 segundos.',
   item_nao_existe: 'Item não encontrado.', nivel_invalido: 'Nível inválido para este item.', opcao_invalida: 'Opção inválida.', sem_espaco: 'A mochila está cheia: não coube o item.', sem_resposta: 'O mundo 97d não respondeu (o servidor está ligado?). O pedido continua na fila.', erro: 'Erro ao colocar o item.' };
