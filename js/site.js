@@ -1,3 +1,6 @@
+// tradução: usa js/i18n.js se carregou; senão fica em português (página antiga em cache não quebra o status)
+const tr = (k, p) => (typeof t === 'function' ? t(k, p) : p);
+const idiomaAtual = () => (typeof idioma === 'string' ? idioma : 'pt-BR');
 // Página inicial: status, números do servidor, ranking, notícias e cadastro (tudo pelo Supabase).
 // Precisa de js/supabase.js carregado antes.
 
@@ -10,9 +13,9 @@ window.addEventListener('DOMContentLoaded', () => {
   async function status() {
     try {
       const s = await sbStatus();
-      $('n-status').textContent = s.online ? t('x.online', 'Online') : t('x.offline', 'Offline');
+      $('n-status').textContent = s.online ? tr('x.online', 'Online') : tr('x.offline', 'Offline');
       $('n-status').className = s.online ? 'on' : 'off';
-      $('n-status97').textContent = s.online97 ? t('x.online', 'Online') : t('x.offline', 'Offline');
+      $('n-status97').textContent = s.online97 ? tr('x.online', 'Online') : tr('x.offline', 'Offline');
       $('n-status97').className = s.online97 ? 'on' : 'off';
       $('n-online').textContent = fmt((s.online ? s.jogadores : 0) + (s.online97 ? s.jogadores97 : 0));
       for (const a of document.querySelectorAll('.jogar-web')) {
@@ -24,7 +27,7 @@ window.addEventListener('DOMContentLoaded', () => {
 
   // Hall da Fama: rankings do jogo (nivel, resets, master, hero, pk, guild) e dos eventos
   const EVENTOS = ['mata_mata', 'pega_pega', 'quiz', 'caca_tesouro', 'pega_gm', 'corajoso', 'esconde_esconde'];
-  const th = (k, p, num) => `<th${num ? ' class="num"' : ''}>${t(k, p)}</th>`;
+  const th = (k, p, num) => `<th${num ? ' class="num"' : ''}>${tr(k, p)}</th>`;
   const CAB = tipo => {
     if (EVENTOS.includes(tipo)) return `<tr><th>#</th>${th('r.personagem', 'Personagem')}${th('x.vitorias', 'Vitórias', 1)}</tr>`;
     if (tipo === 'guild') return `<tr><th>#</th><th>Guild</th>${th('x.membros', 'Membros', 1)}${th('x.pontos', 'Pontos', 1)}</tr>`;
@@ -41,16 +44,16 @@ window.addEventListener('DOMContentLoaded', () => {
   async function ranking(tipo) {
     tipoAtual = tipo;
     $('rank-cab').innerHTML = CAB(tipo);
-    $('rank-corpo').innerHTML = `<tr><td colspan="7" class="vazio">${t('n.carregando', 'Carregando…')}</td></tr>`;
+    $('rank-corpo').innerHTML = `<tr><td colspan="7" class="vazio">${tr('n.carregando', 'Carregando…')}</td></tr>`;
     try {
       const linhas = EVENTOS.includes(tipo)
         ? await sbRpc('mu_hall_evento', { p_mundo: mundo === '97d' ? '097d' : 's6', p_evento: tipo, p_limite: 10 })
         : await sbRpc(mundo === '97d' ? 'mu_ranking97' : 'mu_ranking', { p_tipo: tipo, p_limite: 10 });
       $('rank-corpo').innerHTML = linhas.length
         ? linhas.map(r => `<tr class="top${r.pos}">${LINHA(tipo, r)}</tr>`).join('')
-        : `<tr><td colspan="7" class="vazio">${t('x.vazio', 'Ninguém neste ranking ainda. Seja o primeiro!')}</td></tr>`;
+        : `<tr><td colspan="7" class="vazio">${tr('x.vazio', 'Ninguém neste ranking ainda. Seja o primeiro!')}</td></tr>`;
       return linhas;
-    } catch { $('rank-corpo').innerHTML = `<tr><td colspan="7" class="vazio">${t('x.erro', 'Ranking indisponível agora.')}</td></tr>`; return []; }
+    } catch { $('rank-corpo').innerHTML = `<tr><td colspan="7" class="vazio">${tr('x.erro', 'Ranking indisponível agora.')}</td></tr>`; return []; }
   }
   for (const b of document.querySelectorAll('.abas.tipos button')) {
     b.addEventListener('click', () => {
@@ -69,7 +72,7 @@ window.addEventListener('DOMContentLoaded', () => {
 
   // Rei do MU: o atual de cada mundo e os últimos coroados
   sbRpc('mu_rei_do_mu').then(reis => {
-    const quando = d => new Date(d).toLocaleDateString(idioma, { day: '2-digit', month: 'short', year: 'numeric' });
+    const quando = d => new Date(d).toLocaleDateString(idiomaAtual(), { day: '2-digit', month: 'short', year: 'numeric' });
     for (const r of reis.filter(r => r.atual)) {
       const c = document.querySelector(`.trono[data-mundo="${r.mundo}"]`);
       if (!c) continue;
@@ -86,7 +89,7 @@ window.addEventListener('DOMContentLoaded', () => {
   sbRpc('mu_top_donate', { p_limite: 10 }).then(l => {
     $('donate-corpo').innerHTML = l.length
       ? l.map(r => `<tr class="top${r.pos}"><td>${r.pos}º</td><td>${esc(r.nome)}</td><td class="num">R$ ${Number(r.total).toLocaleString('pt-BR', { minimumFractionDigits: 2 })}</td></tr>`).join('')
-      : `<tr><td colspan="3" class="vazio">${t('x.vazio', 'Ninguém neste ranking ainda. Seja o primeiro!')}</td></tr>`;
+      : `<tr><td colspan="3" class="vazio">${tr('x.vazio', 'Ninguém neste ranking ainda. Seja o primeiro!')}</td></tr>`;
   }).catch(() => { $('donate-corpo').innerHTML = ''; });
 
   // Equipe (equipe.json: edite para pôr os nomes)
@@ -98,7 +101,7 @@ window.addEventListener('DOMContentLoaded', () => {
 
   // copiar a chave Pix
   $('copiar-pix')?.addEventListener('click', async e => {
-    try { await navigator.clipboard.writeText($('pix').textContent); e.target.textContent = t('x.copiado', 'Copiado!'); } catch {}
+    try { await navigator.clipboard.writeText($('pix').textContent); e.target.textContent = tr('x.copiado', 'Copiado!'); } catch {}
   });
 
   // faixa "ao vivo": líderes reais do ranking
