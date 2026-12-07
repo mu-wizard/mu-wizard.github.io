@@ -10,9 +10,9 @@ window.addEventListener('DOMContentLoaded', () => {
   async function status() {
     try {
       const s = await sbStatus();
-      $('n-status').textContent = s.online ? 'Online' : 'Offline';
+      $('n-status').textContent = s.online ? t('x.online', 'Online') : t('x.offline', 'Offline');
       $('n-status').className = s.online ? 'on' : 'off';
-      $('n-status97').textContent = s.online97 ? 'Online' : 'Offline';
+      $('n-status97').textContent = s.online97 ? t('x.online', 'Online') : t('x.offline', 'Offline');
       $('n-status97').className = s.online97 ? 'on' : 'off';
       $('n-online').textContent = fmt((s.online ? s.jogadores : 0) + (s.online97 ? s.jogadores97 : 0));
       for (const a of document.querySelectorAll('.jogar-web')) {
@@ -22,37 +22,35 @@ window.addEventListener('DOMContentLoaded', () => {
     } catch { $('n-status').textContent = 'Offline'; $('n-status').className = 'off'; }
   }
 
-  // números reais da configuração do jogo
-  sbRpc('mu_info').then(([i]) => {
-    if (!i) return;
-    $('n-exp').textContent = `${fmt(i.experiencia)}x`;
-    $('n-nivel').textContent = fmt(i.nivel_max);
-  }).catch(() => {});
-
-  // ranking
-  const CAB = {
-    nivel: '<tr><th>#</th><th>Personagem</th><th>Classe</th><th>Guild</th><th class="num">Resets</th><th class="num">Nível</th><th class="num">Mestre</th></tr>',
-    pk: '<tr><th>#</th><th>Personagem</th><th>Classe</th><th>Guild</th><th class="num">Kills</th><th class="num">Nível</th></tr>',
-    guild: '<tr><th>#</th><th>Guild</th><th class="num">Membros</th><th class="num">Pontos</th></tr>',
+  // Hall da Fama: rankings do jogo (nivel, resets, master, hero, pk, guild) e dos eventos
+  const EVENTOS = ['mata_mata', 'pega_pega', 'quiz', 'caca_tesouro', 'pega_gm', 'corajoso', 'esconde_esconde'];
+  const th = (k, p, num) => `<th${num ? ' class="num"' : ''}>${t(k, p)}</th>`;
+  const CAB = tipo => {
+    if (EVENTOS.includes(tipo)) return `<tr><th>#</th>${th('r.personagem', 'Personagem')}${th('x.vitorias', 'Vitórias', 1)}</tr>`;
+    if (tipo === 'guild') return `<tr><th>#</th><th>Guild</th>${th('x.membros', 'Membros', 1)}${th('x.pontos', 'Pontos', 1)}</tr>`;
+    const extra = { pk: th('x.kills', 'Kills', 1), master: th('x.master', 'Master', 1) }[tipo] || '';
+    return `<tr><th>#</th>${th('r.personagem', 'Personagem')}${th('x.classe', 'Classe')}<th>Guild</th>${extra}${th('x.resets', 'Resets', 1)}${th('x.nivel', 'Nível', 1)}</tr>`;
   };
-  const LINHA = {
-    nivel: r => `<td>${r.pos}º</td><td>${esc(r.nome)}</td><td>${esc(r.classe)}</td><td>${esc(r.guild || '—')}</td><td class="num">${fmt(r.resets)}</td><td class="num">${fmt(r.nivel)}</td><td class="num">${fmt(r.mestre)}</td>`,
-    pk: r => `<td>${r.pos}º</td><td>${esc(r.nome)}</td><td>${esc(r.classe)}</td><td>${esc(r.guild || '—')}</td><td class="num">${fmt(r.pk)}</td><td class="num">${fmt(r.nivel)}</td>`,
-    guild: r => `<td>${r.pos}º</td><td>${esc(r.nome)}</td><td class="num">${fmt(r.membros)}</td><td class="num">${fmt(r.pontos)}</td>`,
+  const LINHA = (tipo, r) => {
+    if (EVENTOS.includes(tipo)) return `<td>${r.pos}º</td><td>${esc(r.nome)}</td><td class="num">${fmt(r.vitorias)}</td>`;
+    if (tipo === 'guild') return `<td>${r.pos}º</td><td>${esc(r.nome)}</td><td class="num">${fmt(r.membros)}</td><td class="num">${fmt(r.pontos)}</td>`;
+    const extra = tipo === 'pk' ? `<td class="num">${fmt(r.pk)}</td>` : tipo === 'master' ? `<td class="num">${fmt(r.mestre)}</td>` : '';
+    return `<td>${r.pos}º</td><td>${esc(r.nome)}</td><td>${esc(r.classe)}</td><td>${esc(r.guild || '—')}</td>${extra}<td class="num">${fmt(r.resets)}</td><td class="num">${fmt(r.nivel)}</td>`;
   };
-  const VAZIO = { nivel: 'Ninguém no ranking ainda. Seja o primeiro!', pk: 'Nenhum PK por enquanto. Paz em Lorencia.', guild: 'Nenhuma guild criada ainda.' };
   let mundo = 's6', tipoAtual = 'nivel';
   async function ranking(tipo) {
     tipoAtual = tipo;
-    $('rank-cab').innerHTML = CAB[tipo];
-    $('rank-corpo').innerHTML = `<tr><td colspan="7" class="vazio">Carregando…</td></tr>`;
+    $('rank-cab').innerHTML = CAB(tipo);
+    $('rank-corpo').innerHTML = `<tr><td colspan="7" class="vazio">${t('n.carregando', 'Carregando…')}</td></tr>`;
     try {
-      const linhas = await sbRpc(mundo === '97d' ? 'mu_ranking97' : 'mu_ranking', { p_tipo: tipo, p_limite: 10 });
+      const linhas = EVENTOS.includes(tipo)
+        ? await sbRpc('mu_hall_evento', { p_mundo: mundo === '97d' ? '097d' : 's6', p_evento: tipo, p_limite: 10 })
+        : await sbRpc(mundo === '97d' ? 'mu_ranking97' : 'mu_ranking', { p_tipo: tipo, p_limite: 10 });
       $('rank-corpo').innerHTML = linhas.length
-        ? linhas.map(r => `<tr class="top${r.pos}">${LINHA[tipo](r)}</tr>`).join('')
-        : `<tr><td colspan="7" class="vazio">${VAZIO[tipo]}</td></tr>`;
+        ? linhas.map(r => `<tr class="top${r.pos}">${LINHA(tipo, r)}</tr>`).join('')
+        : `<tr><td colspan="7" class="vazio">${t('x.vazio', 'Ninguém neste ranking ainda. Seja o primeiro!')}</td></tr>`;
       return linhas;
-    } catch { $('rank-corpo').innerHTML = `<tr><td colspan="7" class="vazio">Ranking indisponível agora.</td></tr>`; return []; }
+    } catch { $('rank-corpo').innerHTML = `<tr><td colspan="7" class="vazio">${t('x.erro', 'Ranking indisponível agora.')}</td></tr>`; return []; }
   }
   for (const b of document.querySelectorAll('.abas.tipos button')) {
     b.addEventListener('click', () => {
@@ -67,6 +65,41 @@ window.addEventListener('DOMContentLoaded', () => {
       ranking(tipoAtual);
     });
   }
+  document.addEventListener('idioma', () => { ranking(tipoAtual); status(); });
+
+  // Rei do MU: o atual de cada mundo e os últimos coroados
+  sbRpc('mu_rei_do_mu').then(reis => {
+    const quando = d => new Date(d).toLocaleDateString(idioma, { day: '2-digit', month: 'short', year: 'numeric' });
+    for (const r of reis.filter(r => r.atual)) {
+      const c = document.querySelector(`.trono[data-mundo="${r.mundo}"]`);
+      if (!c) continue;
+      c.querySelector('strong').textContent = r.personagem;
+      const s = c.querySelector('span'); s.removeAttribute('data-i18n');
+      s.textContent = `${r.guild ? 'Guild ' + r.guild + ' · ' : ''}${quando(r.coroado)}`;
+      c.classList.add('ocupado');
+    }
+    $('reis-historico').innerHTML = reis.filter(r => !r.atual).slice(0, 8)
+      .map(r => `<li><svg class="i"><use href="#i-coroa"/></svg><b>${esc(r.personagem)}</b> · ${r.mundo === '097d' ? '97d' : 'Season 6'} · ${quando(r.coroado)}</li>`).join('');
+  }).catch(() => {});
+
+  // Top Donate
+  sbRpc('mu_top_donate', { p_limite: 10 }).then(l => {
+    $('donate-corpo').innerHTML = l.length
+      ? l.map(r => `<tr class="top${r.pos}"><td>${r.pos}º</td><td>${esc(r.nome)}</td><td class="num">R$ ${Number(r.total).toLocaleString('pt-BR', { minimumFractionDigits: 2 })}</td></tr>`).join('')
+      : `<tr><td colspan="3" class="vazio">${t('x.vazio', 'Ninguém neste ranking ainda. Seja o primeiro!')}</td></tr>`;
+  }).catch(() => { $('donate-corpo').innerHTML = ''; });
+
+  // Equipe (equipe.json: edite para pôr os nomes)
+  fetch('equipe.json', { cache: 'no-cache' }).then(r => r.json()).then(l => {
+    $('lista-equipe').innerHTML = l.map(p => `
+      <article class="cartao membro"><span class="avatar">${esc(p.nome.slice(0, 1).toUpperCase())}</span>
+        <div><b>${esc(p.nome)}</b><small>${esc(p.cargo)}</small>${p.contato ? `<span>${esc(p.contato)}</span>` : ''}</div></article>`).join('');
+  }).catch(() => {});
+
+  // copiar a chave Pix
+  $('copiar-pix')?.addEventListener('click', async e => {
+    try { await navigator.clipboard.writeText($('pix').textContent); e.target.textContent = t('x.copiado', 'Copiado!'); } catch {}
+  });
 
   // faixa "ao vivo": líderes reais do ranking
   Promise.all([ranking('nivel'), sbRpc('mu_ranking', { p_tipo: 'pk', p_limite: 3 }).catch(() => []), sbRpc('mu_ranking', { p_tipo: 'guild', p_limite: 3 }).catch(() => [])])

@@ -33,19 +33,37 @@
   <symbol id="i-espada" viewBox="0 0 24 24"><path d="M19 3h2v2l-9.6 9.6 1.4 1.4-1.4 1.4-1.4-1.4-2.8 2.8 1.4 1.4L7.2 21.6 2.4 16.8l1.4-1.4 1.4 1.4L8 14l-1.4-1.4L8 11.2l1.4 1.4L19 3Z"/></symbol>
   <symbol id="i-coroa" viewBox="0 0 24 24"><path d="m3 7 4.5 4L12 4l4.5 7L21 7l-2 11H5L3 7Zm2 13h14v2H5v-2Z"/></symbol>
   <symbol id="i-usuarios" viewBox="0 0 24 24"><path d="M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8Zm8 0a3 3 0 1 0 0-6 3 3 0 0 0 0 6ZM1 20c0-3.3 3.6-6 8-6s8 2.7 8 6v1H1v-1Zm17.4 1c.1-.3.1-.7.1-1 0-2-1-3.8-2.5-5 3.6.3 6.5 2.3 6.5 5v1h-4.1Z"/></symbol>
+  <symbol id="i-sair" viewBox="0 0 24 24"><path d="M10 3H4v18h6v-2H6V5h4V3Zm5.6 4.4L14.2 8.8l2.2 2.2H8v2h8.4l-2.2 2.2 1.4 1.4L20.2 12l-4.6-4.6Z"/></symbol>
+  <symbol id="i-seta" viewBox="0 0 24 24"><path d="m7 10 5 5 5-5H7Z"/></symbol>
+  <symbol id="f-br" viewBox="0 0 30 21"><rect width="30" height="21" fill="#009c3b"/><path d="M15 2.5 27.5 10.5 15 18.5 2.5 10.5Z" fill="#ffdf00"/><circle cx="15" cy="10.5" r="4.6" fill="#002776"/><path d="M10.6 9.6c3-.6 6.2.1 8.8 1.8" stroke="#fff" stroke-width=".9" fill="none"/></symbol>
+  <symbol id="f-pt" viewBox="0 0 30 21"><rect width="30" height="21" fill="#ff0000"/><rect width="12" height="21" fill="#006600"/><circle cx="12" cy="10.5" r="4" fill="#ffcc00"/><circle cx="12" cy="10.5" r="2.4" fill="#ff0000"/><circle cx="12" cy="10.5" r="1.5" fill="#fff"/></symbol>
+  <symbol id="f-mx" viewBox="0 0 30 21"><rect width="30" height="21" fill="#ce1126"/><rect width="20" height="21" fill="#fff"/><rect width="10" height="21" fill="#006847"/><circle cx="15" cy="10.5" r="2.4" fill="#8c5a2b"/></symbol>
+  <symbol id="f-us" viewBox="0 0 30 21"><rect width="30" height="21" fill="#fff"/><path d="M0 0h30v1.6H0Zm0 3.2h30v1.6H0Zm0 3.3h30v1.6H0Zm0 3.2h30v1.6H0Zm0 3.2h30v1.6H0Zm0 3.3h30v1.6H0Zm0 3.2h30V21H0Z" fill="#b22234"/><rect width="13" height="11.3" fill="#3c3b6e"/></symbol>
+  <symbol id="f-cn" viewBox="0 0 30 21"><rect width="30" height="21" fill="#de2910"/><path d="m5.5 2.6 1.2 3.6h3.8l-3 2.2 1.1 3.6-3.1-2.2-3.1 2.2 1.2-3.6-3-2.2h3.7Z" fill="#ffde00"/><circle cx="11.5" cy="2.8" r=".8" fill="#ffde00"/><circle cx="13.3" cy="5" r=".8" fill="#ffde00"/><circle cx="13.3" cy="8" r=".8" fill="#ffde00"/><circle cx="11.5" cy="10.2" r=".8" fill="#ffde00"/></symbol>
 </svg>
 
 <header class="topo" id="topo">
   <div class="envolve">
     <a class="marca" href="#inicio" aria-label="MU Wizard, início"><b class="texto-ouro">MU WIZARD</b><small>Season 6 · 97d</small></a>
     <nav class="menu" aria-label="Seções">
-      <a href="#noticias">Notícias</a>
-      <a href="#mundos">Mundos</a>
-      <a href="#ranking">Ranking</a>
-      <a href="#jogar">Jogar</a>
-      <a href="#conta">Criar conta</a>
+      <a href="#mundos" data-i18n="m.info">Informações</a>
+      <a href="#ranking" data-i18n="m.hall">Hall da Fama</a>
+      <a href="#rei" data-i18n="m.rei">Rei do MU</a>
+      <a href="#vip" data-i18n="m.vip">Seja VIP</a>
+      <a href="#equipe" data-i18n="m.equipe">Equipe</a>
+      <a href="painel/" data-i18n="m.painel">Minha conta</a>
     </nav>
-    <a class="botao botao-vermelho jogar-web" href="#jogar"><svg class="i"><use href="#i-play"/></svg>Jogar</a>
+    <div class="idioma">
+      <button type="button" id="idioma-botao" aria-haspopup="true" aria-expanded="false" aria-label="Idioma"><svg class="bandeira"><use href="#f-br"/></svg><svg class="i"><use href="#i-seta"/></svg></button>
+      <ul id="idioma-lista" role="menu" hidden>
+        <li><button type="button" role="menuitem" data-lang="pt-BR"><svg class="bandeira"><use href="#f-br"/></svg>Brasil</button></li>
+        <li><button type="button" role="menuitem" data-lang="pt-PT"><svg class="bandeira"><use href="#f-pt"/></svg>Portugal</button></li>
+        <li><button type="button" role="menuitem" data-lang="es-MX"><svg class="bandeira"><use href="#f-mx"/></svg>México</button></li>
+        <li><button type="button" role="menuitem" data-lang="en-US"><svg class="bandeira"><use href="#f-us"/></svg>USA</button></li>
+        <li><button type="button" role="menuitem" data-lang="zh-CN"><svg class="bandeira"><use href="#f-cn"/></svg>中国</button></li>
+      </ul>
+    </div>
+    <a class="botao botao-vermelho jogar-web" href="#jogar"><svg class="i"><use href="#i-play"/></svg><span data-i18n="b.jogar">Jogar</span></a>
   </div>
 </header>
 
@@ -53,14 +71,14 @@
   <section class="hero">
     <div class="envolve">
       <img class="logo-hero" src="img/logo.webp" alt="MU Wizard" width="1040" height="685" fetchpriority="high">
-      <h1>Dois mundos MU, uma só conta</h1>
-      <p><b>Season 6</b> com as 7 classes ou a clássica <b>97d</b>. Jogue direto no navegador, no PC ou no celular, sem baixar nada. A mesma conta entra nos dois mundos.</p>
+      <h1 data-i18n="h.titulo">Dois mundos MU, uma só conta</h1>
+      <p data-i18n="h.texto" data-html><b>Season 6</b> com as 7 classes ou a clássica <b>97d</b>. Jogue direto no navegador, no PC ou no celular, sem baixar nada. A mesma conta entra nos dois mundos.</p>
       <div class="acoes">
-        <a class="botao botao-ouro botao-grande jogar-web" href="#jogar"><svg class="i"><use href="#i-play"/></svg>Jogar agora</a>
-        <a class="botao botao-vazado botao-grande" href="#mundos">Conhecer os mundos</a>
+        <a class="botao botao-ouro botao-grande jogar-web" href="#jogar"><svg class="i"><use href="#i-play"/></svg><span data-i18n="b.jogarAgora">Jogar agora</span></a>
+        <a class="botao botao-vazado botao-grande" href="#mundos" data-i18n="b.conhecer">Conhecer os mundos</a>
       </div>
       <div class="plataformas">
-        <span><svg class="i"><use href="#i-globo"/></svg>Navegador</span>
+        <span><svg class="i"><use href="#i-globo"/></svg><span data-i18n="p.navegador">Navegador</span></span>
         <span><svg class="i"><use href="#i-windows"/></svg>Windows</span>
         <span><svg class="i"><use href="#i-android"/></svg>Android</span>
       </div>
@@ -70,43 +88,56 @@
   <div class="envolve">
     <div class="cartao numeros" aria-live="polite">
       <div><small>Season 6</small><strong id="n-status">…</strong></div>
-      <div><small>97d clássica</small><strong id="n-status97">…</strong></div>
-      <div><small>Jogando agora</small><strong id="n-online">…</strong></div>
-      <div><small>Experiência</small><strong id="n-exp">…</strong></div>
-      <div><small>Nível máximo</small><strong id="n-nivel">…</strong></div>
-
+      <div><small data-i18n="n.97">97d clássica</small><strong id="n-status97">…</strong></div>
+      <div><small data-i18n="n.jogando">Jogando agora</small><strong id="n-online">…</strong></div>
+      <div><small data-i18n="n.exp">Experiência</small><strong>6000x · 1000x</strong></div>
+      <div><small>Drop</small><strong>60%</strong></div>
     </div>
     <div class="cartao ao-vivo">
-      <span class="etiqueta">Ao vivo</span>
-      <div class="trilho"><ul id="trilho"><li>Carregando o ranking do servidor…</li></ul></div>
+      <span class="etiqueta" data-i18n="n.aoVivo">Ao vivo</span>
+      <div class="trilho"><ul id="trilho"><li data-i18n="n.carregando">Carregando o ranking do servidor…</li></ul></div>
     </div>
   </div>
 
   <section class="bloco" id="mundos">
     <div class="envolve">
-      <div class="cabeca"><small>Escolha seu mundo</small><h2>Season 6 ou 97d</h2><p>Os dois estão sempre no ar. Na tela do jogo, depois de "Começar", você escolhe em qual entrar. Cada mundo tem os seus personagens; a conta é a mesma.</p></div>
+      <div class="cabeca"><small data-i18n="i.sub">Informações do servidor</small><h2 data-i18n="i.titulo">Season 6 ou 97d</h2><p data-i18n="i.texto">Os dois estão sempre no ar. Na tela do jogo, depois de "Começar", você escolhe em qual entrar. Cada mundo tem os seus personagens; a conta é a mesma.</p></div>
       <div class="grade-mundos">
         <article class="cartao mundo">
           <span class="mundo-tag">Season 6 · Episode 3</span>
           <h3>MU Wizard Season 6</h3>
+          <dl class="ficha">
+            <div><dt data-i18n="i.versao">Versão</dt><dd>Season 6 Ep. 3</dd></div>
+            <div><dt data-i18n="n.exp">Experiência</dt><dd>1000x</dd></div>
+            <div><dt data-i18n="i.mestre">Exp. mestre</dt><dd>50x</dd></div>
+            <div><dt>Drop</dt><dd>60%</dd></div>
+            <div><dt data-i18n="i.nivel">Nível máximo</dt><dd>400 + 200</dd></div>
+            <div><dt>Reset</dt><dd data-i18n="i.reset">nível 400, pelo site</dd></div>
+          </dl>
           <ul>
-            <li><b>7 classes:</b> SM, BK, ELF, MG, DL, Summoner e Rage Fighter, com as 3ª evoluções</li>
-            <li><b>Nível 400</b> e <b>nível mestre até 200</b></li>
-            <li>Asas, sockets, Castle Siege, Kanturu, Crywolf, Blood Castle, Devil Square, Chaos Castle</li>
-            <li><b>Joga em:</b> navegador (PC e celular), Windows e Android</li>
+            <li data-i18n="i.s6a" data-html><b>7 classes:</b> SM, BK, ELF, MG, DL, Summoner e Rage Fighter, com as 3ª evoluções</li>
+            <li data-i18n="i.s6b">Asas, sockets, Castle Siege, Kanturu, Crywolf, Blood Castle, Devil Square, Chaos Castle</li>
+            <li data-i18n="i.s6c" data-html><b>Joga em:</b> navegador (PC e celular), Windows e Android</li>
           </ul>
-          <a class="botao botao-ouro jogar-web" href="#jogar"><svg class="i"><use href="#i-play"/></svg>Jogar Season 6</a>
+          <a class="botao botao-ouro jogar-web" href="#jogar"><svg class="i"><use href="#i-play"/></svg><span data-i18n="b.jogarS6">Jogar Season 6</span></a>
         </article>
         <article class="cartao mundo mundo-97">
-          <span class="mundo-tag">Clássica · 0.97d</span>
+          <span class="mundo-tag" data-i18n="i.tag97">Clássica · 0.97d</span>
           <h3>MU Wizard 97d</h3>
+          <dl class="ficha">
+            <div><dt data-i18n="i.versao">Versão</dt><dd>0.97d</dd></div>
+            <div><dt data-i18n="n.exp">Experiência</dt><dd>6000x</dd></div>
+            <div><dt>Drop</dt><dd>60%</dd></div>
+            <div><dt data-i18n="i.nivel">Nível máximo</dt><dd>400</dd></div>
+            <div><dt>Reset</dt><dd data-i18n="i.reset97">nível 400, no jogo e no site</dd></div>
+            <div><dt>Master Reset</dt><dd data-i18n="i.master">a cada 10 resets</dd></div>
+          </dl>
           <ul>
-            <li><b>4 classes clássicas:</b> Dark Wizard, Dark Knight, Fairy Elf e Magic Gladiator</li>
-            <li><b>Nível 400</b>, ritmo e itens da época (210 itens)</li>
-            <li><b>14 mapas:</b> Lorencia, Dungeon, Devias, Noria, Lost Tower, Atlans, Tarkan, Icarus, Devil Square e mais</li>
-            <li><b>Joga em:</b> navegador, no PC e no celular</li>
+            <li data-i18n="i.97a" data-html><b>Classes clássicas:</b> Dark Wizard, Dark Knight, Blade Knight, Fairy Elf e Magic Gladiator</li>
+            <li data-i18n="i.97b" data-html><b>Mapas:</b> Lorencia, Dungeon, Devias, Noria, Lost Tower, Atlans, Tarkan, Icarus, Devil Square e mais</li>
+            <li data-i18n="i.97c" data-html><b>Joga em:</b> navegador (PC e celular) e Android</li>
           </ul>
-          <a class="botao botao-vermelho jogar-web" href="#jogar"><svg class="i"><use href="#i-play"/></svg>Jogar 97d</a>
+          <a class="botao botao-vermelho jogar-web" href="#jogar"><svg class="i"><use href="#i-play"/></svg><span data-i18n="b.jogar97">Jogar 97d</span></a>
         </article>
       </div>
     </div>
@@ -114,27 +145,27 @@
 
   <section class="bloco" id="conta">
     <div class="envolve">
-      <div class="cabeca"><small>Grátis e na hora</small><h2>Crie sua conta</h2></div>
+      <div class="cabeca"><small data-i18n="c.sub">Grátis e na hora</small><h2 data-i18n="c.titulo">Crie sua conta</h2></div>
       <div class="conta">
         <div class="vantagens">
-          <div class="cartao vantagem"><svg class="i"><use href="#i-globo"/></svg><div><b>Uma conta, três plataformas</b><span>A mesma conta nos dois mundos (Season 6 e 97d), no navegador, no PC e no Android.</span></div></div>
-          <div class="cartao vantagem"><svg class="i"><use href="#i-raio"/></svg><div><b>Acesso imediato</b><span>Criou, já pode entrar. Sem e-mail de confirmação e sem cartão.</span></div></div>
-          <div class="cartao vantagem"><svg class="i"><use href="#i-coroa"/></svg><div><b>Seu nome no Hall da Fama</b><span>Ranking ao vivo de personagens, PKs e guildas, direto do jogo.</span></div></div>
-          <div class="cartao vantagem"><svg class="i"><use href="#i-escudo"/></svg><div><b>Sua senha protegida</b><span>Guardada com criptografia (bcrypt); ninguém vê a sua senha.</span></div></div>
+          <div class="cartao vantagem"><svg class="i"><use href="#i-globo"/></svg><div><b data-i18n="c.v1">Uma conta, três plataformas</b><span data-i18n="c.v1t">A mesma conta nos dois mundos (Season 6 e 97d), no navegador, no PC e no Android.</span></div></div>
+          <div class="cartao vantagem"><svg class="i"><use href="#i-raio"/></svg><div><b data-i18n="c.v2">Acesso imediato</b><span data-i18n="c.v2t">Criou, já pode entrar. Sem e-mail de confirmação e sem cartão.</span></div></div>
+          <div class="cartao vantagem"><svg class="i"><use href="#i-coroa"/></svg><div><b data-i18n="c.v3">Painel do jogador</b><span data-i18n="c.v3t">Em "Minha conta": resetar, master reset, distribuir pontos, trocar de classe, mudar o nick e limpar PK.</span></div></div>
+          <div class="cartao vantagem"><svg class="i"><use href="#i-escudo"/></svg><div><b data-i18n="c.v4">Sua senha protegida</b><span data-i18n="c.v4t">Guardada com criptografia (bcrypt); ninguém vê a sua senha.</span></div></div>
         </div>
         <div class="cartao cartao-conta">
-          <h3 class="texto-ouro">Criar conta</h3>
-          <p>Use o mesmo usuário e senha para entrar no jogo.</p>
+          <h3 class="texto-ouro" data-i18n="c.form">Criar conta</h3>
+          <p data-i18n="c.formt">Use o mesmo usuário e senha para entrar no jogo.</p>
           <form id="cadastro" novalidate>
-            <label for="login">Usuário <small>(3 a 10 letras/números)</small></label>
+            <label for="login"><span data-i18n="c.usuario">Usuário</span> <small data-i18n="c.usuarioReg">(3 a 10 letras/números)</small></label>
             <input id="login" name="login" required minlength="3" maxlength="10" pattern="[A-Za-z0-9_]{3,10}" autocomplete="username">
-            <label for="senha">Senha <small>(3 a 9 caracteres)</small></label>
+            <label for="senha"><span data-i18n="c.senha">Senha</span> <small data-i18n="c.senhaReg">(3 a 9 caracteres)</small></label>
             <input id="senha" name="senha" type="password" required minlength="3" maxlength="9" autocomplete="new-password">
-            <label for="senha2">Repita a senha</label>
+            <label for="senha2" data-i18n="c.senha2">Repita a senha</label>
             <input id="senha2" name="senha2" type="password" required minlength="3" maxlength="9" autocomplete="new-password">
-            <label for="email">E-mail <small>(opcional)</small></label>
+            <label for="email"><span>E-mail</span> <small data-i18n="c.opcional">(opcional)</small></label>
             <input id="email" name="email" type="email" maxlength="60" autocomplete="email">
-            <button class="botao botao-ouro" id="enviar" type="submit">Criar conta grátis</button>
+            <button class="botao botao-ouro" id="enviar" type="submit" data-i18n="c.criar">Criar conta grátis</button>
             <p id="msg" class="msg" role="status"></p>
           </form>
         </div>
@@ -144,64 +175,133 @@
 
   <section class="bloco" id="noticias">
     <div class="envolve">
-      <div class="cabeca"><small>Fique por dentro</small><h2>Últimas notícias</h2></div>
+      <div class="cabeca"><small data-i18n="no.sub">Fique por dentro</small><h2 data-i18n="no.titulo">Últimas notícias</h2></div>
       <div class="noticias" id="lista-noticias"></div>
     </div>
   </section>
 
   <section class="bloco" id="ranking">
     <div class="envolve">
-      <div class="cabeca"><small>Os melhores de cada mundo</small><h2>Hall da Fama</h2></div>
-      <div class="abas mundos" role="tablist" aria-label="Mundo do ranking">
+      <div class="cabeca"><small data-i18n="r.sub">Os melhores de cada mundo</small><h2 data-i18n="m.hall">Hall da Fama</h2></div>
+      <div class="abas mundos" role="tablist" aria-label="Mundo">
         <button role="tab" aria-selected="true" data-mundo="s6">Season 6</button>
-        <button role="tab" aria-selected="false" data-mundo="97d">97d Clássico</button>
+        <button role="tab" aria-selected="false" data-mundo="97d" data-i18n="r.97">97d Clássico</button>
       </div>
-      <div class="abas tipos" role="tablist" aria-label="Tipo de ranking">
-        <button role="tab" aria-selected="true" data-tipo="nivel">Top Players</button>
+      <div class="abas tipos" role="tablist" aria-label="Ranking">
+        <button role="tab" aria-selected="true" data-tipo="nivel" data-i18n="r.nivel">Top Players</button>
+        <button role="tab" aria-selected="false" data-tipo="resets">Resets</button>
+        <button role="tab" aria-selected="false" data-tipo="master">Master Resets</button>
+        <button role="tab" aria-selected="false" data-tipo="hero" data-i18n="r.hero">Hero</button>
         <button role="tab" aria-selected="false" data-tipo="pk">Top PK</button>
-        <button role="tab" aria-selected="false" data-tipo="guild">Top Guilds</button>
+        <button role="tab" aria-selected="false" data-tipo="guild">Guilds</button>
+      </div>
+      <div class="abas tipos eventos" role="tablist" aria-label="Eventos">
+        <button role="tab" aria-selected="false" data-tipo="mata_mata" data-i18n="e.mata_mata">Mata-mata</button>
+        <button role="tab" aria-selected="false" data-tipo="pega_pega" data-i18n="e.pega_pega">Pega-pega</button>
+        <button role="tab" aria-selected="false" data-tipo="quiz">Quiz</button>
+        <button role="tab" aria-selected="false" data-tipo="caca_tesouro" data-i18n="e.caca_tesouro">Caça ao Tesouro</button>
+        <button role="tab" aria-selected="false" data-tipo="pega_gm" data-i18n="e.pega_gm">Pega o GM</button>
+        <button role="tab" aria-selected="false" data-tipo="corajoso" data-i18n="e.corajoso">O Corajoso</button>
+        <button role="tab" aria-selected="false" data-tipo="esconde_esconde" data-i18n="e.esconde_esconde">Esconde-esconde</button>
       </div>
       <div class="cartao ranking" role="tabpanel"><table><thead id="rank-cab"></thead><tbody id="rank-corpo"></tbody></table></div>
     </div>
   </section>
 
+  <section class="bloco" id="rei">
+    <div class="envolve">
+      <div class="cabeca"><small data-i18n="rei.sub">Coroado no evento Rei do MU</small><h2 data-i18n="m.rei">Rei do MU</h2><p data-i18n="rei.texto">O vencedor do evento Rei do MU reina no seu mundo até a próxima disputa.</p></div>
+      <div class="grade-mundos" id="reis">
+        <article class="cartao trono" data-mundo="s6"><svg class="i coroa"><use href="#i-coroa"/></svg><small>Season 6</small><strong class="texto-ouro">—</strong><span data-i18n="rei.vago">Trono vago: seja o primeiro!</span></article>
+        <article class="cartao trono" data-mundo="097d"><svg class="i coroa"><use href="#i-coroa"/></svg><small>97d</small><strong class="texto-ouro">—</strong><span data-i18n="rei.vago">Trono vago: seja o primeiro!</span></article>
+      </div>
+      <ul class="historico" id="reis-historico"></ul>
+    </div>
+  </section>
+
+  <section class="bloco" id="donate">
+    <div class="envolve">
+      <div class="cabeca"><small data-i18n="d.sub">Quem mantém o servidor no ar</small><h2>Top Donate</h2></div>
+      <div class="cartao ranking"><table><thead><tr><th>#</th><th data-i18n="r.personagem">Personagem</th><th class="num" data-i18n="d.total">Total doado</th></tr></thead><tbody id="donate-corpo"><tr><td colspan="3" class="vazio" data-i18n="n.carregando">Carregando…</td></tr></tbody></table></div>
+    </div>
+  </section>
+
+  <section class="bloco" id="vip">
+    <div class="envolve">
+      <div class="cabeca"><small data-i18n="v.sub">Apoie o MU Wizard</small><h2 data-i18n="m.vip">Seja VIP</h2><p data-i18n="v.texto">O VIP vale para a conta inteira, nos dois mundos. Ativação em até 24 horas depois do pagamento.</p></div>
+      <div class="grade-vip">
+        <article class="cartao plano"><small>VIP</small><strong>30 <span data-i18n="v.dias">dias</span></strong><b>R$ 5,00</b></article>
+        <article class="cartao plano destaque"><small>VIP</small><strong>60 <span data-i18n="v.dias">dias</span></strong><b>R$ 10,00</b></article>
+        <article class="cartao plano"><small>VIP</small><strong>90 <span data-i18n="v.dias">dias</span></strong><b>R$ 15,00</b></article>
+      </div>
+      <div class="duas">
+        <div class="cartao bloco-texto">
+          <h3 class="texto-ouro" data-i18n="v.vantagens">Vantagens do VIP</h3>
+          <ul class="lista-ok">
+            <li data-i18n="v.b1">Trocar de classe pelo site</li>
+            <li data-i18n="v.b2">Redistribuir os pontos pelo site</li>
+            <li data-i18n="v.b3">Reset sem custo de zen</li>
+            <li data-i18n="v.b4">Limpar PK grátis (sem VIP custa 1.000.000 de zen)</li>
+            <li data-i18n="v.b5">Seu nome no Top Donate</li>
+          </ul>
+        </div>
+        <div class="cartao bloco-texto">
+          <h3 class="texto-ouro" data-i18n="v.como">Como comprar (Pix)</h3>
+          <ol>
+            <li data-i18n="v.p1">Pague pelo Pix com a chave abaixo.</li>
+            <li data-i18n="v.p2">Envie o comprovante para o mesmo e-mail, com o seu login e o plano.</li>
+            <li data-i18n="v.p3">Em até 24 horas o VIP aparece em "Minha conta".</li>
+          </ol>
+          <p class="pix"><span data-i18n="v.chave">Chave Pix (e-mail)</span><code id="pix">wizardmupagamentos@gmail.com</code><button type="button" class="botao botao-vazado" id="copiar-pix" data-i18n="v.copiar">Copiar</button></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="bloco" id="equipe">
+    <div class="envolve">
+      <div class="cabeca"><small data-i18n="eq.sub">Quem cuida do servidor</small><h2 data-i18n="m.equipe">Equipe</h2></div>
+      <div class="grade-equipe" id="lista-equipe"></div>
+    </div>
+  </section>
+
   <div class="envolve">
     <div class="cartao chamada">
-      <h2 class="texto-ouro">Comece sua lenda hoje</h2>
-      <p>Crie sua conta em 30 segundos e entre no MU Wizard pelo navegador, sem instalar nada.</p>
+      <h2 class="texto-ouro" data-i18n="ch.titulo">Comece sua lenda hoje</h2>
+      <p data-i18n="ch.texto">Crie sua conta em 30 segundos e entre no MU Wizard pelo navegador, sem instalar nada.</p>
       <div class="acoes">
-        <a class="botao botao-ouro botao-grande" href="#conta">Criar conta grátis</a>
-        <a class="botao botao-vazado botao-grande jogar-web" href="#jogar"><svg class="i"><use href="#i-play"/></svg>Jogar no navegador</a>
+        <a class="botao botao-ouro botao-grande" href="#conta" data-i18n="c.criar">Criar conta grátis</a>
+        <a class="botao botao-vazado botao-grande jogar-web" href="#jogar"><svg class="i"><use href="#i-play"/></svg><span data-i18n="ch.navegador">Jogar no navegador</span></a>
       </div>
       <div class="marcas">
-        <span><svg class="i"><use href="#i-ok"/></svg>100% grátis</span>
-        <span><svg class="i"><use href="#i-ok"/></svg>Sem cartão</span>
-        <span><svg class="i"><use href="#i-ok"/></svg>Acesso imediato</span>
+        <span><svg class="i"><use href="#i-ok"/></svg><span data-i18n="ch.m1">100% grátis</span></span>
+        <span><svg class="i"><use href="#i-ok"/></svg><span data-i18n="ch.m2">Sem cartão</span></span>
+        <span><svg class="i"><use href="#i-ok"/></svg><span data-i18n="ch.m3">Acesso imediato</span></span>
       </div>
     </div>
   </div>
 
   <section class="bloco" id="jogar">
     <div class="envolve">
-      <div class="cabeca"><small>Uma conta, todas as plataformas</small><h2>Jogue onde quiser</h2></div>
+      <div class="cabeca"><small data-i18n="j.sub">Uma conta, todas as plataformas</small><h2 data-i18n="j.titulo">Jogue onde quiser</h2></div>
       <div class="grade-plat">
         <a class="cartao plat jogar-web" href="#jogar">
           <span class="ico"><svg class="i"><use href="#i-globo"/></svg></span>
-          <small>NAVEGADOR · SEASON 6 E 97D</small><strong>PC e celular, sem download</strong>
-          <span>Chrome ou Edge. No celular, jogue deitado: o jogo mostra os controles de toque. Toque em "Adicionar à tela inicial" para ter o ícone do MU Wizard. Na 1ª vez prepara tudo sozinho (cerca de 390 MB).</span>
-          <em><svg class="i"><use href="#i-play"/></svg>Jogar agora</em>
+          <small data-i18n="j.navTag">NAVEGADOR · SEASON 6 E 97D</small><strong data-i18n="j.nav">PC e celular, sem download</strong>
+          <span data-i18n="j.navTexto">Chrome ou Edge. No celular, jogue deitado: o jogo mostra os controles de toque. Toque em "Adicionar à tela inicial" para ter o ícone do MU Wizard. Na 1ª vez prepara tudo sozinho (cerca de 390 MB).</span>
+          <em><svg class="i"><use href="#i-play"/></svg><span data-i18n="b.jogarAgora">Jogar agora</span></em>
         </a>
         <a class="cartao plat" href="https://github.com/mu-wizard/mu-wizard.github.io/releases/latest/download/MuWizard-PC.zip">
           <span class="ico"><svg class="i"><use href="#i-windows"/></svg></span>
-          <small>WINDOWS · SEASON 6</small><strong>Cliente para PC</strong>
-          <span>875 MB. Extraia o .zip e abra o <code>Main.exe</code>.</span>
-          <em><svg class="i"><use href="#i-baixar"/></svg>Baixar</em>
+          <small>WINDOWS · SEASON 6</small><strong data-i18n="j.pc">Cliente para PC</strong>
+          <span data-i18n="j.pcTexto" data-html>875 MB. Extraia o .zip e abra o <code>Main.exe</code>.</span>
+          <em><svg class="i"><use href="#i-baixar"/></svg><span data-i18n="b.baixar">Baixar</span></em>
         </a>
         <a class="cartao plat" href="https://github.com/mu-wizard/mu-wizard.github.io/releases/latest/download/MuWizard-Android.apk">
           <span class="ico"><svg class="i"><use href="#i-android"/></svg></span>
-          <small>ANDROID · SEASON 6</small><strong>App (APK)</strong>
-          <span>43 MB. Permita "fontes desconhecidas" ao instalar. Na primeira vez baixa ~1,9 GB: use Wi-Fi.</span>
-          <em><svg class="i"><use href="#i-baixar"/></svg>Baixar APK</em>
+          <small>ANDROID · SEASON 6 · 97D</small><strong>App (APK)</strong>
+          <span data-i18n="j.apkTexto">43 MB. Permita "fontes desconhecidas" ao instalar. Ao abrir, escolha o mundo. Na primeira vez baixa ~1,9 GB: use Wi-Fi.</span>
+          <em><svg class="i"><use href="#i-baixar"/></svg><span data-i18n="b.baixarApk">Baixar APK</span></em>
         </a>
       </div>
     </div>
@@ -210,20 +310,21 @@
 
 <footer class="rodape">
   <div class="envolve">
-    <a class="marca" href="#inicio"><b class="texto-ouro">MU WIZARD</b><small>Season 6 e 97d · navegador, PC e Android</small></a>
-    <nav aria-label="Rodapé"><a href="#noticias">Notícias</a><a href="#ranking">Ranking</a><a href="#conta">Criar conta</a><a href="#jogar">Jogar</a></nav>
+    <a class="marca" href="#inicio"><b class="texto-ouro">MU WIZARD</b><small data-i18n="f.marca">Season 6 e 97d · navegador, PC e Android</small></a>
+    <nav aria-label="Rodapé"><a href="#mundos" data-i18n="m.info">Informações</a><a href="#ranking" data-i18n="m.hall">Hall da Fama</a><a href="#vip" data-i18n="m.vip">Seja VIP</a><a href="painel/" data-i18n="m.painel">Minha conta</a><a href="#jogar" data-i18n="b.jogar">Jogar</a></nav>
   </div>
 </footer>
 
 <!-- celular: barra de navegação no estilo app (some no computador) -->
 <nav class="app-barra" aria-label="Navegação rápida">
-  <a href="#inicio" data-sec="inicio"><svg class="i"><use href="#i-casa"/></svg><span>Início</span></a>
-  <a href="#mundos" data-sec="mundos"><svg class="i"><use href="#i-globo"/></svg><span>Mundos</span></a>
-  <a class="app-jogar jogar-web" href="#jogar"><b><svg class="i"><use href="#i-play"/></svg></b><span>Jogar</span></a>
-  <a href="#ranking" data-sec="ranking"><svg class="i"><use href="#i-coroa"/></svg><span>Ranking</span></a>
-  <a href="#conta" data-sec="conta"><svg class="i"><use href="#i-usuarios"/></svg><span>Conta</span></a>
+  <a href="#inicio" data-sec="inicio"><svg class="i"><use href="#i-casa"/></svg><span data-i18n="a.inicio">Início</span></a>
+  <a href="#ranking" data-sec="ranking"><svg class="i"><use href="#i-coroa"/></svg><span data-i18n="a.hall">Hall</span></a>
+  <a class="app-jogar jogar-web" href="#jogar"><b><svg class="i"><use href="#i-play"/></svg></b><span data-i18n="b.jogar">Jogar</span></a>
+  <a href="#vip" data-sec="vip"><svg class="i"><use href="#i-raio"/></svg><span>VIP</span></a>
+  <a href="painel/"><svg class="i"><use href="#i-usuarios"/></svg><span data-i18n="a.conta">Conta</span></a>
 </nav>
 <script src="js/supabase.js"></script>
+<script src="js/i18n.js"></script>
 <script src="js/site.js"></script>
 </body>
 </html>

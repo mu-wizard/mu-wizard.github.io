@@ -86,6 +86,21 @@
       <button class="botao botao-vermelho" data-acao="ban">Banir conta</button>
       <button class="botao botao-vazado" data-acao="desban">Desbanir conta</button>
     </div>
+    <h3 style="margin:18px 0 6px">Site: Hall da Fama, Rei do MU, Top Donate e VIP</h3>
+    <p style="color:var(--texto-2);margin-top:0">Vencedor de evento: escolha o evento e clique (valor = quantas vitórias; vazio = 1). Rei do MU: o personagem coroado (o campo "Guild" é opcional). Doação: valor em reais. VIP: digite o <b>login da conta</b> e os dias no valor (negativo tira).</p>
+    <div class="rapidas-linha">
+      <label>Evento
+        <select id="r-evento"><option value="mata_mata">Mata-mata</option><option value="pega_pega">Pega-pega</option><option value="quiz">Quiz</option><option value="caca_tesouro">Caça ao Tesouro</option><option value="pega_gm">Pega o GM</option><option value="corajoso">O Corajoso</option><option value="esconde_esconde">Esconde-esconde</option></select>
+      </label>
+      <label>Guild (Rei do MU)<input id="r-guild" placeholder="opcional"></label>
+      <span></span>
+    </div>
+    <div class="rapidas-botoes">
+      <button class="botao botao-ouro" data-acao="evento">Registrar vitória no evento</button>
+      <button class="botao botao-ouro" data-acao="rei">Coroar Rei do MU</button>
+      <button class="botao botao-vazado" data-acao="doacao">Registrar doação (R$ no valor)</button>
+      <button class="botao botao-vazado" data-acao="vip">Dar VIP (dias no valor)</button>
+    </div>
     <p id="r-msg" class="msg" role="status" style="white-space:pre-wrap"></p>
     <style>
       .rapidas-linha{display:grid;grid-template-columns:160px 1fr 200px;gap:12px}
@@ -255,7 +270,7 @@ document.getElementById('acesso').addEventListener('submit', async e => {
 
 // ações rápidas: mu_admin_acao (Season 6 na hora; 97d pela fila do mu-status)
 const rMsg = document.getElementById('r-msg');
-document.querySelector('.rapidas-botoes').addEventListener('click', async e => {
+document.getElementById('rapidas').addEventListener('click', async e => {
   const b = e.target.closest('[data-acao]'); if (!b) return;
   const acao = b.dataset.acao, mundo = document.getElementById('r-mundo').value;
   const alvo = document.getElementById('r-alvo').value.trim(), valor = Number(document.getElementById('r-valor').value || 0);
@@ -265,7 +280,8 @@ document.querySelector('.rapidas-botoes').addEventListener('click', async e => {
   if ((acao === 'ban' || acao === 'gm') && !confirm((acao === 'ban' ? 'Banir a conta de ' : 'Tornar GM: ') + alvo + ' no ' + (mundo === 's6' ? 'Season 6' : '97d') + '?')) return;
   rMsg.className = 'msg ok'; rMsg.textContent = 'Enviando…';
   try {
-    let r = await sbRpc('mu_admin_acao', { p_chave: chave, p_mundo: mundo, p_acao: acao, p_alvo: alvo, p_valor: valor });
+    let r = await sbRpc('mu_admin_acao', { p_chave: chave, p_mundo: mundo, p_acao: acao, p_alvo: alvo, p_valor: valor,
+      p_extra: acao === 'evento' ? document.getElementById('r-evento').value : acao === 'rei' ? document.getElementById('r-guild').value.trim() : null });
     if (r === 'chave_invalida') throw new Error('Chave de administração errada.');
     if (typeof r === 'string' && r.startsWith('fila:')) {
       const id = Number(r.slice(5));

@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#070d1a">
+<meta name="robots" content="noindex">
+<title>Minha conta · MU Wizard</title>
+<link rel="icon" href="../img/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/estilo.css">
+<style>
+  .painel { padding: 110px 0 80px; min-height: 100vh; }
+  .painel h1 { margin: 0 0 6px; font: 700 32px var(--serif); }
+  .painel .sub { margin: 0 0 24px; color: var(--texto-2); }
+  .entrar { max-width: 420px; margin: 0 auto; }
+  .entrar form { display: grid; gap: 6px; }
+  .conta-topo { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-bottom: 20px; }
+  .conta-topo .selo { padding: 5px 12px; border-radius: 99px; border: 1px solid var(--linha); color: var(--texto-2); font: 700 12px var(--sans); letter-spacing: 1px; }
+  .conta-topo .selo.vip { color: #1c1306; background: var(--gradiente-ouro); border-color: transparent; }
+  .conta-topo .botao { margin-left: auto; padding: 9px 16px; }
+  .chars { display: grid; grid-template-columns: repeat(auto-fill, minmax(330px, 1fr)); gap: 18px; }
+  .char { padding: 20px 22px; }
+  .char h3 { margin: 0; font: 700 22px var(--serif); color: var(--prata); }
+  .char .linha1 { display: flex; flex-wrap: wrap; gap: 6px 14px; margin: 4px 0 12px; color: var(--texto-2); font-size: 14px; }
+  .char .linha1 b { color: var(--ouro-claro); }
+  .char .aviso { margin: 0 0 12px; padding: 8px 12px; border-radius: 8px; background: rgba(200, 52, 7, .18); color: #ffb4a3; font-size: 13px; }
+  .stats { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; margin-bottom: 14px; }
+  .stats div { padding: 6px 4px; border: 1px solid var(--linha); border-radius: 8px; text-align: center; }
+  .stats small { display: block; color: var(--texto-2); font: 600 10px var(--sans); letter-spacing: 1px; text-transform: uppercase; }
+  .stats b { font: 700 15px var(--sans); }
+  .stats input { width: 100%; margin-top: 4px; padding: 4px; text-align: center; }
+  .acoes-char { display: flex; flex-wrap: wrap; gap: 8px; }
+  .acoes-char button, .acoes-char select, .acoes-char input { font: 600 12px var(--sans); }
+  .acoes-char button { padding: 8px 12px; border-radius: 8px; border: 1px solid var(--linha-forte); background: rgba(5, 8, 15, .6); color: var(--ouro-claro); cursor: pointer; letter-spacing: .5px; }
+  .acoes-char button:hover { background: rgba(237, 179, 82, .12); }
+  .acoes-char button.vip::after { content: " VIP"; color: var(--ouro); font-size: 10px; }
+  .acoes-char .grupo { display: flex; gap: 6px; width: 100%; }
+  .acoes-char .grupo > :first-child { flex: 1; min-width: 0; }
+  .resp { min-height: 1.4em; margin: 10px 0 0; font-size: 14px; }
+  .resp.ok { color: var(--verde); } .resp.erro { color: #ff8a7a; }
+  .painel input, .painel select { padding: 10px 12px; border-radius: 8px; border: 1px solid var(--linha); background: rgba(5, 8, 15, .7); color: var(--texto); }
+  .painel label { color: var(--texto-2); font-size: 13px; margin-top: 8px; }
+  .dados-conta { margin-top: 28px; padding: 22px 24px; max-width: 520px; }
+  .dados-conta form { display: grid; gap: 6px; }
+  .nada { color: var(--texto-2); }
+  @media (max-width: 520px) { .stats { grid-template-columns: repeat(3, 1fr); } .chars { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<header class="topo rolou">
+  <div class="envolve">
+    <a class="marca" href="../"><b class="texto-ouro">MU WIZARD</b><small>Minha conta</small></a>
+    <nav class="menu"><a href="../">Início</a><a href="../#ranking">Hall da Fama</a><a href="../#vip">Seja VIP</a></nav>
+  </div>
+</header>
+
+<main class="painel">
+  <div class="envolve">
+    <section id="tela-entrar" class="entrar" hidden>
+      <h1 class="texto-ouro">Minha conta</h1>
+      <p class="sub">Entre com o mesmo usuário e senha do jogo.</p>
+      <form id="form-entrar" class="cartao cartao-conta">
+        <label for="e-login">Usuário</label><input id="e-login" maxlength="10" autocomplete="username" required>
+        <label for="e-senha">Senha</label><input id="e-senha" type="password" maxlength="9" autocomplete="current-password" required>
+        <button class="botao botao-ouro" type="submit">Entrar</button>
+        <p class="resp" id="e-resp" role="status"></p>
+        <p class="nada">Não tem conta? <a href="../#conta">Crie grátis</a>.</p>
+      </form>
+    </section>
+
+    <section id="tela-conta" hidden>
+      <div class="conta-topo">
+        <h1 class="texto-ouro" id="c-login">…</h1>
+        <span class="selo" id="c-vip">Conta grátis</span>
+        <button class="botao botao-vazado" id="sair" type="button">Sair</button>
+      </div>
+      <p class="sub">Para mexer em um personagem ele precisa estar <b>fora do jogo</b> (volte à tela de login do jogo). No 97d a ação leva alguns segundos e os números se atualizam em até 1 minuto.</p>
+      <div class="abas mundos" role="tablist">
+        <button role="tab" aria-selected="true" data-mundo="s6">Season 6</button>
+        <button role="tab" aria-selected="false" data-mundo="97d">97d Clássico</button>
+      </div>
+      <div class="chars" id="chars"></div>
+
+      <div class="cartao dados-conta">
+        <h3 class="texto-ouro" style="margin:0 0 6px;font:700 20px var(--serif)">Senha e e-mail</h3>
+        <form id="form-conta">
+          <label for="d-atual">Senha atual</label><input id="d-atual" type="password" maxlength="9" required autocomplete="current-password">
+          <label for="d-nova">Senha nova <small>(deixe vazio para manter)</small></label><input id="d-nova" type="password" maxlength="9" autocomplete="new-password">
+          <label for="d-email">E-mail</label><input id="d-email" type="email" maxlength="60" autocomplete="email">
+          <button class="botao botao-ouro" type="submit">Salvar</button>
+          <p class="resp" id="d-resp" role="status"></p>
+        </form>
+      </div>
+    </section>
+  </div>
+</main>
+
+<script src="../js/supabase.js"></script>
+<script>
+(() => {
+  const $ = id => document.getElementById(id);
+  const fmt = n => Number(n || 0).toLocaleString('pt-BR');
+  let token = localStorage.getItem('mu_token'), dados = null, mundo = 's6';
+  const ultima = {}; // última resposta de cada personagem (sobrevive ao redesenho)
+
+  const mostrar = logado => { $('tela-entrar').hidden = logado; $('tela-conta').hidden = !logado; };
+  const diz = (el, txt, ok) => { el.textContent = txt; el.className = 'resp ' + (ok ? 'ok' : 'erro'); };
+
+  async function carregar() {
+    if (!token) return mostrar(false);
+    try {
+      dados = await sbRpc('mu_jogador_dados', { p_token: token });
+      if (dados.erro) { localStorage.removeItem('mu_token'); token = null; return mostrar(false); }
+    } catch { return mostrar(false); }
+    mostrar(true);
+    $('c-login').textContent = dados.login;
+    const vip = dados.vip_ate && new Date(dados.vip_ate) > new Date();
+    $('c-vip').textContent = vip ? 'VIP até ' + new Date(dados.vip_ate).toLocaleDateString('pt-BR') : 'Conta grátis';
+    $('c-vip').className = 'selo' + (vip ? ' vip' : '');
+    if (!$('d-email').value) $('d-email').value = dados.email || '';
+    desenhar();
+  }
+
+  function desenhar() {
+    const lista = dados[mundo] || [];
+    if (!lista.length) { $('chars').innerHTML = `<p class="nada">Nenhum personagem neste mundo. Crie um no jogo.</p>`; return; }
+    $('chars').innerHTML = lista.map((c, i) => {
+      const stat = (rot, v) => v == null ? '' : `<div><small>${rot}</small><b>${fmt(v)}</b></div>`;
+      const st = mundo === 's6' || c.forca != null;
+      return `<article class="cartao char" data-i="${i}">
+        <h3>${esc(c.nome)}</h3>
+        <div class="linha1"><span>${esc(c.classe)}</span><span>Nível <b>${fmt(c.nivel)}</b></span><span>Resets <b>${fmt(c.resets)}</b></span><span>Master <b>${fmt(c.master)}</b></span>
+          <span>Zen <b>${fmt(c.zen)}</b></span><span>PK <b>${fmt(c.pk)}</b></span>${c.mapa ? `<span>${esc(c.mapa)}</span>` : ''}</div>
+        ${c.online ? '<p class="aviso">Online agora: saia do jogo para usar o painel.</p>' : ''}
+        ${st ? `<div class="stats">${stat('Força', c.forca)}${stat('Agilidade', c.agilidade)}${stat('Vitalidade', c.vitalidade)}${stat('Energia', c.energia)}${stat('Comando', c.comando)}</div>` : ''}
+        <p style="margin:0 0 10px;color:var(--texto-2);font-size:14px">Pontos livres: <b style="color:var(--ouro-claro)">${fmt(c.pontos)}</b></p>
+        <div class="acoes-char">
+          <button data-acao="resetar">Resetar</button>
+          <button data-acao="master_reset">Master Reset</button>
+          <button data-acao="limpar_pk_jogador">Limpar PK</button>
+          <button data-acao="mover">Mover p/ Lorencia</button>
+          <button data-acao="redistribuir" class="vip">Redistribuir pontos</button>
+          <div class="grupo"><input placeholder="For, Agi, Vit, Ene, Com  (ex.: 100,0,50,0)" data-campo="distribuir"><button data-acao="distribuir">Distribuir</button></div>
+          <div class="grupo"><select data-campo="trocar_classe">${(c.opcoes || []).map(o => `<option>${esc(o)}</option>`).join('')}</select><button data-acao="trocar_classe" class="vip">Trocar classe</button></div>
+          <div class="grupo"><input placeholder="Nick novo (3 a 10 letras/números)" maxlength="10" data-campo="mudar_nick"><button data-acao="mudar_nick">Mudar nick</button></div>
+        </div>
+        <p class="resp ${(ultima[mundo + c.nome] || [])[1] ? 'ok' : 'erro'}" role="status">${esc((ultima[mundo + c.nome] || [''])[0])}</p>
+      </article>`;
+    }).join('');
+  }
+
+  const CONFIRMA = { resetar: 'Resetar este personagem?', master_reset: 'Fazer o Master Reset? Os resets voltam a 0.', trocar_classe: 'Trocar de classe? Os status voltam ao básico e viram pontos livres.', redistribuir: 'Voltar os status ao básico e devolver os pontos?' };
+
+  $('chars').addEventListener('click', async e => {
+    const b = e.target.closest('button[data-acao]'); if (!b) return;
+    const card = b.closest('.char'), c = dados[mundo][card.dataset.i], resp = card.querySelector('.resp'), acao = b.dataset.acao;
+    const campo = card.querySelector(`[data-campo="${acao}"]`);
+    const extra = campo ? campo.value.trim() : null;
+    if (campo && !extra) return diz(resp, 'Preencha o campo ao lado.', false);
+    if (CONFIRMA[acao] && !confirm(CONFIRMA[acao])) return;
+    for (const x of card.querySelectorAll('button')) x.disabled = true;
+    diz(resp, 'Aguarde…', true);
+    try {
+      let r = await sbRpc('mu_jogador_acao', { p_token: token, p_mundo: mundo === '97d' ? '097d' : 's6', p_acao: acao, p_personagem: c.nome, p_extra: extra });
+      if (/^fila:\d+$/.test(r)) {
+        const id = +r.slice(5);
+        for (let i = 0; i < 30; i++) {
+          await new Promise(ok => setTimeout(ok, 2000));
+          r = await sbRpc('mu_jogador_pedido', { p_token: token, p_id: id });
+          if (r && r !== 'pendente' && r !== 'processando') break;
+        }
+        if (r === 'pendente' || r === 'processando') r = 'O servidor 97d está demorando. Confira daqui a pouco.';
+      }
+      const ok = !/precisa|não|inválid|online|só para|tire|calma|limite|expirad|desconhecid|erro/i.test(r || '');
+      diz(resp, r || 'Erro.', ok); ultima[mundo + c.nome] = [r || 'Erro.', ok];
+      if (ok) setTimeout(carregar, mundo === '97d' ? 1500 : 300);
+    } catch { diz(resp, 'Sem conexão. Tente de novo.', false); }
+    for (const x of card.querySelectorAll('button')) x.disabled = false;
+  });
+
+  for (const b of document.querySelectorAll('.abas.mundos button')) {
+    b.addEventListener('click', () => {
+      for (const o of document.querySelectorAll('.abas.mundos button')) o.setAttribute('aria-selected', String(o === b));
+      mundo = b.dataset.mundo; desenhar();
+    });
+  }
+
+  $('form-entrar').addEventListener('submit', async e => {
+    e.preventDefault();
+    diz($('e-resp'), 'Entrando…', true);
+    try {
+      const r = await sbRpc('mu_jogador_entrar', { p_login: $('e-login').value.trim(), p_senha: $('e-senha').value });
+      if (r.erro) return diz($('e-resp'), r.erro, false);
+      token = r.token; localStorage.setItem('mu_token', token); $('e-senha').value = '';
+      diz($('e-resp'), '', true); carregar();
+    } catch { diz($('e-resp'), 'Sem conexão. Tente de novo.', false); }
+  });
+
+  $('sair').addEventListener('click', async () => {
+    try { await sbRpc('mu_jogador_sair', { p_token: token }); } catch {}
+    localStorage.removeItem('mu_token'); token = null; dados = null; mostrar(false);
+  });
+
+  $('form-conta').addEventListener('submit', async e => {
+    e.preventDefault();
+    try {
+      const r = await sbRpc('mu_jogador_conta', { p_token: token, p_senha_atual: $('d-atual').value, p_senha_nova: $('d-nova').value, p_email: $('d-email').value });
+      diz($('d-resp'), r, r === 'Conta atualizada.');
+      if (r === 'Conta atualizada.') { $('d-atual').value = ''; $('d-nova').value = ''; }
+    } catch { diz($('d-resp'), 'Sem conexão. Tente de novo.', false); }
+  });
+
+  carregar();
+  setInterval(() => { if (token && !document.hidden && !$('chars').contains(document.activeElement)) carregar(); }, 60000);
+})();
+</script>
+</body>
+</html>
