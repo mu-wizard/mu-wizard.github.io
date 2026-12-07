@@ -140,7 +140,8 @@
     f.title = 'MU Wizard';
     f.allow = 'fullscreen; pointer-lock; autoplay; gamepad; clipboard-read; clipboard-write; screen-wake-lock';
     f.allowFullscreen = true;
-    f.src = `${status.jogarUrl}?mundo=${mundo}`;
+    // o jogo fica no próprio site (/jogo/): endereço fixo = o download fica guardado no aparelho
+    f.src = `../jogo/?mundo=${mundo}`;
     // o "load" chega antes de o jogo se desenhar: a capa fica mais um pouco para não piscar
     f.addEventListener('load', () => setTimeout(() => { capa.classList.add('some'); document.body.classList.add('jogando'); f.focus(); }, 3500));
     document.body.prepend(f);
