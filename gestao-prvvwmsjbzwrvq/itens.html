@@ -175,7 +175,7 @@ const CAT = [
   ['dinorant', 'Dinorant', it => /dinorant/i.test(it.nome)],
   ['fenrir', 'Fenrir', it => /fenrir/i.test(it.nome)],
   ['montarias', 'Outras montarias', it => it.grupo === 13 && /uniria|horse|dragon|águia|aguia/i.test(it.nome)],
-  ['pets', 'Pets', it => it.grupo === 13 && /pet|angel|imp\b|demon|spirit of guardian/i.test(it.nome)],
+  ['pets', 'Pets', it => it.grupo === 13 && /pet|angel|imp\b|demon|spirit of guardian|grifo|escorpi|f[êe]nix/i.test(it.nome)],
   ['joias', 'Joias', it => /jewel|gemstone/i.test(it.nome)],
   ['espadas', 'Espadas', it => it.grupo === 0], ['machados', 'Machados', it => it.grupo === 1], ['macas', 'Maças e cetros', it => it.grupo === 2],
   ['lancas', 'Lanças', it => it.grupo === 3], ['arcos', 'Arcos e bestas', it => it.grupo === 4], ['cajados', 'Cajados', it => it.grupo === 5],
