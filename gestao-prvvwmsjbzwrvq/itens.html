@@ -20,6 +20,17 @@
   .categorias button { padding: 10px 16px; border-radius: 99px; border: 1px solid var(--linha); background: rgba(5,8,15,.6); color: var(--texto-2); font: 700 14px var(--sans); cursor: pointer; }
   .categorias button[data-cat="novos"] { border-color: rgba(237,179,82,.6); color: var(--ouro); }
   .categorias button[aria-pressed="true"] { color: #2a1503; background: var(--gradiente-ouro); border-color: transparent; }
+  .sets { display: flex; flex-direction: column; gap: 10px; }
+  .set-linha { display: grid; grid-template-columns: 130px repeat(5, minmax(0, 1fr)); gap: 10px; align-items: stretch; padding: 8px; border-radius: 12px; background: rgba(255,255,255,.03); }
+  .set-linha .item { padding: 10px 6px; font-size: 13px; }
+  .set-linha .item { gap: 4px; }
+  .set-linha .item .foto, .set-linha .item img { width: 64px !important; height: 64px !important; }
+  .set-nome { display: flex; flex-direction: column; justify-content: center; font: 700 17px var(--serif); color: var(--ouro); }
+  .set-nome small { color: var(--texto-2); font: 500 12px var(--sans); }
+  .set-cab { background: none; padding: 0 8px; font: 700 12px var(--sans); color: var(--texto-2); text-transform: uppercase; letter-spacing: 1px; text-align: center; }
+  @media (max-width: 900px) { .set-cab { display: none; } }
+  .set-vazio { display: grid; place-items: center; border: 1px dashed rgba(255,255,255,.1); border-radius: 12px; color: var(--texto-2); font-size: 12px; }
+  @media (max-width: 900px) { .set-linha { grid-template-columns: repeat(3, 1fr); } .set-nome { grid-column: 1 / -1; } }
   .grade-itens { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 16px; }
   .item { display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 12px 8px; border-radius: 12px; border: 1px solid rgba(237,179,82,.14);
     background: radial-gradient(ellipse at 50% 35%, rgba(41,104,229,.12), transparent 70%), rgba(9,16,32,.85); color: var(--texto); cursor: pointer; font: 700 15px/1.3 var(--sans); text-align: center; padding: 16px 10px; }
@@ -58,6 +69,22 @@
   .mundos button { padding: 14px 28px; border-radius: 12px; border: 1px solid var(--linha-forte); background: rgba(5,8,15,.6); color: var(--texto-2); font: 700 18px var(--serif); letter-spacing: 1px; cursor: pointer; }
   .mundos button[aria-pressed="true"] { color: #2a1503; background: var(--gradiente-ouro); border-color: transparent; box-shadow: 0 0 24px rgba(237,179,82,.3); }
   #mundo-info { color: var(--texto-2); font-size: 14px; }
+  .inv-grade { display: grid; grid-template-columns: repeat(8, 40px); grid-auto-rows: 40px; gap: 2px; background: rgba(255,255,255,.04); padding: 4px; border-radius: 8px; width: max-content; }
+  .inv-grade .cel { background: rgba(4,8,18,.8); border-radius: 3px; }
+  .inv-it { position: relative; display: grid; place-items: center; border: 1px solid rgba(237,179,82,.35); border-radius: 4px; background: rgba(41,104,229,.15); cursor: pointer; padding: 0; color: var(--texto); overflow: hidden; }
+  .inv-it img { max-width: 100%; max-height: 100%; object-fit: contain; }
+  .inv-it b { position: absolute; right: 2px; bottom: 0; font: 800 11px var(--sans); color: var(--ouro); text-shadow: 0 0 3px #000; }
+  .inv-it[aria-pressed="true"] { outline: 2px solid var(--ouro); box-shadow: 0 0 12px var(--ouro); }
+  .inv-it .sem-foto { width: 100%; height: 100%; font-size: 14px; }
+  .equip { display: grid; grid-template-columns: repeat(3, 74px); gap: 6px; }
+  .equip > div { height: 74px; border-radius: 6px; background: rgba(4,8,18,.8); display: grid; grid-template-rows: auto 1fr; font: 600 10px var(--sans); color: var(--texto-2); text-align: center; padding: 2px; }
+  .equip .inv-it { width: 100%; height: 100%; }
+  .inv-cols { display: flex; flex-wrap: wrap; gap: 18px; margin-top: 12px; }
+  .inv-cols h3 { margin: 0 0 6px; font-size: 15px; }
+  #dlg-inv { width: min(1180px, 98vw); }
+  #dlg-inv .dlg { padding: 20px; }
+  .inv-sel { margin-top: 14px; padding: 10px 12px; border-radius: 8px; background: rgba(255,255,255,.04); min-height: 44px; }
+  .inv-sel .botao { padding: 8px 12px; font-size: 12px; }
 </style>
 </head>
 <body class="pagina-admin">
@@ -70,8 +97,8 @@
 </header>
 
 <main class="envolve">
-  <h1>Dar itens</h1>
-  <p class="sub">Escolha para quem (um personagem, os da sua conta ou todos os players), clique no item e ajuste as opções. O item vai para o primeiro espaço livre da mochila. A conta precisa estar <b>fora do jogo</b> (com ela online o jogo apagaria o item ao salvar).</p>
+  <h1>Itens e inventário</h1>
+  <p class="sub"><b>1.</b> Escolha o personagem. <b>2.</b> Clique numa categoria e no item. <b>3.</b> Ajuste as opções e clique em <i>Colocar no personagem</i>: o item chega na mochila em 1 ou 2 segundos. Em <i>Inventário e baú</i> você vê tudo o que o jogador tem e pode equipar, mover ou apagar. No 97d, se o jogador estiver online, o painel o desconecta antes de mexer.</p>
 
   <form class="cartao barra-itens" id="acesso" style="display:none">
     <div><label for="chave">Chave de administração</label><input id="chave" type="password" autocomplete="current-password" required></div>
@@ -85,7 +112,7 @@
       <span id="mundo-info"></span>
     </div>
     <div class="cartao barra-itens">
-      <div><label for="personagem">Personagem</label><select id="personagem"></select></div>
+      <div><label for="personagem">Personagem</label><div style="display:flex;gap:8px"><select id="personagem" style="flex:1"></select><button class="botao botao-vazado" type="button" id="ver-inv" style="flex:none;padding:8px 14px">🎒 Inventário e baú</button></div></div>
       <div><label for="busca">Procurar item</label><input id="busca" type="search" placeholder="ex.: bless, dragon, wings"></div>
       <div><label for="para">Dar para</label><select id="para"><option value="um">Só o personagem escolhido</option><option value="meus">Todos os personagens da minha conta</option><option value="todos">Todos os personagens do servidor (todos os players)</option></select></div>
       <div id="c-conta" hidden><label for="minha-conta">Minha conta (login)</label><input id="minha-conta" list="contas" placeholder="login da sua conta" autocomplete="off"><datalist id="contas"></datalist></div>
@@ -121,10 +148,43 @@
   </form>
 </dialog>
 
+<dialog id="dlg-inv" aria-labelledby="inv-titulo">
+  <div class="dlg">
+    <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between">
+      <h2 id="inv-titulo">Inventário</h2>
+      <div style="display:flex;gap:8px"><button class="botao botao-vazado" type="button" id="inv-atualizar">Atualizar</button><button class="botao botao-vermelho" type="button" id="inv-limpar">Limpar mochila</button><button class="botao botao-vazado" type="button" id="inv-fechar">Fechar</button></div>
+    </div>
+    <p id="inv-info" class="sub" style="margin:6px 0 0"></p>
+    <div class="inv-sel" id="inv-sel">Clique num item para equipar, tirar, mover entre mochila e baú ou apagar.</div>
+    <p id="inv-msg" class="msg" role="status"></p>
+    <div class="inv-cols">
+      <div><h3>Equipado</h3><div class="equip" id="inv-equip"></div></div>
+      <div><h3>Mochila</h3><div class="inv-grade" id="inv-mochila"></div></div>
+      <div><h3>Baú <small id="bau-zen" style="color:var(--texto-2)"></small></h3><div class="inv-grade" id="inv-bau"></div></div>
+    </div>
+  </div>
+</dialog>
+
 <script src="../js/supabase.js"></script>
 <script>
-const CAT = ['Espadas', 'Machados', 'Maças e cetros', 'Lanças', 'Arcos e bestas', 'Cajados', 'Escudos', 'Elmos', 'Armaduras', 'Calças', 'Luvas', 'Botas',
-             'Asas, orbes e joias', 'Pets, anéis e pingentes', 'Poções e diversos', 'Pergaminhos'];
+// Categorias simples: cada uma só com o que o nome diz (a ordem decide: o primeiro teste que bate leva o item)
+const CAT = [
+  ['sets', 'Sets completos', it => it.grupo >= 7 && it.grupo <= 11],
+  ['aneis', 'Anéis e colares', it => /\b(ring|pendant)\b/i.test(it.nome) && !/transformation/i.test(it.nome)],
+  ['asas', 'Asas e capas', it => it.grupo === 12 && /wing|cape|asa/i.test(it.nome)],
+  ['dinorant', 'Dinorant', it => /dinorant/i.test(it.nome)],
+  ['fenrir', 'Fenrir', it => /fenrir/i.test(it.nome)],
+  ['montarias', 'Outras montarias', it => it.grupo === 13 && /uniria|horse|dragon|águia|aguia/i.test(it.nome)],
+  ['pets', 'Pets', it => it.grupo === 13 && /pet|angel|imp\b|demon|spirit of guardian/i.test(it.nome)],
+  ['joias', 'Joias', it => /jewel|gemstone/i.test(it.nome)],
+  ['espadas', 'Espadas', it => it.grupo === 0], ['machados', 'Machados', it => it.grupo === 1], ['macas', 'Maças e cetros', it => it.grupo === 2],
+  ['lancas', 'Lanças', it => it.grupo === 3], ['arcos', 'Arcos e bestas', it => it.grupo === 4], ['cajados', 'Cajados', it => it.grupo === 5],
+  ['escudos', 'Escudos', it => it.grupo === 6],
+  ['orbes', 'Orbes e cristais', it => it.grupo === 12], ['pergaminhos', 'Pergaminhos', it => it.grupo === 15],
+  ['diversos', 'Poções e diversos', () => true],
+];
+const catDe = it => (CAT.find(c => c[2](it)) || CAT[CAT.length - 1])[0];
+const PECAS = ['Elmo', 'Armadura', 'Calça', 'Luvas', 'Botas'];
 const CH = 'mu_admin_chave';
 const $ = id => document.getElementById(id);
 let chave = localStorage.getItem(CH) || sessionStorage.getItem(CH) || '';
@@ -156,17 +216,31 @@ async function entrar() {
   if (classe && !(mundo === '097d' ? CLASSES_97 : CLASSES_S6).some(c => c[0] === classe)) classe = '';
   $('mundo-info').textContent = (mundo === '097d' ? 'MU 0.97d · ' : 'Season 6 Episode 3 · ') + itens.length + ' itens · ' + (mundo === '097d' ? 'classes DW, DK, ELF e MG' : '7 classes');
   $('contas').innerHTML = [...new Set(personagens.map(p => p.conta))].map(c => `<option value="${esc(c)}">`).join('');
-  if (categoria === 'novos' && !NOVOS[mundo].length) categoria = 12;
+  if (categoria === 'novos' && !NOVOS[mundo].length) categoria = 'sets';
   $('classes').innerHTML = 'Classe:' + (mundo === '097d' ? CLASSES_97 : CLASSES_S6).map(([c, n]) => `<button type="button" class="cl-${c || 'TODOS'}" data-classe="${c}" aria-pressed="${c === classe}">${n}</button>`).join('');
   $('categorias').innerHTML = (NOVOS[mundo].length ? `<button type="button" data-cat="novos" aria-pressed="${categoria === 'novos'}">★ Lançamentos</button>` : '')
-    + CAT.map((c, i) => `<button type="button" data-cat="${i}" aria-pressed="${i === categoria}">${c}</button>`).join('');
+    + CAT.filter(c => itens.some(it => catDe(it) === c[0])).map(([k, n]) => `<button type="button" data-cat="${k}" aria-pressed="${k === categoria}">${n}</button>`).join('');
   desenhar();
 }
 function desenhar() {
   const q = $('busca').value.trim().toLowerCase();
   const soExc = $('so-exc').checked;
-  const lista = itens.filter(it => serve(it) && (!soExc || it.exclusivo) && (q ? it.nome.toLowerCase().includes(q) : (soExc && !q ? true : categoria === 'novos' ? novo(it) : it.grupo === categoria)));
-  $('contagem').textContent = `${lista.length} itens${q ? ' encontrados' : ' em ' + (CAT[categoria] || 'Lançamentos')}${classe ? ' para ' + classe : ''}`;
+  const lista = itens.filter(it => serve(it) && (!soExc || it.exclusivo) && (q ? it.nome.toLowerCase().includes(q) : (soExc && !q ? true : categoria === 'novos' ? novo(it) : catDe(it) === categoria)));
+  $('contagem').textContent = `${lista.length} itens${q ? ' encontrados' : ' em ' + ((CAT.find(c => c[0] === categoria) || [, 'Lançamentos'])[1])}${classe ? ' para ' + classe : ''}`;
+  const card = it => `<button type="button" class="item" data-g="${it.grupo}" data-n="${it.numero}"><span class="foto">${fotoHtml(it, 72)}</span>${esc(it.nome)}<span class="classes">${etiquetas(it)}</span><small>${it.grupo} ${it.numero}</small></button>`;
+  if (!q && categoria === 'sets') {
+    // um set por linha: Elmo, Armadura, Calça, Luvas e Botas lado a lado (mesmo número nos grupos 7 a 11)
+    const sets = new Map();
+    for (const it of lista) { if (!sets.has(it.numero)) sets.set(it.numero, []); sets.get(it.numero)[it.grupo - 7] = it; }
+    $('contagem').textContent = `${sets.size} sets${classe ? ' para ' + classe : ''}`;
+    $('grade').className = 'sets';
+    $('grade').innerHTML = `<div class="set-linha set-cab"><div></div>${PECAS.map(pc => `<div>${pc}</div>`).join('')}</div>` + [...sets.entries()].sort((a, b) => a[0] - b[0]).map(([n, p]) => {
+      const nome = (p.find(Boolean).nome.replace(/\s*\[.*$/, '').split(' ').slice(0, -1).join(' ') || p.find(Boolean).nome);
+      return `<div class="set-linha"><div class="set-nome">${esc(nome)}<small>set ${n}</small></div>${PECAS.map((pc, k) => p[k] ? card(p[k]) : `<div class="set-vazio">sem ${pc.toLowerCase()}</div>`).join('')}</div>`;
+    }).join('');
+    return;
+  }
+  $('grade').className = 'grade-itens';
   $('grade').innerHTML = lista.map(it => `<button type="button" class="item" data-g="${it.grupo}" data-n="${it.numero}"><span class="foto">${fotoHtml(it, 72)}</span>${esc(it.nome)}<span class="classes">${etiquetas(it)}</span><small>${it.grupo} ${it.numero}</small></button>`).join('');
 }
 function abrir(it) {
@@ -213,24 +287,24 @@ async function darUm(nome, v, esperar, m) {
   if (v.kick) args.p_kick = true;
   let r = await sbRpc(mundo === '097d' ? 'mu_admin_dar_item_097d' : 'mu_admin_dar_item', args);
   if (r.startsWith('fila:') && esperar) {
-    // o mundo 97d fica no PC do servidor: o pedido é executado lá em até ~20 s
+    // o mundo 97d fica no PC do servidor: o pedido é executado lá em 1-2 s
     const id = +r.slice(5);
-    for (let i = 0; i < (v.kick ? 45 : 30) && (r.startsWith('fila:') || r === 'pendente' || r === 'processando'); i++) {
-      m.textContent = 'Enviado ao mundo 97d, aguardando… (' + (i * 2) + ' s)';
-      await new Promise(ok => setTimeout(ok, 2000));
+    for (let i = 0; i < (v.kick ? 180 : 120) && (r.startsWith('fila:') || r === 'pendente' || r === 'processando'); i++) {
+      m.textContent = 'Enviado ao mundo 97d, aguardando… (' + Math.round(i / 2) + ' s)';
+      await new Promise(ok => setTimeout(ok, 500));
       r = (await sbRpc('mu_admin_pedido', { p_chave: chave, p_id: id })) || 'pendente';
     }
     if (r === 'pendente' || r === 'processando') r = 'sem_resposta';
   }
   return r;
 }
-async function acao97(acao, alvo, valor, m) {
-  let r = await sbRpc('mu_admin_acao', { p_chave: chave, p_mundo: '097d', p_acao: acao, p_alvo: alvo, p_valor: valor });
+async function acao97(acao, alvo, valor, m, extra = null, mnd = '097d') {
+  let r = await sbRpc('mu_admin_acao', { p_chave: chave, p_mundo: mnd, p_acao: acao, p_alvo: alvo, p_valor: valor, p_extra: extra });
   if (!r.startsWith('fila:')) return r;
   const id = +r.slice(5);
-  for (let i = 0; i < 30; i++) {
-    m.textContent = 'Enviado ao mundo 97d, aguardando… (' + (i * 2) + ' s)';
-    await new Promise(ok => setTimeout(ok, 2000));
+  for (let i = 0; i < 180; i++) {
+    m.textContent = 'Enviado ao mundo 97d, aguardando… (' + Math.round(i / 2) + ' s)';
+    await new Promise(ok => setTimeout(ok, 500));
     r = (await sbRpc('mu_admin_pedido', { p_chave: chave, p_id: id })) || 'pendente';
     if (r !== 'pendente' && r !== 'processando') return r;
   }
@@ -284,10 +358,79 @@ $('dar').addEventListener('click', async () => {
       if (r.startsWith('ok')) ok++; else if (r.startsWith('fila:')) fila++; else (falhas[RESP[r] || r] ??= []).push(nome);
     }
     m.className = Object.keys(falhas).length ? 'msg erro' : 'msg ok';
-    m.textContent = [ok && `Pronto em ${ok} personagens.`, fila && `${fila} pedidos enviados ao mundo 97d (saem em até ~20 s).`,
+    m.textContent = [ok && `Pronto em ${ok} personagens.`, fila && `${fila} pedidos enviados ao mundo 97d (saem em poucos segundos).`,
       ...Object.entries(falhas).map(([e, n]) => `${e} (${n.length}: ${n.slice(0, 8).join(', ')}${n.length > 8 ? '…' : ''})`)].filter(Boolean).join(' ');
   } catch { m.className = 'msg erro'; m.textContent = 'Sem conexão com o Supabase.'; }
   finally { $('dar').disabled = false; }
+});
+// ===== inventário e baú do personagem (mu_inv) =====
+const SLOTS = ['Mão esquerda', 'Mão direita', 'Elmo', 'Armadura', 'Calça', 'Luvas', 'Botas', 'Asa', 'Pet', 'Colar', 'Anel', 'Anel'];
+let inv = null, invSel = null;
+const invIt = (it, estilo = '') => `<button type="button" class="inv-it" data-id="${it.id}" style="${estilo}" title="${esc(it.nome)} +${it.nv}${it.lk ? ' · Luck' : ''}${it.ex ? ' · Excelente' : ''}${it.op ? ' · Opção +' + it.op * 4 : ''}" aria-pressed="${invSel && invSel.id === it.id}">${fotoHtml({ grupo: it.g, numero: it.n, nome: it.nome }, 40)}${it.nv ? `<b>+${it.nv}</b>` : ''}</button>`;
+function grade(lista, ini, linhas) {
+  const cels = Array.from({ length: linhas * 8 }, (_, k) => `<div class="cel" style="grid-area:${Math.floor(k / 8) + 1}/${k % 8 + 1}"></div>`).join('');
+  return cels + lista.filter(it => it.s >= ini && it.s < ini + linhas * 8).map(it => { const k = it.s - ini;
+    return invIt(it, `grid-area:${Math.floor(k / 8) + 1}/${k % 8 + 1}/span ${Math.min(it.h, linhas - Math.floor(k / 8))}/span ${Math.min(it.w, 8 - k % 8)}`); }).join('');
+}
+function desenharInv() {
+  const ehBau = it => inv.bau.includes(it);
+  $('inv-titulo').textContent = `Inventário de ${inv.personagem}`;
+  $('inv-info').textContent = `${mundo === '097d' ? '97d' : 'Season 6'} · ${Number(inv.zen || 0).toLocaleString('pt-BR')} zen · ${inv.online ? 'ONLINE: o que aparece é o último salvamento; para mexer, ' + (mundo === '097d' ? 'ele será desconectado antes.' : 'ele precisa sair do jogo.') : 'fora do jogo'}`;
+  $('bau-zen').textContent = inv.bau_zen ? '· ' + Number(inv.bau_zen).toLocaleString('pt-BR') + ' zen' : '';
+  $('inv-equip').innerHTML = SLOTS.map((n, s) => { const it = inv.inv.find(x => x.s === s); return `<div>${n}${it ? invIt(it) : ''}</div>`; }).join('');
+  $('inv-mochila').innerHTML = grade(inv.inv, 12, 8);
+  $('inv-bau').innerHTML = grade(inv.bau, 0, 15);
+  const it = invSel && [...inv.inv, ...inv.bau].find(x => x.id === invSel.id);
+  invSel = it || null;
+  if (!it) { $('inv-sel').textContent = 'Clique num item para equipar, tirar, mover entre mochila e baú ou apagar.'; return; }
+  const noBau = ehBau(it), equipado = !noBau && it.s < 12;
+  const b = (op, txt, cls = 'botao-vazado') => `<button class="botao ${cls}" type="button" data-op="${op}">${txt}</button>`;
+  $('inv-sel').innerHTML = `<b>${esc(it.nome)}</b> +${it.nv}${it.sk ? ' · Skill' : ''}${it.lk ? ' · Luck' : ''}${it.op ? ' · Opção +' + it.op * 4 : ''}${it.ex ? ' · Excelente (' + it.ex + ')' : ''} · ${it.g} ${it.n} &nbsp; `
+    + [!equipado && b('equipar', 'Equipar', 'botao-ouro'), equipado && b('desequipar', 'Tirar para a mochila'), noBau ? b('para_inv', 'Mover para a mochila') : b('para_bau', 'Mover para o baú'), b('apagar', 'Apagar', 'botao-vermelho')].filter(Boolean).join(' ');
+}
+async function invPedir(extra, m) {
+  const nome = $('personagem').value;
+  let kick = 0;
+  if (extra.op !== 'ver' && inv && inv.online) {
+    if (mundo !== '097d') { m.className = 'msg erro'; m.textContent = `${nome} está ONLINE: no Season 6 ele precisa sair do jogo para mexer no inventário.`; return null; }
+    if (!confirm(`${nome} está ONLINE.\n\nPara mexer no inventário ele será desconectado agora (pode entrar de novo em seguida). Continuar?`)) return null;
+    kick = 1;
+  }
+  m.className = 'msg ok'; m.textContent = 'Enviando…';
+  const r = await acao97('inv', nome, kick, m, JSON.stringify(extra), mundo);
+  if (r && r[0] === '{') { inv = JSON.parse(r); m.textContent = ''; return inv; }
+  if (RESP[r] || /^(chave|personagem|conta)_/.test(r)) m.className = 'msg erro';
+  m.textContent = RESP[r] || r;
+  return r;
+}
+async function abrirInv() {
+  const m = $('inv-msg'); invSel = null; inv = null;
+  if (!$('personagem').value) return;
+  $('inv-titulo').textContent = 'Inventário de ' + $('personagem').value; $('inv-info').textContent = '';
+  for (const id of ['inv-equip', 'inv-mochila', 'inv-bau']) $(id).innerHTML = '';
+  if (!$('dlg-inv').open) $('dlg-inv').showModal();
+  try { if (typeof await invPedir({ op: 'ver' }, m) === 'object' && inv) desenharInv(); } catch { m.className = 'msg erro'; m.textContent = 'Sem conexão com o Supabase.'; }
+}
+$('ver-inv').addEventListener('click', abrirInv);
+$('inv-atualizar').addEventListener('click', abrirInv);
+$('inv-fechar').addEventListener('click', () => $('dlg-inv').close());
+$('dlg-inv').addEventListener('click', async e => {
+  const b = e.target.closest('.inv-it');
+  if (b) { invSel = [...inv.inv, ...inv.bau].find(x => x.id === b.dataset.id); desenharInv(); return; }
+  const o = e.target.closest('[data-op]');
+  if (!o || !invSel) return;
+  const op = o.dataset.op, m = $('inv-msg');
+  if (op === 'apagar' && !confirm(`Apagar ${invSel.nome} +${invSel.nv} de ${inv.personagem}? Não dá para desfazer.`)) return;
+  try {
+    const r = await invPedir({ op, item: invSel.id }, m);
+    if (typeof r === 'string' && !/online|erro|Sem |cheia|cheio|não/i.test(r)) { m.className = 'msg ok'; m.textContent = r; const msgOk = r; await invPedir({ op: 'ver' }, m); m.textContent = msgOk; desenharInv(); }
+  } catch { m.className = 'msg erro'; m.textContent = 'Sem conexão com o Supabase.'; }
+});
+$('inv-limpar').addEventListener('click', async () => {
+  const m = $('inv-msg');
+  if (!inv || !confirm(`Apagar TODOS os itens da mochila de ${inv.personagem}? O equipamento e o baú ficam. Não dá para desfazer.`)) return;
+  try { const r = await invPedir({ op: 'limpar' }, m); if (typeof r === 'string' && /limpo/.test(r)) { await invPedir({ op: 'ver' }, m); m.className = 'msg ok'; m.textContent = r; desenharInv(); } }
+  catch { m.className = 'msg erro'; m.textContent = 'Sem conexão com o Supabase.'; }
 });
 $('copiar').addEventListener('click', async () => {
   const v = valores();
@@ -295,7 +438,7 @@ $('copiar').addEventListener('click', async () => {
   try { await navigator.clipboard.writeText(cmd); $('msg').className = 'msg ok'; $('msg').textContent = `Copiado: ${cmd} (cola no chat do jogo, com GM)`; } catch { $('msg').textContent = cmd; }
 });
 $('grade').addEventListener('click', e => { const b = e.target.closest('.item'); if (b) abrir(itens.find(it => it.grupo === +b.dataset.g && it.numero === +b.dataset.n)); });
-$('categorias').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; categoria = b.dataset.cat === 'novos' ? 'novos' : +b.dataset.cat; $('busca').value = '';
+$('categorias').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; categoria = b.dataset.cat; $('busca').value = '';
   for (const x of $('categorias').children) x.setAttribute('aria-pressed', String(x === b)); desenhar(); });
 $('busca').addEventListener('input', desenhar);
 $('minha-conta').value = localStorage.getItem('mu_admin_conta') || '';

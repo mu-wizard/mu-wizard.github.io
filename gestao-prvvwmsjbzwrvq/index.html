@@ -21,7 +21,7 @@
       <a href="#rapidas">Ações rápidas</a>
       <a href="#guia">Como fazer</a>
       <a href="#comandos">Comandos</a>
-      <a href="itens.html">Dar itens</a>
+      <a href="itens.html">Itens e inventário</a>
     </nav>
     <a class="botao botao-vazado" href="../">← Site</a>
   </div>
@@ -43,7 +43,7 @@
           <button class="botao botao-ouro" type="submit" name="mundo" value="s6" style="flex:1">Painel Season 6</button>
           <button class="botao botao-vermelho" type="submit" name="mundo" value="097d" style="flex:1">Painel 97d</button>
         </div>
-        <a class="botao botao-vazado" href="itens.html" style="width:100%;margin-top:10px">Dar itens com foto (Season 6 e 97d)</a>
+        <a class="botao botao-vazado" href="itens.html" style="width:100%;margin-top:10px">Itens e inventário dos jogadores (Season 6 e 97d)</a>
         <p id="msg" class="msg" role="status"></p>
       </form>
     </section>
@@ -66,7 +66,7 @@
 
   <section class="cartao" id="rapidas" style="margin-top:24px">
     <h2>Ações rápidas</h2>
-    <p style="color:var(--texto-2);margin-top:0">Sem abrir o painel. Usa a <b>chave de administração</b> do quadro acima. Escolha o mundo, digite o <b>personagem</b> (banir/desbanir/info aceitam também o login da conta) e clique na ação. No 97d a resposta chega em até ~20 segundos. Mudanças no personagem só valem com ele <b>fora do jogo</b>.</p>
+    <p style="color:var(--texto-2);margin-top:0">Sem abrir o painel. Usa a <b>chave de administração</b> do quadro acima. Escolha o mundo, digite o <b>personagem</b> (banir/desbanir/info aceitam também o login da conta) e clique na ação. No 97d a resposta chega em 1 ou 2 segundos. Mudanças no personagem só valem com ele <b>fora do jogo</b>.</p>
     <div class="rapidas-linha">
       <label>Mundo
         <select id="r-mundo"><option value="s6">Season 6</option><option value="097d">97d Clássico</option></select>
@@ -285,9 +285,9 @@ document.getElementById('rapidas').addEventListener('click', async e => {
     if (r === 'chave_invalida') throw new Error('Chave de administração errada.');
     if (typeof r === 'string' && r.startsWith('fila:')) {
       const id = Number(r.slice(5));
-      for (let i = 0; i < 30; i++) {
-        rMsg.textContent = 'Executando no 97d… (' + (i * 2) + ' s)';
-        await new Promise(ok => setTimeout(ok, 2000));
+      for (let i = 0; i < 120; i++) {
+        rMsg.textContent = 'Executando no 97d… (' + Math.round(i / 2) + ' s)';
+        await new Promise(ok => setTimeout(ok, 500));
         r = await sbRpc('mu_admin_pedido', { p_chave: chave, p_id: id });
         if (r !== 'pendente' && r !== 'processando') break;
       }
