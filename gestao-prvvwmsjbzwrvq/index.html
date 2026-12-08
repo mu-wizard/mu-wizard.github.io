@@ -101,6 +101,13 @@
       <button class="botao botao-vazado" data-acao="doacao">Registrar doação (R$ no valor)</button>
       <button class="botao botao-vazado" data-acao="vip">Dar VIP (dias no valor)</button>
     </div>
+    <h3 style="margin:18px 0 6px">Decoração de temporada</h3>
+    <p style="color:var(--texto-2);margin-top:0">Devias de Natal: árvores enfeitadas, guirlandas e presentes na cidade de Devias (Season 6 e 97d). Os jogadores veem na próxima vez que entrarem no jogo.</p>
+    <div class="rapidas-botoes">
+      <button class="botao botao-ouro" data-acao="natal" data-valor="1">Ligar Devias de Natal</button>
+      <button class="botao botao-vazado" data-acao="natal" data-valor="0">Desligar Devias de Natal</button>
+      <button class="botao botao-vazado" data-acao="natal" data-valor="2">Ver se está ligada</button>
+    </div>
     <p id="r-msg" class="msg" role="status" style="white-space:pre-wrap"></p>
     <style>
       .rapidas-linha{display:grid;grid-template-columns:160px 1fr 200px;gap:12px}
@@ -272,11 +279,11 @@ document.getElementById('acesso').addEventListener('submit', async e => {
 const rMsg = document.getElementById('r-msg');
 document.getElementById('rapidas').addEventListener('click', async e => {
   const b = e.target.closest('[data-acao]'); if (!b) return;
-  const acao = b.dataset.acao, mundo = document.getElementById('r-mundo').value;
-  const alvo = document.getElementById('r-alvo').value.trim(), valor = Number(document.getElementById('r-valor').value || 0);
+  const acao = b.dataset.acao, mundo = acao === 'natal' ? '097d' : document.getElementById('r-mundo').value;
+  const alvo = acao === 'natal' ? '' : document.getElementById('r-alvo').value.trim(), valor = Number(b.dataset.valor ?? (document.getElementById('r-valor').value || 0));
   const chave = campo.value || localStorage.getItem(CH) || sessionStorage.getItem(CH) || '';
   if (!chave) { rMsg.className = 'msg erro'; rMsg.textContent = 'Digite a chave de administração no quadro "Painel de administração".'; return; }
-  if (!alvo) { rMsg.className = 'msg erro'; rMsg.textContent = 'Digite o personagem ou a conta.'; return; }
+  if (!alvo && acao !== 'natal') { rMsg.className = 'msg erro'; rMsg.textContent = 'Digite o personagem ou a conta.'; return; }
   if ((acao === 'ban' || acao === 'gm') && !confirm((acao === 'ban' ? 'Banir a conta de ' : 'Tornar GM: ') + alvo + ' no ' + (mundo === 's6' ? 'Season 6' : '97d') + '?')) return;
   rMsg.className = 'msg ok'; rMsg.textContent = 'Enviando…';
   try {
