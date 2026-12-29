@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MU Wizard</title>
+<meta name="description" content="MU Wizard 97 Custom: mais de 1.200 itens e itens exclusivos. Jogue no navegador (PC e celular), no Windows ou no Android.">
+<meta property="og:title" content="MU Wizard 97 Custom">
+<meta property="og:description" content="Jogue no navegador, no PC ou no Android. Conta grátis.">
+<meta property="og:image" content="https://mu-wizard.github.io/img/og.jpg">
+<meta name="theme-color" content="#0b0708">
+<style>body{margin:0;min-height:100vh;display:grid;place-content:center;gap:14px;background:#0b0708;color:#fff;font:18px/1.5 system-ui,sans-serif;text-align:center;padding:24px;box-sizing:border-box}h1{margin:0;font-size:40px;color:#ff2a36}p{margin:0;color:#c9bfc1}button{justify-self:center;min-height:44px;padding:0 22px;border:0;border-radius:10px;background:#c8101c;color:#fff;font:inherit;cursor:pointer}[hidden]{display:none}</style>
+</head>
+<body>
+<h1>MU Wizard</h1>
+<p id="t" role="status">Abrindo os portões…</p>
+<button id="b" hidden>Tentar de novo</button>
+<script>
+// Só a placa da porta: o jogo e o site ficam no servidor. /servidor.json diz onde ele está hoje.
+const t = document.getElementById('t'), b = document.getElementById('b');
+async function entrar() {
+  b.hidden = true; t.textContent = 'Abrindo os portões…';
+  try {
+    const { url } = await (await fetch('/servidor.json?x=' + Date.now(), { cache: 'no-store' })).json();
+    if (!/^https?:\/\/[a-z0-9.-]+(:\d+)?$/i.test(url)) throw 0;
+    await fetch(url + '/servidor.json', { cache: 'no-store', signal: AbortSignal.timeout(12000) }).then(r => { if (!r.ok) throw 0; });
+    location.replace(url + location.pathname + location.search + location.hash);
+  } catch (e) { t.textContent = 'O servidor está em manutenção. Volte em alguns minutos.'; b.hidden = false; }
+}
+b.onclick = entrar; entrar();
+</script>
+<noscript><p>Ative o JavaScript para jogar.</p></noscript>
+</body>
+</html>
