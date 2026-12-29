@@ -2,21 +2,21 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content">
 <title>MU Wizard</title>
 <meta name="description" content="MU Wizard 97 Custom: mais de 1.200 itens e itens exclusivos. Jogue no navegador (PC e celular), no Windows ou no Android.">
 <meta property="og:title" content="MU Wizard 97 Custom">
 <meta property="og:description" content="Jogue no navegador, no PC ou no Android. Conta grátis.">
 <meta property="og:image" content="https://mu-wizard.github.io/img/og.jpg">
 <meta name="theme-color" content="#0b0708">
-<style>body{margin:0;min-height:100vh;display:grid;place-content:center;gap:14px;background:#0b0708;color:#fff;font:18px/1.5 system-ui,sans-serif;text-align:center;padding:24px;box-sizing:border-box}h1{margin:0;font-size:40px;color:#ff2a36}p{margin:0;color:#c9bfc1}button{justify-self:center;min-height:44px;padding:0 22px;border:0;border-radius:10px;background:#c8101c;color:#fff;font:inherit;cursor:pointer}[hidden]{display:none}</style>
+<style>body{margin:0;min-height:100vh;display:grid;place-content:center;gap:14px;background:#0b0708;color:#fff;font:18px/1.5 system-ui,sans-serif;text-align:center;padding:24px;box-sizing:border-box}h1{margin:0;font-size:40px;color:#ff2a36}p{margin:0;color:#c9bfc1}button{justify-self:center;min-height:44px;padding:0 22px;border:0;border-radius:10px;background:#c8101c;color:#fff;font:inherit;cursor:pointer}[hidden]{display:none}iframe{position:fixed;inset:0;width:100%;height:100%;border:0;background:#0b0708}</style>
 </head>
 <body>
 <h1>MU Wizard</h1>
 <p id="t" role="status">Abrindo os portões…</p>
 <button id="b" hidden>Tentar de novo</button>
 <script>
-// Só a placa da porta: o jogo e o site ficam no servidor. /servidor.json diz onde ele está hoje.
+// Só a placa da porta: o jogo e o site ficam no servidor e abrem aqui dentro, sem mostrar o endereço dele. /servidor.json diz onde ele está hoje.
 const t = document.getElementById('t'), b = document.getElementById('b');
 async function entrar() {
   b.hidden = true; t.textContent = 'Abrindo os portões…';
@@ -24,7 +24,17 @@ async function entrar() {
     const { url } = await (await fetch('/servidor.json?x=' + Date.now(), { cache: 'no-store' })).json();
     if (!/^https?:\/\/[a-z0-9.-]+(:\d+)?$/i.test(url)) throw 0;
     await fetch(url + '/servidor.json', { cache: 'no-store', signal: AbortSignal.timeout(12000) }).then(r => { if (!r.ok) throw 0; });
-    location.replace(url + location.pathname + location.search + location.hash);
+    const alvo = url + location.pathname + location.search + location.hash;
+    // o app do Android não mostra endereço, e dentro de outra moldura não se abre mais uma: segue direto
+    if (/MuWizardApp/.test(navigator.userAgent) || top !== self) return location.replace(alvo);
+    const f = document.createElement('iframe'); f.src = alvo; f.title = 'MU Wizard';
+    f.allow = 'autoplay; fullscreen; clipboard-read; clipboard-write; gamepad; screen-wake-lock; web-share; accelerometer; gyroscope';
+    f.onload = () => f.focus();
+    addEventListener('message', e => {
+      if (e.source !== f.contentWindow || e.origin !== url || typeof e.data?.mw !== 'string' || !/^\/(?!\/)/.test(e.data.mw)) return;
+      history.replaceState(null, '', e.data.mw); if (e.data.titulo) document.title = String(e.data.titulo);
+    });
+    document.body.replaceChildren(f);
   } catch (e) { t.textContent = 'O servidor está em manutenção. Volte em alguns minutos.'; b.hidden = false; }
 }
 b.onclick = entrar; entrar();
