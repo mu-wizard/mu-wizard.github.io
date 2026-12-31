@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-visual">
 <title>MU Wizard</title>
 <meta name="description" content="MU Wizard 97 Custom: mais de 1.200 itens e itens exclusivos. Jogue no navegador (PC e celular), no Windows ou no Android.">
 <meta property="og:title" content="MU Wizard 97 Custom">
@@ -18,6 +18,10 @@
 <script>
 // Só a placa da porta: o jogo e o site ficam no servidor e abrem aqui dentro, sem mostrar o endereço dele. /servidor.json diz onde ele está hoje.
 const t = document.getElementById('t'), b = document.getElementById('b');
+// no jogo o celular não dá zoom ao digitar; nas páginas do site o zoom com os dedos continua
+const vp = document.querySelector('meta[name=viewport]'), vpSite = vp.content;
+const semZoom = () => { vp.content = vpSite + (/^\/jog(ar|o)(\/|$)/.test(location.pathname) ? ',maximum-scale=1,user-scalable=no' : ''); };
+semZoom();
 async function entrar() {
   b.hidden = true; t.textContent = 'Abrindo os portões…';
   try {
@@ -32,7 +36,7 @@ async function entrar() {
     f.onload = () => f.focus();
     addEventListener('message', e => {
       if (e.source !== f.contentWindow || e.origin !== url || typeof e.data?.mw !== 'string' || !/^\/(?!\/)/.test(e.data.mw)) return;
-      history.replaceState(null, '', e.data.mw); if (e.data.titulo) document.title = String(e.data.titulo);
+      history.replaceState(null, '', e.data.mw); semZoom(); if (e.data.titulo) document.title = String(e.data.titulo);
     });
     document.body.replaceChildren(f);
   } catch (e) { t.textContent = 'O servidor está em manutenção. Volte em alguns minutos.'; b.hidden = false; }
